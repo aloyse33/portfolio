@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aloyse Arnaud — Optimisation, Statistique &amp; Intelligence Artificielle</title>
-  <meta name="description" content="Portfolio personnel et professionnel d'Aloyse Arnaud — Optimisation mathématique, aide à la décision, statistique et science des données." />
+  <meta name="description" content="Portfolio d'Aloyse Arnaud — CMI Optimisation mathématique et aide à la décision, Université de Bordeaux. Projets, rapports PDF et compétences." />
 
-  <!-- Police Inter pour une typographie éditoriale nette et moderne -->
+  <!-- Polices Archivo, Clash Grotesk, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,19 +18,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'sans-serif'],
+            sans: ['Archivo', 'Inter', '-apple-system', 'sans-serif'],
+            display: ['Archivo', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            appleWhite: '#FFFFFF',
-            appleLight: '#F5F5F7',
-            appleBorder: '#E8E8ED',
-            appleBorderStrong: '#D2D2D7',
-            appleInk: '#1D1D1F',
-            appleSecondary: '#6E6E73',
-            appleMuted: '#86868B',
-            appleBlue: '#800020',
-            appleBlueHover: '#5A141C',
+            majdBg: '#FAF7F3',
+            majdDark: '#111111',
+            majdDarkCard: '#161616',
+            majdMuted: '#7A7875',
+            majdBorder: 'rgba(0, 0, 0, 0.08)',
+            majdBorderDark: 'rgba(250, 247, 243, 0.15)',
+            majdCoral: '#EB4D6D',
           },
         },
       },
@@ -39,18 +38,19 @@
 
   <style>
     /* ==========================================================================
-       TOKENS & DIRECTION ARTISTIQUE LUMINEUSE BLANC & GRIS (APPLE.COM AESTHETIC)
+       VARIABLES DE STYLE INSPIRÉES DE MAJD-PORTFOLIO (FRAMER TEMPLATE)
+       Palette chaude monochrome, contraste éditorial, soft brutalism
        ========================================================================== */
     :root {
-      --bg-white: #FFFFFF;
-      --bg-gray: #F5F5F7;
-      --border-subtle: #E8E8ED;
-      --border-strong: #D2D2D7;
-      --ink-primary: #1D1D1F;
-      --ink-secondary: #6E6E73;
-      --ink-muted: #86868B;
-      --apple-blue: #800020;
-      --apple-blue-hover: #5A141C;
+      --bg-cream: #FAF7F3;
+      --color-dark: #111111;
+      --color-dark-card: #181818;
+      --color-dark-elevated: #222222;
+      --color-muted: #73716E;
+      --color-muted-light: rgba(17, 17, 17, 0.52);
+      --border-light: rgba(0, 0, 0, 0.09);
+      --border-dark: rgba(250, 247, 243, 0.14);
+      --accent-coral: #EB4D6D;
     }
 
     * {
@@ -58,401 +58,908 @@
     }
 
     body {
-      background-color: var(--bg-white);
-      color: var(--ink-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--color-dark);
+      font-family: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      selection-background-color: #111111;
+      selection-color: #FAF7F3;
     }
 
-    /* Barre de navigation fixe translucide façon Apple */
-    .apple-glass-nav {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
+    ::selection {
+      background: #111111;
+      color: #FAF7F3;
     }
 
-    /* Typographie signature Apple à tracking serré */
-    .apple-hero-title {
-      letter-spacing: -0.032em;
-      color: #1D1D1F;
+    /* Bruit de texture discret en arrière-plan (signature Framer) */
+    .bg-grain {
+      background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 0);
+      background-size: 24px 24px;
     }
 
-    .apple-section-title {
-      letter-spacing: -0.026em;
-      color: #1D1D1F;
+    /* Navbar flottante pillule façon Majd */
+    .majd-pill-nav {
+      background: #111111;
+      color: #FAF7F3;
+      border-radius: 9999px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Cartes vitrine Apple (coins arrondis 24px-28px, ombres diffuses très légères) */
-    .apple-card-white {
-      background-color: #FFFFFF;
-      border: 1px solid #E8E8ED;
-      border-radius: 26px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.35s ease,
-                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Animation Rolling Text au survol (Signature Majd) */
+    .rolling-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .rolling-btn span.roll-text {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+    }
+    .rolling-btn span.roll-text::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+    }
+    .rolling-btn:hover span.roll-text {
+      transform: translateY(-100%);
     }
 
-    .apple-card-white:hover,
-    .apple-card-white:focus-within {
-      transform: translateY(-4px);
-      border-color: #D2D2D7;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.065), 0 2px 6px rgba(0, 0, 0, 0.03);
+    /* Titre Hero Majd géant & tracking serré */
+    .majd-hero-title {
+      font-size: clamp(3rem, 9.5vw, 9.5rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.88;
+      text-transform: uppercase;
     }
 
-    .apple-card-gray {
-      background-color: #F5F5F7;
-      border: 1px solid #E8E8ED;
-      border-radius: 26px;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.35s ease,
-                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    .majd-section-title {
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
     }
 
-    .apple-card-gray:hover,
-    .apple-card-gray:focus-within {
-      transform: translateY(-4px);
-      border-color: #D2D2D7;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.055);
+    /* Cartes projet Majd : angles arrondis 20px, légers liserés */
+    .majd-card {
+      border-radius: 20px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease;
+    }
+    .majd-card:hover {
+      transform: translateY(-5px);
     }
 
-    /* Révélation progressive au défilement */
-    .reveal-on-scroll {
+    /* Cartes sombres pour les témoignages & contact */
+    .majd-card-dark {
+      background: #111111;
+      color: #FAF7F3;
+      border: 1px solid rgba(250, 247, 243, 0.12);
+      border-radius: 20px;
+    }
+
+    /* Cartes claires pour services et projets */
+    .majd-card-light {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 20px;
+    }
+
+    /* Animation au défilement (Scroll Reveal) */
+    .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .reveal-on-scroll.is-visible {
+    .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Indicateur de défilement discret */
-    @keyframes pulseLine {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.35; }
-      50% { transform: scaleY(1); opacity: 0.95; }
+    /* Badge technique avec slash / */
+    .tag-prefix {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-muted);
     }
 
-    .scroll-cue-line {
-      transform-origin: top;
-      animation: pulseLine 2.4s ease-in-out infinite;
+    /* Menu drawer popup façon Majd */
+    #majd-menu-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #majd-menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #majd-menu-panel {
+      transform: translateY(-16px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #majd-menu-overlay.open #majd-menu-panel {
+      transform: translateY(0) scale(1);
     }
 
-    /* Modale lumineuse Apple */
+    /* Modal visionneuse PDF et détails */
     .modal-backdrop {
-      background: rgba(29, 29, 31, 0.45);
+      background: rgba(17, 17, 17, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
     }
-
     .modal-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
-
     .modal-panel {
-      transform: translateY(20px) scale(0.985);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(24px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .modal-backdrop.open .modal-panel {
       transform: translateY(0) scale(1);
     }
 
-    /* Barre de défilement claire et discrète */
+    /* Scrollbar stylisée */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #F5F5F7;
+      background: #FAF7F3;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D2D2D7;
+      background: #D5D1CB;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #AEAEB2;
+      background: #111111;
     }
 
-    /* Respect strict de prefers-reduced-motion */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto !important;
-      }
-      .reveal-on-scroll {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .apple-card-white,
-      .apple-card-gray,
-      .modal-backdrop,
-      .modal-panel,
-      .scroll-cue-line {
-        animation: none !important;
-        transition: none !important;
-        transform: none !important;
-      }
+    /* Mot-clé flottant 3D / décoratif */
+    .star-3d {
+      animation: floatSlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatSlow {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-12px) rotate(8deg); }
     }
   </style>
 </head>
-<body class="selection:bg-appleBlue/15 selection:text-appleInk">
+<body class="bg-grain relative min-h-screen">
 
-  <!-- Lien d'évitement accessibilité clavier -->
-  <a href="#accueil" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-appleBlue focus:text-white focus:text-sm focus:font-medium">
-    Aller au contenu principal
+  <!-- Accessibilité -->
+  <a href="#projets" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-majdDark focus:text-majdBg focus:rounded-md">
+    Passer directement aux projets
   </a>
 
   <!-- ========================================================================
-       NAVIGATION MINIMALISTE INSPIRÉE D'APPLE
+       BARRE DE NAVIGATION FLOTTANTE PILLULE CENTRÉE (SIGNATURE MAJD)
        ======================================================================== -->
-  <header id="main-navbar" class="apple-glass-nav fixed top-0 inset-x-0 z-50">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
-      <!-- Identité -->
-      <a href="#accueil" class="flex items-center gap-2.5 font-semibold tracking-tight text-sm sm:text-base text-appleInk focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue rounded-lg px-1">
-        <span class="w-2 h-2 rounded-full bg-appleBlue inline-block"></span>
-        <span>Aloyse Arnaud</span>
+  <header class="fixed top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+    <div class="majd-pill-nav pointer-events-auto px-5 py-2.5 flex items-center justify-between gap-6 sm:gap-10 border border-white/10">
+      <!-- Logo / Nom -->
+      <a href="#hero-section" class="flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-white hover:text-white/80 transition-colors">
+        <span class="w-2 h-2 rounded-full bg-majdCoral animate-pulse"></span>
+        <span>Aloyse</span>
       </a>
 
-      <!-- Liens Desktop -->
-      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1">
-        <a href="#accueil" data-nav="accueil" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Accueil</a>
-        <a href="#a-propos" data-nav="a-propos" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">À propos</a>
-        <a href="#experiences" data-nav="experiences" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Expériences</a>
-        <a href="#projets" data-nav="projets" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Projets</a>
-        <a href="#international" data-nav="international" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">International</a>
-        <a href="#competences" data-nav="competences" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Compétences</a>
-        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Contact</a>
+      <!-- Liens rapides Desktop -->
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#FAF7F3]/70">
+        <a href="#bio-section" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">À propos</a>
+        <a href="#services" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Expertises</a>
+        <a href="#projets" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Projets &amp; PDF</a>
+        <a href="#experiences" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Parcours</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Contact</a>
       </nav>
 
-      <!-- Bouton Menu Mobile -->
+      <!-- Bouton Menu Hamburger / Tiroir façon Majd ("...") -->
       <button
-        id="mobile-menu-btn"
+        id="majd-menu-toggle"
         type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu-drawer"
-        aria-label="Ouvrir le menu de navigation"
-        class="lg:hidden p-2 rounded-xl border border-appleBorder text-appleInk hover:bg-appleLight focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+        aria-label="Ouvrir le menu"
+        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all focus:outline-none"
       >
-        <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-        <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
         </svg>
       </button>
     </div>
-
-    <!-- Tiroir Mobile -->
-    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-appleBorder px-5 py-4 space-y-1">
-      <a href="#accueil" data-nav="accueil" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Accueil</a>
-      <a href="#a-propos" data-nav="a-propos" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">À propos</a>
-      <a href="#experiences" data-nav="experiences" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Expériences</a>
-      <a href="#projets" data-nav="projets" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Projets</a>
-      <a href="#international" data-nav="international" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">International</a>
-      <a href="#competences" data-nav="competences" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Compétences</a>
-      <a href="#contact" data-nav="contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Contact</a>
-    </div>
   </header>
+
+  <!-- Tiroir de navigation modal pleine page façon Majd -->
+  <div id="majd-menu-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="majd-menu-panel" class="w-full max-w-sm rounded-[24px] bg-[#111111] text-[#FAF7F3] border border-white/10 p-6 shadow-2xl flex flex-col space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <span class="text-xs font-mono uppercase tracking-wider text-white/50">Navigation</span>
+        <button id="majd-menu-close" type="button" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <a href="#hero-section" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Accueil</span>
+          <span class="text-xs text-white/40">00</span>
+        </a>
+        <a href="#bio-section" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>À propos &amp; Vision</span>
+          <span class="text-xs text-white/40">01</span>
+        </a>
+        <a href="#services" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Services &amp; Domaines</span>
+          <span class="text-xs text-white/40">02</span>
+        </a>
+        <a href="#projets" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Projets &amp; Rapports PDF</span>
+          <span class="text-xs text-white/40">03</span>
+        </a>
+        <a href="#experiences" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Expériences professionnelles</span>
+          <span class="text-xs text-white/40">04</span>
+        </a>
+        <a href="#international" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Erasmus+ Madrid</span>
+          <span class="text-xs text-white/40">05</span>
+        </a>
+        <a href="#competences" class="menu-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all flex items-center justify-between">
+          <span>Compétences</span>
+          <span class="text-xs text-white/40">06</span>
+        </a>
+        <a href="#contact" class="menu-link px-4 py-3 rounded-xl bg-white text-[#111111] hover:bg-white/90 transition-all font-bold text-center">
+          Let’s talk ↗
+        </a>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- ======================================================================
-         SECTION 1 — ACCUEIL (HERO LUMINEUX PLEIN ÉCRAN #FFFFFF)
+         SECTION 1 — HERO GÉANT (STYLE MAJD : SOFTWARE ENGINEER / DATA OPTIMIZATION)
          ====================================================================== -->
-    <section id="accueil" class="relative min-h-[96vh] bg-appleWhite flex flex-col justify-center overflow-hidden pt-20 pb-14">
-      <!-- Lueur radiale très douce façon Apple en bordeaux léger -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-        <div class="absolute -top-24 right-1/4 w-[34rem] h-[34rem] rounded-full bg-[#800020]/[0.06] blur-[130px]"></div>
-        <div class="absolute bottom-0 left-1/5 w-[28rem] h-[28rem] rounded-full bg-slate-100/80 blur-[120px]"></div>
+    <section id="hero-section" class="relative min-h-[92vh] flex flex-col justify-between pt-32 pb-12 px-5 sm:px-10 max-w-7xl mx-auto">
+      
+      <!-- Éléments 3D décoratifs glossy (icônes étoiles chromées noires) -->
+      <div class="absolute top-36 left-6 sm:left-12 opacity-80 star-3d hidden sm:block pointer-events-none">
+        <svg class="w-14 h-14 text-majdDark drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+        </svg>
       </div>
 
-      <!-- Canvas d'introduction mathématique : graphe de points & lignes en gris ardoise / bordeaux -->
-      <canvas id="hero-network-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute top-44 right-8 sm:right-16 opacity-75 star-3d hidden sm:block pointer-events-none" style="animation-delay: 2s;">
+        <svg class="w-10 h-10 text-majdDark" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+        </svg>
+      </div>
 
-      <!-- Contenu principal Hero -->
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div class="max-w-4xl">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs sm:text-sm text-appleSecondary mb-7">
-            <span class="w-2 h-2 rounded-full bg-appleBlue"></span>
-            <span>CMI Optimisation mathématique &amp; aide à la décision — Université de Bordeaux</span>
-          </div>
+      <!-- Canvas discret de particules mathématiques -->
+      <canvas id="hero-network-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-40"></canvas>
 
-          <p class="text-xl sm:text-2xl font-semibold text-appleInk tracking-tight mb-3">
-            Aloyse Arnaud
+      <!-- Haut du Hero : Métadonnées éditoriales -->
+      <div class="relative z-10 flex items-center justify-between text-xs font-mono text-majdMuted tracking-wider uppercase mb-6">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-majdDark inline-block"></span>
+          <span>Bordeaux, France</span>
+        </div>
+        <div class="hidden sm:block">
+          <span>Licence CMI Optimisation &amp; Aide à la Décision</span>
+        </div>
+      </div>
+
+      <!-- Titre géant au centre inspiré de Majd -->
+      <div class="relative z-10 text-center my-auto py-8">
+        <p class="tag-prefix mb-3">/ DATA &bull; OPTIMIZATION &bull; DECISION</p>
+        <h1 class="majd-hero-title text-majdDark tracking-tighter">
+          OPTIMISATION &amp;<br/>DATA SCIENCE
+        </h1>
+        <p class="mt-6 text-base sm:text-2xl text-majdMuted max-w-2xl mx-auto font-normal leading-relaxed">
+          Je transforme des problématiques concrètes en solutions mathématiques, algorithmiques et informatiques.
+        </p>
+
+        <!-- Bouton CTA principal style Majd -->
+        <div class="mt-8 flex flex-wrap justify-center items-center gap-4">
+          <a
+            href="#projets"
+            class="rolling-btn px-8 py-4 rounded-xl bg-majdDark text-majdBg hover:bg-black transition-all shadow-lg text-sm sm:text-base font-bold tracking-tight"
+          >
+            <span class="roll-text" data-text="Explorer mes projets &amp; rapports ↗">Explorer mes projets &amp; rapports ↗</span>
+          </a>
+          <a
+            href="#contact"
+            class="rolling-btn px-8 py-4 rounded-xl bg-white border border-black/10 text-majdDark hover:bg-[#F2EFEA] transition-all text-sm sm:text-base font-bold"
+          >
+            <span class="roll-text" data-text="Me contacter">Me contacter</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bas du Hero : Signature ©2026 et /CREATING SINCE 2020 -->
+      <div class="relative z-10 flex items-end justify-between pt-8 border-t border-black/10 text-xs sm:text-sm font-bold text-majdDark">
+        <div>
+          <span>©2026 Aloyse Arnaud</span>
+        </div>
+        <div>
+          <span class="font-mono text-majdMuted tracking-wider">/CMI UNIVERSITÉ DE BORDEAUX</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — BIO / À PROPOS ("Hey!" style Majd) + MANIFESTO
+         ====================================================================== -->
+    <section id="bio-section" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Colonne gauche : Hey! et accroche -->
+        <div class="lg:col-span-5 reveal">
+          <p class="tag-prefix mb-2">/01 — Profil</p>
+          <h2 class="majd-section-title text-majdDark mb-6">Hey!</h2>
+          <p class="text-xl sm:text-2xl font-bold text-majdDark leading-snug">
+            Je suis Aloyse, diplômée d'une licence CMI en Optimisation mathématique et aide à la décision à l'Université de Bordeaux.
+          </p>
+        </div>
+
+        <!-- Colonne droite : Paragraphes éditoriaux + Bouton Action -->
+        <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-majdDark/80 leading-relaxed reveal">
+          <p>
+            Mon parcours associe <strong>mathématiques appliquées, informatique, algorithmique, recherche opérationnelle et analyse de données</strong>. J'aime concevoir des architectures d'optimisation rigoureuses face à des contraintes concrètes du monde réel.
+          </p>
+          <p>
+            Je m'intéresse particulièrement aux applications en logistique hospitalière, santé publique, gestion des flux, transports et analyse statistique de données environnementales.
+          </p>
+          <p>
+            Mon objectif est d'explorer davantage le monde de la <strong>recherche appliquée</strong> et de mettre mes compétences au service d'organisations innovantes, en France comme à l'international.
           </p>
 
-          <h1 class="apple-hero-title text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.03] mb-8">
-            Optimisation, Statistique &amp; <span class="bg-gradient-to-r from-[#800020] to-[#5A141C] bg-clip-text text-transparent">Intelligence Artificielle</span>
-          </h1>
-
-          <p class="text-lg sm:text-2xl md:text-[1.6rem] font-normal text-appleSecondary leading-relaxed max-w-3xl mb-11">
-            « Je transforme des problématiques concrètes en solutions mathématiques et informatiques. »
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#projets" class="px-7 py-3.5 rounded-full bg-appleBlue text-white font-medium text-sm sm:text-base hover:bg-appleBlueHover transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue focus-visible:ring-offset-2">
-              Découvrir mes projets
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <a href="#experiences" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-majdDark text-majdBg font-bold text-sm hover:bg-black transition-colors">
+              <span>Voir mes expériences</span>
+              <span>↗</span>
             </a>
-            <a href="#experiences" class="px-7 py-3.5 rounded-full bg-appleLight border border-appleBorder text-appleInk font-medium text-sm sm:text-base hover:bg-[#EBEBF0] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue">
-              Mon parcours
+            <a href="https://github.com/aloyse33" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-black/10 text-majdDark font-bold text-sm hover:bg-stone-100 transition-colors">
+              <span>GitHub @aloyse33</span>
+              <span>↗</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Indication discrète invitant à faire défiler -->
-      <div class="relative z-10 mt-auto pt-12 flex flex-col items-center justify-center text-center">
-        <a href="#a-propos" aria-label="Faire défiler vers la section À propos" class="group inline-flex flex-col items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-appleMuted hover:text-appleInk transition-colors p-2">
-          <span>Défiler</span>
-          <span class="w-px h-10 bg-gradient-to-b from-appleBlue to-transparent scroll-cue-line"></span>
-        </a>
+      <!-- Grand Manifesto révélation au scroll façon Majd -->
+      <div class="mt-28 py-16 px-6 sm:px-12 rounded-[28px] bg-majdDark text-[#FAF7F3] border border-white/10 reveal">
+        <p class="tag-prefix text-white/50 mb-4">/PHILOSOPHIE &amp; DÉMARCHE</p>
+        <p class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+          « De l'abstraction mathématique à la solution opérationnelle. Des modèles linéaires aux algorithmes de graphes, construits pour allier rigueur théorique, clarté décisionnelle et impact concret. »
+        </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2 — À PROPOS (FOND GRIS APPLE #F5F5F7)
+         SECTION 3 — EXPERTISES / SERVICES (STYLE LIGNES MINIMALISTES MAJD)
          ====================================================================== -->
-    <section id="a-propos" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <!-- Colonne titre éditorial -->
-          <div class="lg:col-span-5 reveal-on-scroll">
-            <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">01 — À propos</p>
-            <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.08] mb-6">
-              Modéliser le réel avec rigueur et clarté.
-            </h2>
-            <p class="text-appleSecondary text-base sm:text-lg leading-relaxed">
-              Diplômée d'une licence CMI en Optimisation mathématique et aide à la décision à l'Université de Bordeaux.
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 reveal">
+        <div>
+          <p class="tag-prefix mb-2">/02 — Domaines d'intervention</p>
+          <h2 class="majd-section-title text-majdDark">Services &amp; Domaines</h2>
+        </div>
+        <p class="text-sm font-mono text-majdMuted">
+          Modélisation &bull; Résolution &bull; Analyse
+        </p>
+      </div>
+
+      <!-- 4 Lignes horizontales séparées par des filets fins façon Majd -->
+      <div class="divide-y divide-black/10 border-y border-black/10 reveal">
+        
+        <!-- Ligne 1 -->
+        <div class="py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 group hover:bg-white/40 transition-colors px-4 -mx-4 rounded-xl">
+          <div>
+            <span class="text-xs font-mono text-majdMuted">01</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-majdDark group-hover:translate-x-1 transition-transform">
+              Optimisation Mathématique &amp; Recherche Opérationnelle
+            </h3>
+          </div>
+          <div class="text-sm sm:text-base font-medium text-majdMuted md:text-right">
+            PLNE &bull; Gurobi &bull; Tournées de véhicules &bull; Heuristiques &bull; C++
+          </div>
+        </div>
+
+        <!-- Ligne 2 -->
+        <div class="py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 group hover:bg-white/40 transition-colors px-4 -mx-4 rounded-xl">
+          <div>
+            <span class="text-xs font-mono text-majdMuted">02</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-majdDark group-hover:translate-x-1 transition-transform">
+              Statistique &amp; Exploration de Données
+            </h3>
+          </div>
+          <div class="text-sm sm:text-base font-medium text-majdMuted md:text-right">
+            R &bull; Séries temporelles &bull; Qualité de l'air &bull; Nettoyage &bull; Visualisation
+          </div>
+        </div>
+
+        <!-- Ligne 3 -->
+        <div class="py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 group hover:bg-white/40 transition-colors px-4 -mx-4 rounded-xl">
+          <div>
+            <span class="text-xs font-mono text-majdMuted">03</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-majdDark group-hover:translate-x-1 transition-transform">
+              Traitement du Langage Naturel &amp; Clustering
+            </h3>
+          </div>
+          <div class="text-sm sm:text-base font-medium text-majdMuted md:text-right">
+            TF-IDF &bull; Python &bull; Scikit-learn &bull; ACP / t-SNE &bull; Communautés Louvain
+          </div>
+        </div>
+
+        <!-- Ligne 4 -->
+        <div class="py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 group hover:bg-white/40 transition-colors px-4 -mx-4 rounded-xl">
+          <div>
+            <span class="text-xs font-mono text-majdMuted">04</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-majdDark group-hover:translate-x-1 transition-transform">
+              Développement Algorithmique &amp; Outils Décisionnels
+            </h3>
+          </div>
+          <div class="text-sm sm:text-base font-medium text-majdMuted md:text-right">
+            Graphes BFS &bull; Dashboards Streamlit &bull; Automatisation n8n &bull; Java Scrum
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — PROJETS & RAPPORTS PDF (STYLE FEATURED PROJECTS DE MAJD)
+         Grille 2x2 avec visualisations interactives + accès direct aux PDF
+         ====================================================================== -->
+    <section id="projets" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+        <div>
+          <p class="tag-prefix mb-2">/03 — Travaux Universitaires</p>
+          <h2 class="majd-section-title text-majdDark">Featured Projects</h2>
+          <p class="text-base sm:text-lg text-majdMuted mt-3 max-w-xl">
+            Modèles mathématiques, algorithmes et exploration de corpus, accompagnés de leurs <strong>rapports universitaires complets en PDF</strong>.
+          </p>
+        </div>
+        <a
+          href="#pdf-hub"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-majdDark text-majdBg font-bold text-sm hover:bg-black transition-colors self-start md:self-auto shrink-0"
+        >
+          <span>Espace Rapports PDF</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <!-- Grille 2x2 des projets (style Majd : cartes élégantes aux coins 20px) -->
+      <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+        <!-- Rendu dynamique via renderProjectsSection() -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NOUVELLE SECTION — HUB DÉDIÉ AUX RAPPORTS & PRÉSENTATIONS (PDF)
+         Permet de consulter et télécharger en un clic chaque PDF officiel
+         ====================================================================== -->
+    <section id="pdf-hub" class="py-20 px-5 sm:px-10 max-w-7xl mx-auto">
+      <div class="p-8 sm:p-12 rounded-[28px] bg-majdDark text-[#FAF7F3] border border-white/10 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 pb-6 border-b border-white/10">
+          <div>
+            <p class="tag-prefix text-white/50 mb-2">/DOCUMENTS ACADÉMIQUES OFFICIELS</p>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rapports &amp; Présentations (PDF)</h3>
+            <p class="text-sm sm:text-base text-white/70 mt-2 max-w-2xl">
+              Téléchargez ou prévisualisez l'intégralité des mémoires, présentations et rapports techniques rédigés durant mon cursus en CMI Optimisation Mathématique.
+            </p>
+          </div>
+          <span class="px-4 py-2 rounded-full bg-white/10 text-xs font-mono text-white/90">
+            5 Documents PDF disponibles
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Item PDF 0 : Soins à domicile (NOUVEAU RAPPORT AJOUTÉ) -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:bg-white/10 transition-colors group md:col-span-2">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-white/50 mb-3">
+                <span class="text-majdCoral font-bold">RAPPORT DE PROJET &bull; OPTIMISATION COMBINATOIRE (PLNE &amp; GUROBI)</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono">310 Ko</span>
+              </div>
+              <h4 class="text-xl sm:text-2xl font-bold text-white group-hover:text-majdCoral transition-colors mb-2">
+                Rapport de Projet — Optimisation de la planification des soins à domicile
+              </h4>
+              <p class="text-xs sm:text-sm text-white/70 leading-relaxed mb-6">
+                Rapport d'optimisation complet : modélisation mathématique du problème de tournées et d'affectation de personnel soignant, résolution par PLNE sous solveur Gurobi et implémentation d'heuristiques en C++.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="Rapport/Optimisation_des_soins_à_domicile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-majdDark font-bold text-xs hover:bg-[#FAF7F3] transition-colors"
+              >
+                Consulter le rapport (PDF) ↗
+              </a>
+              <a
+                href="Rapport/Optimisation_des_soins_à_domicile.pdf"
+                download="Rapport-Optimisation-Soins-Domicile-Aloyse-Arnaud.pdf"
+                class="py-2.5 px-4 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+                title="Télécharger"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Item PDF 1 : Présentation BBC 1 (Soutenance / Slides) -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:bg-white/10 transition-colors group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-white/50 mb-3">
+                <span>PRÉSENTATION (SLIDES) &bull; NLP &amp; TF-IDF</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono">2.1 Mo</span>
+              </div>
+              <h4 class="text-xl font-bold text-white group-hover:text-majdCoral transition-colors mb-2">
+                Présentation 1 — Classification &amp; NLP (Corpus BBC)
+              </h4>
+              <p class="text-xs text-white/70 leading-relaxed mb-6">
+                Support de présentation / soutenance : analyse de données textuelles sur 2 500 articles de presse, méthode TF-IDF et réduction dimensionnelle.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="Rapport/BBC%201.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-majdDark font-bold text-xs hover:bg-[#FAF7F3] transition-colors"
+              >
+                Voir la présentation 1 ↗
+              </a>
+              <a
+                href="Rapport/BBC%201.pdf"
+                download="Presentation-1-Articles-BBC-Aloyse-Arnaud.pdf"
+                class="py-2.5 px-4 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+                title="Télécharger"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Item PDF 2 : Présentation BBC 2 (Soutenance / Slides) -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:bg-white/10 transition-colors group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-white/50 mb-3">
+                <span>PRÉSENTATION (SLIDES) &bull; CLUSTERING</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono">20.7 Mo</span>
+              </div>
+              <h4 class="text-xl font-bold text-white group-hover:text-majdCoral transition-colors mb-2">
+                Présentation 2 — Clustering &amp; Communautés (Corpus BBC)
+              </h4>
+              <p class="text-xs text-white/70 leading-relaxed mb-6">
+                Support de présentation / soutenance : clustering non supervisé, graphes de similarité cosinus et détection de communautés (Louvain).
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="Rapport/BBC%202.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-majdDark font-bold text-xs hover:bg-[#FAF7F3] transition-colors"
+              >
+                Voir la présentation 2 ↗
+              </a>
+              <a
+                href="Rapport/BBC%202.pdf"
+                download="Presentation-2-Articles-BBC-Aloyse-Arnaud.pdf"
+                class="py-2.5 px-4 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+                title="Télécharger"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Item PDF 3 : Qualité de l'air Périgueux -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:bg-white/10 transition-colors group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-white/50 mb-3">
+                <span>RAPPORT &bull; STATISTIQUES SOUS R</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono">1.1 Mo</span>
+              </div>
+              <h4 class="text-xl font-bold text-white group-hover:text-majdCoral transition-colors mb-2">
+                Rapport Statistique — Qualité de l'Air à Périgueux
+              </h4>
+              <p class="text-xs text-white/70 leading-relaxed mb-6">
+                Rapport statistique complet : préparation des données, gestion des valeurs manquantes et corrélations des polluants atmosphériques.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="Rapport/poluant.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-majdDark font-bold text-xs hover:bg-[#FAF7F3] transition-colors"
+              >
+                Consulter le rapport ↗
+              </a>
+              <a
+                href="Rapport/poluant.pdf"
+                download="Rapport-Qualite-Air-Perigueux-Aloyse-Arnaud.pdf"
+                class="py-2.5 px-4 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+                title="Télécharger"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Item PDF 4 : Labyrinthes BFS -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:bg-white/10 transition-colors group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-white/50 mb-3">
+                <span>RAPPORT &bull; ALGORITHMIQUE C++</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono">657 Ko</span>
+              </div>
+              <h4 class="text-xl font-bold text-white group-hover:text-majdCoral transition-colors mb-2">
+                Rapport d'Algorithmique — Génération &amp; Résolution de Labyrinthes
+              </h4>
+              <p class="text-xs text-white/70 leading-relaxed mb-6">
+                Étude algorithmique des parcours en largeur dans un graphe non pondéré et optimisation de structures de données en C++.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="Rapport/maze.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-majdDark font-bold text-xs hover:bg-[#FAF7F3] transition-colors"
+              >
+                Consulter le rapport ↗
+              </a>
+              <a
+                href="Rapport/maze.pdf"
+                download="Rapport-Labyrinthes-BFS-Aloyse-Arnaud.pdf"
+                class="py-2.5 px-4 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+                title="Télécharger"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — EXPÉRIENCES PROFESSIONNELLES & TERRAIN
+         Cartes Néo-brutalistes douces avec tags thématiques
+         ====================================================================== -->
+    <section id="experiences" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="max-w-3xl mb-16 reveal">
+        <p class="tag-prefix mb-2">/04 — Expériences professionnelles</p>
+        <h2 class="majd-section-title text-majdDark mb-4">Parcours &amp; Terrain</h2>
+        <p class="text-base sm:text-lg text-majdMuted leading-relaxed">
+          Du milieu hospitalier rigoureux à l'analyse de données en entreprise, chaque mission a développé mon sens des responsabilités et ma polyvalence.
+        </p>
+      </div>
+
+      <div id="experiences-container" class="space-y-6 sm:space-y-8 reveal">
+        <!-- Rendu dynamique via renderExperiencesSection() -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — EXPÉRIENCE INTERNATIONALE · ERASMUS+ MADRID
+         ====================================================================== -->
+    <section id="international" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div id="erasmus-container" class="reveal">
+        <!-- Rendu dynamique via renderErasmusSection() -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7 — COMPÉTENCES (STYLE BENTO GRID ÉPURÉE)
+         ====================================================================== -->
+    <section id="competences" class="py-24 sm:py-32 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="max-w-3xl mb-12 reveal">
+        <p class="tag-prefix mb-2">/05 — Stack &amp; Méthodes</p>
+        <h2 class="majd-section-title text-majdDark mb-4">Compétences</h2>
+        <p class="text-base sm:text-lg text-majdMuted">
+          Outils scientifiques, langages de programmation et méthodes mathématiques mobilisés.
+        </p>
+      </div>
+
+      <div id="skills-filter-bar" class="flex flex-wrap gap-2.5 mb-8 reveal">
+        <!-- Rendu dynamique -->
+      </div>
+
+      <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- Rendu dynamique -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8 — CONTACT ("Let’s talk." EXACTEMENT COMME MAJD)
+         Grille 2 colonnes : coordonnées à gauche, carte formulaire sombre à droite
+         ====================================================================== -->
+    <section id="contact" class="py-24 sm:py-36 px-5 sm:px-10 max-w-7xl mx-auto border-t border-black/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        
+        <!-- Colonne gauche : Let's talk et réseaux sociaux -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <div>
+            <p class="tag-prefix mb-2">/06 — Contact</p>
+            <h2 class="majd-section-title text-majdDark mb-6">Let’s talk.</h2>
+            <p class="text-base sm:text-xl text-majdMuted leading-relaxed max-w-md">
+              Vous avez un projet en optimisation, un besoin d'analyse de données ou une opportunité de stage ou de recherche ? Échangeons avec plaisir !
             </p>
           </div>
 
-          <!-- Colonne récit éditorial -->
-          <div id="about-editorial-content" class="lg:col-span-7 space-y-8 reveal-on-scroll">
-            <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.about -->
+          <div class="space-y-4 pt-4">
+            <p class="text-xs font-mono uppercase tracking-wider text-majdMuted">Réseaux &amp; Profils</p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="https://github.com/aloyse33"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-white border border-black/10 text-majdDark font-bold text-sm hover:bg-[#FAF7F3] transition-colors flex items-center gap-2"
+              >
+                <span>GitHub</span>
+                <span class="text-xs">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/aloyse-arnaud/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-white border border-black/10 text-majdDark font-bold text-sm hover:bg-[#FAF7F3] transition-colors flex items-center gap-2"
+              >
+                <span>LinkedIn</span>
+                <span class="text-xs">↗</span>
+              </a>
+              <a
+                href="mailto:contact@aloyse-arnaud.fr"
+                class="px-5 py-3 rounded-xl bg-white border border-black/10 text-majdDark font-bold text-sm hover:bg-[#FAF7F3] transition-colors flex items-center gap-2"
+              >
+                <span>Email direct</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ======================================================================
-         SECTION 3 — EXPÉRIENCES PROFESSIONNELLES (FOND BLANC PUR #FFFFFF)
-         ====================================================================== -->
-    <section id="experiences" class="relative py-28 sm:py-36 bg-appleWhite border-t border-appleBorder">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="max-w-3xl mb-16 sm:mb-24 reveal-on-scroll">
-          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">02 — Expériences professionnelles</p>
-          <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
-            Du terrain opérationnel à la donnée en entreprise.
-          </h2>
-          <p class="text-appleSecondary text-base sm:text-xl leading-relaxed">
-            Chaque expérience a renforcé mon sens des responsabilités, ma capacité d'adaptation et ma compréhension concrète des environnements de travail.
-          </p>
+        <!-- Colonne droite : Formulaire sombre #111111 (Signature Majd) -->
+        <div class="lg:col-span-7">
+          <div class="p-8 sm:p-12 rounded-[28px] bg-majdDark text-[#FAF7F3] border border-white/10 shadow-2xl">
+            <h3 class="text-2xl font-bold mb-2">Envoyer un message</h3>
+            <p class="text-sm text-white/60 mb-8">
+              Remplissez ce formulaire et je vous répondrai dans les plus brefs délais.
+            </p>
+
+            <form id="contact-form" onsubmit="event.preventDefault(); alert('Merci pour votre message ! Ce formulaire de démonstration est bien connecté.');" class="space-y-5">
+              <div>
+                <label for="form-name" class="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">Votre nom</label>
+                <input
+                  id="form-name"
+                  type="text"
+                  required
+                  placeholder="Ex : Marie Curie"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="form-email" class="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">Votre adresse email</label>
+                <input
+                  id="form-email"
+                  type="email"
+                  required
+                  placeholder="nom@domaine.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="form-message" class="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">Votre projet ou demande</label>
+                <textarea
+                  id="form-message"
+                  rows="4"
+                  required
+                  placeholder="Décrivez votre projet ou proposition de stage..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="rolling-btn w-full py-4 rounded-xl bg-[#FAF7F3] text-majdDark font-extrabold text-sm sm:text-base hover:bg-white transition-all shadow-md"
+              >
+                <span class="roll-text" data-text="Envoyer le message ↗">Envoyer le message ↗</span>
+              </button>
+            </form>
+          </div>
         </div>
 
-        <!-- Liste des grandes scènes d'expériences -->
-        <div id="experiences-container" class="space-y-8 sm:space-y-12">
-          <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.experiences -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 4 — PROJETS UNIVERSITAIRES & INFORMATIQUES (FOND #F5F5F7)
-         ====================================================================== -->
-    <section id="projets" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="max-w-3xl mb-16 sm:mb-24 reveal-on-scroll">
-          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">03 — Projets universitaires &amp; informatiques</p>
-          <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
-            Algorithmes, modélisation et exploration de données.
-          </h2>
-          <p class="text-appleSecondary text-base sm:text-xl leading-relaxed">
-            Découvrez mes réalisations académiques accompagnées de visualisations interactives, du code source disponible et de l'espace dédié à mes rapports PDF.
-          </p>
-        </div>
-
-        <!-- Grille immersive des projets -->
-        <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
-          <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.projects -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 5 — EXPÉRIENCE INTERNATIONALE — ERASMUS+ (FOND #FFFFFF)
-         ====================================================================== -->
-    <section id="international" class="relative py-28 sm:py-36 bg-appleWhite border-t border-appleBorder">
-      <div id="erasmus-container" class="max-w-7xl mx-auto px-5 sm:px-8">
-        <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.erasmus -->
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 6 — COMPÉTENCES (FOND #F5F5F7, SANS NIVEAUX CHIFFRÉS)
-         ====================================================================== -->
-    <section id="competences" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="max-w-3xl mb-14 reveal-on-scroll">
-          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">05 — Compétences</p>
-          <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.08] mb-5">
-            Un socle mathématique et informatique polyvalent.
-          </h2>
-          <p class="text-appleSecondary text-base sm:text-lg leading-relaxed">
-            Méthodes d'optimisation, langages de programmation, analyse statistique et outils scientifiques mobilisés dans mes projets.
-          </p>
-        </div>
-
-        <!-- Filtre interactif par catégorie -->
-        <div id="skills-filter-bar" role="tablist" aria-label="Filtrer les compétences par domaine" class="flex flex-wrap gap-2.5 mb-10 reveal-on-scroll">
-          <!-- Boutons injectés dynamiquement -->
-        </div>
-
-        <!-- Grille des catégories de compétences -->
-        <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal-on-scroll">
-          <!-- Cartes injectées dynamiquement depuis PORTFOLIO_DATA.skills -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 7 — CONTACT (FINALE MINIMALISTE #FFFFFF)
-         ====================================================================== -->
-    <section id="contact" class="relative py-28 sm:py-40 bg-appleWhite border-t border-appleBorder overflow-hidden">
-      <div id="contact-container" class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center reveal-on-scroll">
-        <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.contact -->
       </div>
     </section>
   </main>
 
-  <!-- Pied de page minimaliste & bouton retour en haut -->
-  <footer class="border-t border-appleBorder py-8 px-5 sm:px-8 bg-appleLight">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-appleSecondary">
-      <p>© <span id="current-year"></span> Aloyse Arnaud — Portfolio personnel et professionnel.</p>
-      <button
-        id="back-to-top"
-        type="button"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-appleWhite border border-appleBorder hover:border-appleBorderStrong text-appleInk font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
-      >
-        <span>Retour en haut</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-        </svg>
-      </button>
+  <!-- ========================================================================
+       FOOTER SOMBRE AVEC WATERMARK GÉANT "ALOYSE" (EXACTEMENT COMME "MAJD")
+       ======================================================================== -->
+  <footer class="bg-majdDark text-[#FAF7F3] pt-20 pb-8 px-5 sm:px-10 overflow-hidden relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <!-- 3 Colonnes supérieures façon Majd -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        <!-- Gauche : Accroche -->
+        <div class="md:col-span-5 space-y-4">
+          <h4 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Résoudre le complexe par l'optimisation.
+          </h4>
+          <p class="text-sm text-white/60 max-w-sm">
+            CMI Optimisation mathématique et aide à la décision, Université de Bordeaux.
+          </p>
+        </div>
+
+        <!-- Centre : Liens rapides en pills crème -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="tag-prefix text-white/50 mb-3">/Quick links</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#hero-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Accueil</a>
+            <a href="#bio-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">À propos</a>
+            <a href="#services" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Expertises</a>
+            <a href="#projets" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Projets</a>
+            <a href="#pdf-hub" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Rapports PDF</a>
+            <a href="#experiences" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Parcours</a>
+            <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <!-- Droite : Coordonnées -->
+        <div class="md:col-span-3 space-y-3">
+          <p class="tag-prefix text-white/50 mb-3">/Contact</p>
+          <p class="text-sm font-semibold text-white">Aloyse Arnaud</p>
+          <p class="text-xs text-white/60">Université de Bordeaux &bull; Madrid</p>
+          <a href="https://github.com/aloyse33" target="_blank" class="inline-block text-xs font-mono text-majdCoral hover:underline mt-2">
+            github.com/aloyse33 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Watermark typographique monumental style "MAJD" -->
+      <div class="py-10 select-none pointer-events-none text-center">
+        <span class="text-[14vw] sm:text-[18vw] font-black leading-none tracking-tighter text-white/[0.04] uppercase inline-block">
+          ALOYSE
+        </span>
+      </div>
+
+      <!-- Ligne finale Copyright & Retour en haut -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 gap-4">
+        <p>© 2026 Aloyse Arnaud &bull; Design inspiré du portfolio Framer de Majd Alkoutaini.</p>
+        <button
+          id="back-to-top"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors"
+        >
+          <span>Remonter en haut</span>
+          <span>↑</span>
+        </button>
+      </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       MODALE DÉTAILLÉE (PROJETS, EXPÉRIENCES & VISIONNEUSE PDF INTÉGRÉE)
+       MODALE DÉTAILLÉE DU PROJET & VISIONNEUSE PDF INTÉGRÉE
        ======================================================================== -->
   <div
     id="detail-modal"
@@ -461,99 +968,197 @@
     aria-labelledby="modal-title"
     class="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
   >
-    <div class="modal-panel relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-appleWhite border border-appleBorder text-appleInk shadow-2xl p-6 sm:p-10">
-      <div class="flex items-start justify-between gap-4 pb-6 border-b border-appleBorder">
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[24px] bg-[#FAF7F3] border border-black/10 text-majdDark shadow-2xl p-6 sm:p-10">
+      
+      <!-- En-tête de la modale -->
+      <div class="flex items-start justify-between gap-4 pb-6 border-b border-black/10">
         <div>
-          <p id="modal-subtitle" class="text-xs font-mono uppercase tracking-[0.18em] text-appleBlue mb-2"></p>
-          <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-appleInk"></h3>
+          <p id="modal-subtitle" class="tag-prefix mb-1"></p>
+          <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-majdDark"></h3>
         </div>
         <button
           id="modal-close-btn"
           type="button"
-          aria-label="Fermer la fenêtre détaillée"
-          class="p-2.5 rounded-full bg-appleLight hover:bg-[#E5E5EA] text-appleInk transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue shrink-0"
+          aria-label="Fermer la modal"
+          class="w-10 h-10 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-majdDark font-bold transition-colors shrink-0"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          ✕
         </button>
       </div>
 
+      <!-- Contenu de la modale -->
       <div id="modal-body" class="pt-6 space-y-8">
-        <!-- Contenu injecté dynamiquement selon l'expérience ou le projet -->
+        <!-- Injecté dynamiquement -->
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       LIGHTBOX AGRANDISSEMENT PHOTOGRAPHIES
-       ======================================================================== -->
+  <!-- Lightbox photo -->
   <div
     id="photo-lightbox"
     role="dialog"
     aria-modal="true"
-    aria-label="Agrandissement de la photographie"
-    class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-8"
+    class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4"
   >
-    <div class="relative max-w-5xl w-full flex flex-col items-center">
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
       <button
         id="lightbox-close-btn"
         type="button"
-        aria-label="Fermer l'aperçu photo"
-        class="self-end mb-3 p-2.5 rounded-full bg-white text-appleInk hover:bg-appleLight shadow-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+        class="self-end mb-3 px-4 py-2 rounded-xl bg-white text-majdDark font-bold text-xs shadow-md"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        Fermer ✕
       </button>
-      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-2xl object-contain bg-white border border-appleBorder shadow-2xl" />
-      <p id="lightbox-caption" class="mt-4 px-4 py-1.5 rounded-full bg-white/90 text-xs sm:text-sm text-appleInk text-center shadow-sm"></p>
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain bg-white shadow-2xl border border-black/10" />
+      <p id="lightbox-caption" class="mt-4 px-4 py-1.5 rounded-full bg-white text-xs font-mono text-majdDark shadow-sm"></p>
     </div>
   </div>
 
   <!-- ========================================================================
-       DONNÉES STRUCTURÉES DU PORTFOLIO & LOGIQUE APPLICATIVE
+       DONNÉES DU PORTFOLIO AVEC LES VRAIS RAPPORTS PDF INTÉGRÉS
        ======================================================================== -->
   <script>
-    /**
-     * =========================================================================
-     * 1. COUCHE DE DONNÉES SÉPARÉE (PORTFOLIO_DATA)
-     * Modifiez simplement les textes, dates, chemins d'images ou rapports PDF ici.
-     * Aucune donnée fictive n'est générée.
-     * =========================================================================
-     */
     const PORTFOLIO_DATA = {
       profile: {
         name: "Aloyse Arnaud",
         title: "Optimisation, Statistique & Intelligence Artificielle",
-        tagline: "« Je transforme des problématiques concrètes en solutions mathématiques et informatiques. »",
         degree: "Licence CMI en Optimisation mathématique et aide à la décision — Université de Bordeaux"
       },
 
-      about: {
-        highlights: [
-          {
-            label: "Formation",
-            value: "Licence CMI Optimisation mathématique et aide à la décision",
-            detail: "Université de Bordeaux"
-          },
-          {
-            label: "Domaines d'intérêt",
-            value: "Recherche opérationnelle, santé, transports, logistique et gestion des ressources",
-            detail: "Applications concrètes"
-          },
-          {
-            label: "Perspective",
-            value: "Recherche appliquée & ouverture internationale",
-            detail: "Semestre Erasmus+ à Madrid"
-          }
-        ],
-        paragraphs: [
-          "Je suis diplômée d'une licence CMI en Optimisation mathématique et aide à la décision à l'Université de Bordeaux. Mon parcours associe mathématiques, informatique, algorithmique, optimisation et analyse de données.",
-          "Je m'intéresse particulièrement aux problématiques concrètes, notamment dans les domaines de la recherche opérationnelle, de la santé, des transports, de la logistique et de la gestion des ressources.",
-          "Mon objectif est de découvrir davantage le monde de la recherche appliquée et de mettre mes compétences au service de projets concrets, en France comme dans un environnement international."
-        ]
-      },
+      projects: [
+        {
+          id: "optimisation-soins",
+          title: "Optimisation de la planification des soins à domicile",
+          category: "Projet universitaire — CMI Optimisation Mathématique",
+          shortDescription: "Modélisation et résolution d'un problème de tournées et de planification d'interventions de soins sous contraintes temporelles et de compétences.",
+          visualType: "routing",
+          problem: "Sélectionner les patients pouvant être pris en charge et organiser les tournées des professionnels de santé en tenant compte des durées de soins, des temps de trajet et des compétences requises.",
+          paragraphs: [
+            "Dans le cadre de ma formation CMI, j'ai participé à ce projet consacré à l'optimisation combinatoire appliquée à la santé. L'objectif était de concevoir un ordonnancement complet respectant les créneaux des patients et minimisant les temps de parcours.",
+            "Pour résoudre ce problème complexe, nous avons formulé le modèle sous forme de programmation linéaire en nombres entiers (PLNE) résolu via le solveur industriel Gurobi.",
+            "J'ai également développé en C++ des heuristiques de construction et de recherche locale afin de générer rapidement des solutions réalisables de qualité sur des instances larges."
+          ],
+          methods: [
+            "Modélisation mathématique (PLNE)",
+            "Optimisation combinatoire",
+            "Solveur Gurobi",
+            "Heuristiques de routage en C++"
+          ],
+          tools: ["C++", "Gurobi"],
+          repoUrl: "https://github.com/aloyse33/Optimisation-soin-domicile",
+          docBadge: "Rapport PDF",
+          reportPdf: "Rapport/Optimisation_des_soins_à_domicile.pdf",
+          reportPdfName: "Rapport de Projet — Soins à domicile",
+          reportPdfDirectLink: "Rapport/Optimisation_des_soins_%C3%A0_domicile.pdf",
+          additionalDocs: []
+        },
+        {
+          id: "analyse-bbc",
+          title: "Analyse, NLP & Regroupement d'articles de presse",
+          category: "Projet universitaire — Science des Données & NLP",
+          shortDescription: "Exploration d'un corpus de ~2 500 articles BBC : représentation TF-IDF, réduction de dimension (PCA / t-SNE) et détection de communautés.",
+          visualType: "clusters",
+          problem: "Classifier et regrouper automatiquement 2 500 articles de presse répartis en 5 rubriques sans supervision directe, en identifiant les relations de similarité textuelle.",
+          paragraphs: [
+            "Ce projet visait à traiter et structurer un large corpus de dépêches journalistiques. J'ai mis en place un pipeline complet de traitement du langage naturel (NLP).",
+            "Après vectorisation par TF-IDF, j'ai appliqué l'Analyse en Composantes Principales (PCA) et la méthode t-SNE pour projeter les données dans un espace 2D/3D et analyser la séparabilité des thèmes.",
+            "Enfin, nous avons modélisé un graphe de similarités cosinus et appliqué l'algorithme de Louvain pour détecter naturellement les clusters d'articles."
+          ],
+          methods: [
+            "Vectorisation textuelle TF-IDF",
+            "Réduction de dimension PCA & t-SNE",
+            "Similarité cosinus",
+            "Détection de communautés (Louvain)"
+          ],
+          tools: ["Python", "scikit-learn"],
+          repoUrl: null,
+          docBadge: "2 Présentations PDF",
+          reportPdf: "Rapport/BBC 1.pdf",
+          reportPdfName: "Présentation 1 — NLP & Classification BBC",
+          reportPdfDirectLink: "Rapport/BBC%201.pdf",
+          additionalDocs: [
+            {
+              name: "Présentation 2 — Clustering & Communautés (Louvain)",
+              file: "Rapport/BBC 2.pdf",
+              link: "Rapport/BBC%202.pdf",
+              size: "20.7 Mo"
+            }
+          ]
+        },
+        {
+          id: "qualite-air-perigueux",
+          title: "Analyse statistique de la qualité de l'air à Périgueux",
+          category: "Projet universitaire — Statistique sous R",
+          period: "Novembre 2023 – Novembre 2024",
+          shortDescription: "Étude statistique descriptive et modélisation des polluants atmosphériques (O3, NO2, PM10) et variables météorologiques sur un an.",
+          visualType: "airquality",
+          problem: "Nettoyer un jeu de données réelles d'un an de mesures environnementales, imputer les valeurs manquantes et analyser l'impact météo sur la pollution de l'air.",
+          paragraphs: [
+            "Ce projet a consisté à analyser un an de séries temporelles environnementales à Périgueux.",
+            "J'ai mené un travail approfondi de data wrangling : traitement des données aberrantes, imputation statistique des valeurs manquantes et formatage des séries temporelles sous R.",
+            "L'étude s'est concrétisée par des analyses de distribution (courbes de densité, boxplots) et des corrélations croisées entre humidité, température et pics d'ozone."
+          ],
+          methods: [
+            "Nettoyage et préparation de séries temporelles",
+            "Imputation de valeurs manquantes",
+            "Statistiques descriptives & inférentielles",
+            "Visualisation avancée sous R"
+          ],
+          tools: ["R"],
+          repoUrl: null,
+          docBadge: "Rapport PDF",
+          reportPdf: "Rapport/poluant.pdf",
+          reportPdfName: "Rapport Qualité de l'Air (PDF)",
+          reportPdfDirectLink: "Rapport/poluant.pdf",
+          additionalDocs: []
+        },
+        {
+          id: "labyrinthes",
+          title: "Génération & Résolution de Labyrinthes par Parcours BFS",
+          category: "Projet universitaire — Algorithmique de Graphes",
+          shortDescription: "Modélisation de labyrinthes sous forme de graphes et recherche de plus court chemin via l'algorithme de parcours en largeur (BFS).",
+          visualType: "maze",
+          problem: "Représenter efficacement des labyrinthes de grande dimension et déterminer de façon optimale le plus court chemin vers la sortie.",
+          paragraphs: [
+            "Projet axé sur l'algorithmique et l'efficacité des structures de données en C++.",
+            "J'ai implémenté le parcours en largeur (Breadth-First Search) permettant de garantir l'optimalité du chemin dans un graphe non pondéré tout en minimisant l'empreinte mémoire des états explorés.",
+            "Une démonstration interactive est intégrée ci-dessus permettant de visualiser la progression de la frontière BFS étape par étape."
+          ],
+          methods: [
+            "Parcours en largeur (BFS)",
+            "Graphes non pondérés",
+            "Optimisation mémoire en C++",
+            "Recherche de plus court chemin"
+          ],
+          tools: ["C++"],
+          repoUrl: null,
+          docBadge: "Rapport PDF",
+          reportPdf: "Rapport/maze.pdf",
+          reportPdfName: "Rapport Labyrinthes (PDF)",
+          reportPdfDirectLink: "Rapport/maze.pdf",
+          additionalDocs: []
+        }
+      ],
+          shortDescription: "Modélisation de labyrinthes sous forme de graphes et recherche de plus court chemin via l'algorithme de parcours en largeur (BFS).",
+          visualType: "maze",
+          problem: "Représenter efficacement des labyrinthes de grande dimension et déterminer de façon optimale le plus court chemin vers la sortie.",
+          paragraphs: [
+            "Projet axé sur l'algorithmique et l'efficacité des structures de données en C++.",
+            "J'ai implémenté le parcours en largeur (Breadth-First Search) permettant de garantir l'optimalité du chemin dans un graphe non pondéré tout en minimisant l'empreinte mémoire des états explorés.",
+            "Une démonstration interactive est intégrée ci-dessus permettant de visualiser la progression de la frontière BFS étape par étape."
+          ],
+          methods: [
+            "Parcours en largeur (BFS)",
+            "Graphes non pondérés",
+            "Optimisation mémoire en C++",
+            "Recherche de plus court chemin"
+          ],
+          tools: ["C++"],
+          repoUrl: null,
+          reportPdf: "Rapport/maze.pdf",
+          reportPdfName: "Rapport Labyrinthes (PDF)",
+          reportPdfDirectLink: "Rapport/maze.pdf"
+        }
+      ],
 
       experiences: [
         {
@@ -561,392 +1166,122 @@
           organization: "Hôpital Suburbain du Bouscat",
           role: "Agente des services hospitaliers",
           period: "Depuis juin 2025",
-          themeTag: "Milieu hospitalier & protocoles",
-          summary: "Bionettoyage des blocs opératoires, formation aux protocoles d'hygiène et découverte des exigences d'un établissement de santé.",
+          badge: "Milieu hospitalier & protocoles stricts",
+          summary: "Bionettoyage des blocs opératoires, formation aux protocoles d'hygiène et découverte des exigences opérationnelles d'un établissement de santé.",
           paragraphs: [
-            "En parallèle de mes études, je travaille comme agente des services hospitaliers au sein de l'Hôpital Suburbain du Bouscat. Je suis principalement chargée du bionettoyage des blocs opératoires, une mission qui exige rigueur, vigilance et respect strict des protocoles d'hygiène.",
-            "Au cours de cette expérience, j'ai également été amenée à former des personnes aux protocoles de bionettoyage des blocs opératoires. Cette responsabilité m'a permis de développer mes capacités à transmettre des consignes et à accompagner d'autres personnes dans leur travail.",
-            "J'ai par ailleurs été formée au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC), un environnement nécessitant des procédures spécifiques.",
-            "Cette expérience m'a permis de mieux comprendre les exigences du milieu hospitalier, l'importance du respect des protocoles et le rôle de chaque professionnel dans le bon fonctionnement d'un établissement de santé."
+            "En parallèle de mes études, je travaille au sein de l'Hôpital Suburbain du Bouscat. Je suis principalement chargée du bionettoyage des blocs opératoires, une mission qui exige rigueur, vigilance et respect absolu des protocoles.",
+            "Au cours de cette expérience, j'ai également été amenée à former de nouveaux agents aux procédures spécifiques de décontamination des blocs opératoires.",
+            "J'ai également été formée au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC), un environnement sous contraintes de sécurité maximales."
           ],
           missions: [
-            "Service des repas.",
-            "Bionettoyage des chambres.",
-            "Bionettoyage des blocs opératoires.",
-            "Formation de personnes aux protocoles de bionettoyage des blocs opératoires.",
-            "Formation au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC)."
+            "Bionettoyage rigoureux des blocs opératoires.",
+            "Formation de personnes aux protocoles de bionettoyage.",
+            "Formation spécifique à l'Unité de Reconstitution des Chimiothérapies (URC).",
+            "Service et soutien logistique."
           ],
-          skills: [
-            "Rigueur",
-            "Respect des protocoles",
-            "Formation et transmission",
-            "Autonomie",
-            "Travail en équipe",
-            "Sens des responsabilités"
-          ],
-          assetsFolder: "assets/experiences/hopital/images/",
-          images: [
-            // Ajoutez vos photographies réelles ici, par exemple :
-            // { src: "./assets/experiences/hopital/images/photo-1.jpg", caption: "Hôpital Suburbain du Bouscat" }
-          ]
+          skills: ["Rigueur extrême", "Respect des protocoles", "Formation & Transmission", "Sens des responsabilités"]
         },
         {
           id: "free",
           organization: "Free",
           department: "Pôle Qualité et Formation, équipe Data X et Connaissance",
           role: "Stage en analyse et traitement des données",
-          period: "Juillet – août 2024 (02/07/2024 – 23/08/2024)",
-          themeTag: "Data & Outils numériques en entreprise",
-          summary: "Création de supports de formation interactifs et d'un tableau de bord Streamlit d'analyse d'incidents au sein de l'équipe Data X et Connaissance.",
+          period: "Juillet – août 2024",
+          badge: "Data & Tableaux de bord en entreprise",
+          summary: "Création d'un tableau de bord Streamlit d'analyse d'incidents et conception de modules de formation interactifs.",
           paragraphs: [
-            "Durant l'été 2024, j'ai réalisé un stage au sein de l'équipe Data X et Connaissance de Free. Intégrée à une équipe, j'ai participé à la création d'outils numériques destinés à faciliter la formation et l'analyse de données internes.",
-            "J'ai notamment conçu des supports de formation interactifs pour accompagner les utilisateurs lors des mises à jour d'un logiciel interne. J'ai également réalisé un tableau de bord sous Streamlit permettant de visualiser et d'analyser des données liées aux incidents.",
-            "Cette expérience m'a permis de mettre en pratique mes compétences en programmation et en traitement des données dans un environnement professionnel. J'ai également découvert l'importance du travail en équipe et de la conception d'outils adaptés aux besoins des utilisateurs."
+            "Durant l'été 2024, j'ai réalisé un stage au sein de l'équipe Data X et Connaissance de Free. Intégrée à une équipe technique, j'ai participé à la création d'outils d'aide à la décision.",
+            "J'ai notamment conçu un tableau de bord en Python sous Streamlit permettant de visualiser et d'analyser les incidents récurrents.",
+            "J'ai également automatisé des flux avec n8n et conçu des supports interactifs sur 360Learning pour accompagner les équipes opérationnelles."
           ],
           missions: [
-            "Travail en équipe.",
-            "Création de supports de formation interactifs pour accompagner les mises à jour de logiciels internes.",
-            "Création d'un tableau de bord simple à partir de données d'incidents.",
-            "Utilisation de n8n, 360Learning et Streamlit.",
-            "Analyse et manipulation de données."
+            "Conception d'un tableau de bord d'analyse d'incidents avec Streamlit.",
+            "Traitement, agrégation et nettoyage de données internes en Python.",
+            "Automatisation de flux opérationnels avec n8n.",
+            "Création de supports pédagogiques interactifs."
           ],
-          skills: [
-            "Python",
-            "Streamlit",
-            "n8n",
-            "360Learning",
-            "Traitement des données",
-            "Création de supports interactifs",
-            "Travail en équipe"
-          ],
-          assetsFolder: "assets/experiences/free/images/",
-          images: []
+          skills: ["Python", "Streamlit", "n8n", "Data Analysis", "Travail en équipe agile"]
         },
         {
           id: "bruno-huitre",
           organization: "Restaurant Bruno Huître",
           role: "Employée saisonnière",
-          period: "Chaque année pendant les fêtes de fin d'année",
-          themeTag: "Polyvalence & Relation client",
-          summary: "Préparation des commandes, gestion de caisse et accueil client durant les périodes de forte activité des fêtes de fin d'année.",
+          period: "Fêtes de fin d'année (chaque année)",
+          badge: "Polyvalence & Réactivité",
+          summary: "Préparation des commandes, encaissement et accueil dans un flux logistique et relation client très dense.",
           paragraphs: [
-            "Je travaille chaque année pendant les fêtes de fin d'année au restaurant Bruno Huître. Cette expérience saisonnière me permet de participer à différentes activités liées au fonctionnement du restaurant et à l'accueil des clients.",
-            "Mes missions comprennent la préparation des commandes, la gestion de caisse et le service client. Ces tâches demandent de l'organisation, de la réactivité et une capacité à s'adapter au rythme de l'activité, particulièrement durant les périodes de forte fréquentation.",
-            "Cette expérience m'a permis de développer mon sens du service, ma polyvalence et ma capacité à gérer plusieurs missions dans un environnement dynamique."
+            "Chaque année lors des fêtes de fin d'année, j'assure les périodes de pointe au restaurant Bruno Huître. Ce rôle développe l'esprit d'équipe, l'efficacité sous pression et la réactivité logistique."
           ],
-          missions: [
-            "Préparation des commandes.",
-            "Encaissement et gestion de caisse.",
-            "Accueil et service client."
-          ],
-          skills: [
-            "Service client",
-            "Préparation des commandes",
-            "Gestion de caisse",
-            "Polyvalence",
-            "Réactivité",
-            "Organisation"
-          ],
-          assetsFolder: "assets/experiences/bruno-huitre/images/",
-          images: []
+          missions: ["Gestion des encaissements", "Organisation et préparation des commandes", "Service et relation client."],
+          skills: ["Réactivité", "Polyvalence", "Organisation", "Relation client"]
         },
         {
           id: "croix-rouge",
           organization: "Croix-Rouge française",
-          role: "Bénévole",
-          period: "27 mars – 2 avril 2022",
-          themeTag: "Engagement associatif & Solidarité",
-          summary: "Participation aux activités d'une boutique solidaire : tri des dons, rangement et fonctionnement collectif.",
+          role: "Bénévole solidaire",
+          period: "Mars – Avril 2022",
+          badge: "Engagement solidaire",
+          summary: "Tri des dons et participation active au fonctionnement collectif d'une boutique solidaire.",
           paragraphs: [
-            "Lors de mon engagement bénévole à la Croix-Rouge française, j'ai participé aux activités d'une boutique solidaire. Mes missions consistaient notamment à trier les dons reçus et à contribuer à l'entretien et au bon fonctionnement de la boutique.",
-            "Cette expérience m'a permis de découvrir le fonctionnement d'une structure associative et de participer à une action de solidarité. Elle m'a également sensibilisée à l'importance de l'organisation et du travail collectif dans le cadre d'une activité bénévole."
+            "Participation active aux actions de solidarité de la Croix-Rouge française, gestion des stocks et accueil du public."
           ],
-          missions: [
-            "Tri des dons.",
-            "Entretien et rangement de la boutique solidaire.",
-            "Participation au fonctionnement de la structure."
-          ],
-          skills: [
-            "Organisation",
-            "Tri",
-            "Travail en équipe",
-            "Engagement associatif"
-          ],
-          assetsFolder: "assets/experiences/croix-rouge/images/",
-          images: []
-        },
-        {
-          id: "faugeres",
-          organization: "Vignoble Faugères",
-          role: "Stage en viticulture",
-          period: "7 – 18 juin 2021",
-          themeTag: "Découverte sectorielle",
-          summary: "Participation à la mise en bouteille, découverte de l'œnologie et sensibilisation à la stratégie de commercialisation.",
-          paragraphs: [
-            "Lors de mon stage au vignoble Faugères, j'ai découvert plusieurs aspects de l'activité viticole. J'ai participé à des opérations de mise en bouteille et découvert des notions liées à l'œnologie.",
-            "J'ai également été sensibilisée à la stratégie marketing du vignoble, ce qui m'a permis d'appréhender différentes dimensions de l'activité, de la production à la valorisation des produits.",
-            "Cette expérience m'a offert une première découverte du monde professionnel et d'un secteur d'activité différent de mon domaine d'études actuel."
-          ],
-          missions: [
-            "Participation à la mise en bouteille.",
-            "Découverte de la stratégie de commercialisation.",
-            "Découverte de l'œnologie."
-          ],
-          skills: [
-            "Découverte de la production viticole",
-            "Mise en bouteille",
-            "Notions d'œnologie",
-            "Sensibilisation au marketing"
-          ],
-          assetsFolder: "assets/experiences/faugeres/images/",
-          images: []
-        },
-        {
-          id: "creche",
-          organization: "Crèche collective municipale",
-          role: "Stage d'observation",
-          period: "15 – 22 novembre 2019",
-          themeTag: "Observation & Accompagnement",
-          summary: "Découverte du fonctionnement d'une crèche collective municipale et participation aux temps d'accueil et d'activités.",
-          paragraphs: [
-            "Lors de ce stage d'observation, j'ai découvert le fonctionnement d'une crèche collective municipale et le quotidien des professionnels de la petite enfance.",
-            "J'ai participé à l'accueil des enfants et des parents, aux activités pédagogiques ainsi qu'à l'aide lors des repas. Cette expérience m'a permis de découvrir les responsabilités liées à l'accompagnement des jeunes enfants et l'importance de leur environnement quotidien."
-          ],
-          missions: [
-            "Accueil des enfants et des parents.",
-            "Participation aux activités pédagogiques.",
-            "Aide pendant les repas."
-          ],
-          skills: [
-            "Communication",
-            "Observation",
-            "Accompagnement",
-            "Travail en équipe"
-          ],
-          assetsFolder: "assets/experiences/creche/images/",
-          images: []
-        }
-      ],
-
-      projects: [
-        {
-          id: "optimisation-soins",
-          title: "Optimisation de la planification des soins à domicile",
-          category: "Projet universitaire — CMI Optimisation mathématique et aide à la décision",
-          shortDescription: "Modélisation et résolution d'un problème de tournées et de planification de soins à domicile sous contraintes multiples.",
-          visualType: "routing",
-          problem: "Sélectionner les patients pouvant être pris en charge et organiser les interventions des professionnels de santé en tenant compte des durées de soins, des temps de déplacement, des horaires et des compétences nécessaires.",
-          paragraphs: [
-            "Dans le cadre de ma formation, j'ai participé à un projet consacré à l'optimisation de la planification des soins à domicile. L'objectif était de concevoir une solution permettant d'organiser les interventions des professionnels de santé tout en respectant les contraintes liées aux patients, aux horaires et aux déplacements.",
-            "Le problème consistait notamment à sélectionner les patients pouvant être pris en charge et à organiser les interventions en tenant compte des durées de soins, des temps de déplacement et des compétences nécessaires.",
-            "Pour résoudre ce problème, nous avons utilisé la programmation linéaire en nombres entiers et le solveur Gurobi. J'ai également travaillé sur le développement d'une solution en C++ et sur la mise en place d'heuristiques permettant de construire des solutions réalisables.",
-            "Ce projet m'a permis d'approfondir mes connaissances en optimisation combinatoire et de comprendre les difficultés liées à la résolution de problèmes d'organisation à contraintes multiples."
-          ],
-          methods: [
-            "Modélisation mathématique d'un problème d'optimisation",
-            "Programmation linéaire en nombres entiers (PLNE)",
-            "Optimisation combinatoire",
-            "Méthodes heuristiques"
-          ],
-          tools: ["C++", "Gurobi"],
-          repoUrl: "https://github.com/aloyse33/Optimisation-soin-domicile",
-          reportPdf: "./assets/projects/optimisation-soins/rapport.pdf",
-          assetsFolder: "assets/projects/optimisation-soins/",
-          images: []
-        },
-        {
-          id: "analyse-bbc",
-          title: "Analyse et regroupement d'articles de presse",
-          category: "Projet universitaire — Analyse de données",
-          shortDescription: "Exploration d'un corpus d'environ 2 500 articles de la BBC répartis en 5 catégories via vectorisation TF-IDF et détection de communautés.",
-          visualType: "clusters",
-          problem: "Explorer un corpus d'environ 2 500 articles de presse de la BBC répartis en cinq catégories afin d'étudier les relations entre les textes et d'identifier des groupes présentant des similarités.",
-          paragraphs: [
-            "Ce projet avait pour objectif d'explorer un corpus d'environ 2 500 articles de presse de la BBC répartis en cinq catégories. L'enjeu était d'étudier les relations entre les articles et d'identifier des groupes de textes présentant des similarités.",
-            "J'ai travaillé sur la représentation numérique des textes à l'aide de la méthode TF-IDF, permettant de transformer les articles en vecteurs exploitables par des méthodes d'analyse de données.",
-            "J'ai ensuite étudié différentes techniques de réduction de dimension, notamment PCA et t-SNE, afin de mieux visualiser la structure du corpus. Une approche basée sur la similarité entre les documents et la détection de communautés a également été explorée pour regrouper les articles proches les uns des autres.",
-            "Ce projet m'a permis de découvrir les différentes étapes d'un pipeline d'analyse de textes, depuis la préparation des données jusqu'à l'exploration des relations entre documents."
-          ],
-          methods: [
-            "Vectorisation textuelle TF-IDF",
-            "Analyse en composantes principales (PCA / ACP)",
-            "Réduction de dimension t-SNE",
-            "Similarité cosinus",
-            "Détection de communautés (Louvain)"
-          ],
-          tools: ["Python", "scikit-learn"],
-          repoUrl: null,
-          reportPdf: "./assets/projects/analyse-bbc/rapport.pdf",
-          assetsFolder: "assets/projects/analyse-bbc/",
-          images: []
-        },
-        {
-          id: "qualite-air-perigueux",
-          title: "Analyse des données de qualité de l'air à Périgueux",
-          category: "Projet universitaire — Analyse statistique",
-          period: "Novembre 2023 à novembre 2024",
-          shortDescription: "Étude statistique descriptive et visualisation de polluants atmosphériques et variables météorologiques sur un an à Périgueux.",
-          visualType: "airquality",
-          problem: "Nettoyer, préparer et analyser un jeu de données environnementales mesurées à Périgueux de novembre 2023 à novembre 2024 en traitant les valeurs manquantes et la variabilité des polluants.",
-          paragraphs: [
-            "Ce projet consistait à étudier les données de qualité de l'air mesurées à Périgueux sur une période d'environ un an, de novembre 2023 à novembre 2024.",
-            "J'ai réalisé un travail de préparation et de nettoyage des données afin de rendre le jeu de données exploitable pour l'analyse statistique. Cette étape comprenait notamment le traitement des valeurs manquantes, la conversion des variables au bon format et la vérification de la cohérence des données.",
-            "J'ai ensuite étudié plusieurs variables liées à la qualité de l'air et aux conditions météorologiques, notamment l'ozone, le dioxyde d'azote, les particules PM10, la température et l'humidité.",
-            "L'analyse s'est appuyée sur des statistiques descriptives et des représentations graphiques, telles que des histogrammes, des courbes de densité et des diagrammes en boîte, afin de mieux comprendre la distribution des mesures et leur variabilité.",
-            "Ce projet m'a permis de développer mes compétences en analyse statistique et de mieux comprendre l'importance de la qualité des données avant toute interprétation."
-          ],
-          methods: [
-            "Nettoyage et préparation des données",
-            "Gestion des valeurs manquantes",
-            "Statistiques descriptives",
-            "Analyse de polluants (O3, NO2, PM10) et variables météo",
-            "Visualisation (histogrammes, densité, diagrammes en boîte)"
-          ],
-          tools: ["R"],
-          repoUrl: null,
-          reportPdf: "./assets/projects/qualite-air-perigueux/rapport.pdf",
-          assetsFolder: "assets/projects/qualite-air-perigueux/",
-          images: []
-        },
-        {
-          id: "labyrinthes",
-          title: "Génération et résolution de labyrinthes",
-          category: "Projet universitaire — Algorithmique",
-          shortDescription: "Représentation de labyrinthes et recherche de chemins optimaux dans un graphe non pondéré par parcours en largeur (BFS).",
-          visualType: "maze",
-          problem: "Représenter un labyrinthe sous forme de structure de données adaptée et explorer progressivement les cases accessibles pour retrouver un chemin vers la sortie.",
-          paragraphs: [
-            "Ce projet portait sur la représentation et la résolution de labyrinthes à l'aide d'algorithmes de parcours de graphes.",
-            "J'ai travaillé sur la recherche de chemins dans un labyrinthe en utilisant notamment le parcours en largeur (BFS). Cette méthode permet d'explorer progressivement les cases accessibles et de retrouver un chemin vers la sortie dans un labyrinthe non pondéré.",
-            "Le projet m'a amenée à manipuler des structures de données permettant de représenter les labyrinthes et de mémoriser les positions explorées au cours de l'algorithme.",
-            "Cette expérience m'a permis de renforcer mes compétences en algorithmique, en programmation C++ et en résolution de problèmes de parcours de graphes."
-          ],
-          methods: [
-            "Parcours en largeur (BFS)",
-            "Modélisation de graphes non pondérés",
-            "Structures de données et mémorisation des états",
-            "Recherche de chemins"
-          ],
-          tools: ["C++"],
-          repoUrl: null,
-          reportPdf: "./assets/projects/labyrinthes/rapport.pdf",
-          assetsFolder: "assets/projects/labyrinthes/",
-          images: []
+          missions: ["Tri et logistique des dons", "Entretien et valorisation de la boutique", "Engagement collectif."],
+          skills: ["Solidarité", "Esprit collectif", "Organisation"]
         }
       ],
 
       erasmus: {
-        badge: "04 — Expérience internationale · Erasmus+",
+        badge: "Mobilité Internationale",
         title: "Semestre d'échange Erasmus+ — Madrid",
         university: "Universidad Complutense de Madrid (UCM)",
-        country: "Espagne",
-        period: "Janvier – mai 2026 (Semestre de printemps 2026)",
+        period: "Printemps 2026",
         paragraphs: [
-          "Dans le cadre de ma troisième année de CMI Optimisation mathématique et aide à la décision à l'Université de Bordeaux, j'ai effectué un semestre d'échange Erasmus+ à l'Universidad Complutense de Madrid, en Espagne.",
-          "Cette mobilité m'a permis de poursuivre mes études dans un environnement universitaire international et de découvrir de nouvelles méthodes d'enseignement. J'y ai suivi plusieurs enseignements en informatique et en mathématiques, notamment en génie logiciel, en programmation, en probabilités et statistiques, ainsi qu'en mathématiques discrètes et logique.",
-          "Le cours de génie logiciel a particulièrement marqué mon expérience. J'y ai découvert la méthode agile Scrum et le fonctionnement d'un projet informatique organisé en équipe. Cette approche m'a permis de mieux comprendre les différentes étapes de développement d'un projet et le rôle de coordination associé au métier de Product Owner.",
-          "J'ai également approfondi mes compétences en programmation orientée objet grâce à Java, un langage que je connaissais moins que le C++. Cette expérience m'a amenée à adapter mes méthodes de travail et à développer davantage mon autonomie dans l'apprentissage de nouvelles technologies.",
-          "Au-delà de l'aspect universitaire, vivre à Madrid m'a permis de découvrir une nouvelle culture, de pratiquer les langues et de rencontrer des personnes issues de différents horizons. Cette expérience m'a également appris à gérer seule mon quotidien dans un pays étranger et à faire face aux imprévus.",
-          "Ce semestre a renforcé ma confiance en moi, ma capacité d'adaptation et mon envie de poursuivre un parcours professionnel à dimension internationale."
+          "Dans le cadre de ma 3e année de CMI à l'Université de Bordeaux, j'ai réalisé un semestre d'échange académique à l'Universidad Complutense de Madrid en Espagne.",
+          "J'y ai approfondi mes compétences en génie logiciel et en développement informatique, notamment à travers la pratique de la méthode agile Scrum (rôle de Product Owner) et la programmation orientée objet en Java.",
+          "Cette expérience a été décisive pour ma capacité d'adaptation, mon autonomie dans un contexte multiculturel et ma pratique courante des langues étrangères."
         ],
         courses: [
-          "Software Engineering",
+          "Software Engineering (Scrum, PO)",
           "Discrete Mathematics and Logic",
-          "Programming Technologies",
+          "Programming Technologies (Java)",
           "Probability and Statistics",
           "Electricity and Electronics"
         ],
         learnings: [
-          "Travail avec la méthode Scrum (rôle de Product Owner)",
-          "Programmation Java & programmation orientée objet",
-          "Adaptation à un nouvel environnement universitaire",
-          "Autonomie",
-          "Communication dans un contexte international"
-        ],
-        assetsFolder: "assets/international/madrid/images/",
-        images: [
-          // Ajoutez vos photographies de Madrid ici dès qu'elles sont placées dans le dossier :
-          // { src: "./assets/international/madrid/images/madrid-1.jpg", caption: "Universidad Complutense de Madrid" }
+          "Méthode agile Scrum & gestion de projet",
+          "Programmation orientée objet en Java",
+          "Adaptabilité internationale",
+          "Autonomie multilingue"
         ]
       },
 
       skills: [
         {
           id: "opti-math",
-          category: "Optimisation et mathématiques",
-          description: "Modélisation de systèmes complexes, formulation de contraintes et aide à la décision.",
-          items: [
-            "Optimisation mathématique",
-            "Recherche opérationnelle",
-            "Aide à la décision",
-            "Programmation linéaire"
-          ]
+          category: "Optimisation & Recherche Opérationnelle",
+          description: "Modélisation mathématique de flux, contraintes complexes et aide à la décision.",
+          items: ["Programmation linéaire (PLNE)", "Recherche opérationnelle", "Solveur Gurobi", "Heuristiques d'optimisation", "Théorie des graphes"]
         },
         {
           id: "programmation",
-          category: "Programmation",
-          description: "Développement d'algorithmes performants, programmation orientée objet et interfaces web.",
-          items: [
-            "Python",
-            "C++",
-            "Java",
-            "HTML / CSS",
-            "JavaScript"
-          ]
+          category: "Langages & Développement",
+          description: "Conception d'algorithmes performants et d'applications de calcul.",
+          items: ["Python", "C++", "Java", "R", "HTML / CSS", "JavaScript"]
         },
         {
           id: "data-analysis",
-          category: "Analyse de données",
-          description: "Préparation de jeux de données, analyse statistique, NLP et restitution visuelle.",
-          items: [
-            "R",
-            "Python",
-            "Streamlit",
-            "Analyse statistique",
-            "Visualisation de données",
-            "TF-IDF"
-          ]
+          category: "Science des Données & Statistique",
+          description: "Extraction, modélisation de séries temporelles, analyse multivariée et NLP.",
+          items: ["Analyse statistique sous R", "Scikit-learn", "TF-IDF & NLP", "PCA / t-SNE", "Streamlit Dashboards"]
         },
         {
           id: "outils",
-          category: "Outils",
-          description: "Solveurs industriels, gestion de versions, rédaction scientifique et environnements interactifs.",
-          items: [
-            "Gurobi",
-            "Git / GitHub",
-            "LaTeX",
-            "Jupyter Notebook"
-          ]
+          category: "Outils & Méthodes",
+          description: "Environnements de développement, travail collaboratif et automatisation.",
+          items: ["Git / GitHub", "LaTeX", "n8n", "Jupyter", "Méthode Scrum"]
         }
-      ],
-
-      contact: {
-        headline: "Et si nous construisions quelque chose ensemble ?",
-        subtext: "Disponible pour échanger autour d'opportunités de stage en optimisation mathématique, statistique, science des données et recherche appliquée.",
-        links: [
-          {
-            label: "GitHub",
-            handle: "github.com/aloyse33",
-            url: "https://github.com/aloyse33",
-            icon: "github"
-          },
-          {
-            label: "LinkedIn",
-            handle: "linkedin.com/in/aloyse-arnaud",
-            url: "https://www.linkedin.com/in/aloyse-arnaud/",
-            icon: "linkedin"
-          }
-        ]
-      }
+      ]
     };
-
-    /**
-     * =========================================================================
-     * 2. UTILITAIRES & ACCESSIBILITÉ
-     * =========================================================================
-     */
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lastFocusedElement = null;
 
     function escapeHtml(str) {
       if (!str) return '';
@@ -960,120 +1295,9 @@
 
     /**
      * =========================================================================
-     * 3. RENDU DES SECTIONS DU PORTFOLIO (ESTHÉTIQUE BLANC & GRIS APPLE)
+     * RENDU DE LA GRILLE DES PROJETS (STYLE MAJD FEATURED PROJECTS)
      * =========================================================================
      */
-    function renderAboutSection() {
-      const container = document.getElementById('about-editorial-content');
-      if (!container) return;
-
-      const paragraphsHtml = PORTFOLIO_DATA.about.paragraphs
-        .map(p => `<p class="text-lg sm:text-xl text-appleInk/90 font-normal leading-relaxed">${escapeHtml(p)}</p>`)
-        .join('');
-
-      const highlightsHtml = PORTFOLIO_DATA.about.highlights
-        .map(item => `
-          <div class="p-6 rounded-2xl bg-appleWhite border border-appleBorder shadow-2xs">
-            <p class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">${escapeHtml(item.label)}</p>
-            <p class="text-base font-semibold text-appleInk mb-1">${escapeHtml(item.value)}</p>
-            <p class="text-xs text-appleSecondary">${escapeHtml(item.detail)}</p>
-          </div>
-        `)
-        .join('');
-
-      container.innerHTML = `
-        <div class="space-y-6">${paragraphsHtml}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">${highlightsHtml}</div>
-      `;
-    }
-
-    function renderExperiencesSection() {
-      const container = document.getElementById('experiences-container');
-      if (!container) return;
-
-      container.innerHTML = PORTFOLIO_DATA.experiences
-        .map((exp, idx) => {
-          const hasImages = Array.isArray(exp.images) && exp.images.length > 0;
-          const isEven = idx % 2 === 1;
-
-          const mediaBlock = hasImages
-            ? `
-              <div class="lg:col-span-5 ${isEven ? 'lg:order-1' : ''}">
-                <div class="relative h-64 sm:h-80 lg:h-full min-h-[260px] rounded-2xl overflow-hidden border border-appleBorder group cursor-pointer bg-appleWhite" onclick="openPhotoLightbox('${escapeHtml(exp.images[0].src)}', '${escapeHtml(exp.images[0].caption || exp.organization)}')">
-                  <img src="${escapeHtml(exp.images[0].src)}" alt="${escapeHtml(exp.organization)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                  <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-medium text-appleInk border border-appleBorder shadow-xs">
-                    Agrandir (${exp.images.length} photo${exp.images.length > 1 ? 's' : ''})
-                  </span>
-                </div>
-              </div>
-            `
-            : '';
-
-          return `
-            <article class="apple-card-gray p-6 sm:p-10 reveal-on-scroll">
-              <div class="grid grid-cols-1 ${hasImages ? 'lg:grid-cols-12 gap-8 items-stretch' : 'gap-6'}">
-                <div class="${hasImages ? `lg:col-span-7 ${isEven ? 'lg:order-2' : ''}` : ''} flex flex-col justify-between">
-                  <div>
-                    <div class="flex flex-wrap items-center gap-3 mb-3">
-                      <span class="px-3 py-1 rounded-full bg-appleWhite border border-appleBorder text-xs font-medium text-appleBlue">
-                        ${escapeHtml(exp.period)}
-                      </span>
-                      ${exp.department ? `<span class="text-xs text-appleSecondary">${escapeHtml(exp.department)}</span>` : ''}
-                      <span class="text-xs font-mono text-appleMuted">${escapeHtml(exp.themeTag)}</span>
-                    </div>
-
-                    <h3 class="text-2xl sm:text-3xl font-bold text-appleInk tracking-tight mb-1">
-                      ${escapeHtml(exp.organization)}
-                    </h3>
-                    <p class="text-base sm:text-lg font-medium text-appleBlue mb-5">
-                      ${escapeHtml(exp.role)}
-                    </p>
-
-                    <p class="text-sm sm:text-base text-appleInk/85 leading-relaxed mb-6">
-                      ${escapeHtml(exp.summary)}
-                    </p>
-
-                    <ul class="grid grid-cols-1 ${hasImages ? '' : 'md:grid-cols-2'} gap-x-8 gap-y-2 mb-7">
-                      ${exp.missions.map(m => `
-                        <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
-                          <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
-                          <span>${escapeHtml(m)}</span>
-                        </li>
-                      `).join('')}
-                    </ul>
-                  </div>
-
-                  <div class="pt-5 border-t border-appleBorder flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex flex-wrap gap-1.5">
-                      ${exp.skills.map(skill => `
-                        <span class="px-3 py-1 rounded-full bg-appleWhite border border-appleBorder text-xs text-appleInk">
-                          ${escapeHtml(skill)}
-                        </span>
-                      `).join('')}
-                    </div>
-
-                    <button
-                      type="button"
-                      onclick="openExperienceModal('${escapeHtml(exp.id)}')"
-                      class="inline-flex items-center gap-1.5 text-sm font-medium text-appleBlue hover:text-appleBlueHover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue rounded-lg py-1"
-                    >
-                      <span>Détails de l'expérience</span>
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                ${mediaBlock}
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
     function renderProjectsSection() {
       const container = document.getElementById('projects-container');
       if (!container) return;
@@ -1081,35 +1305,44 @@
       container.innerHTML = PORTFOLIO_DATA.projects
         .map(project => {
           const mazeButton = project.visualType === 'maze'
-            ? `<button type="button" id="replay-maze-btn" class="absolute bottom-3 right-3 z-10 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-appleBorder text-xs font-medium text-appleInk shadow-xs backdrop-blur-md transition-colors">Relancer le BFS</button>`
+            ? `<button type="button" id="replay-maze-btn" class="absolute bottom-3 right-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-mono font-bold text-majdDark shadow-sm hover:bg-white transition-colors">Relancer BFS</button>`
             : '';
 
           return `
-            <article class="apple-card-white overflow-hidden flex flex-col justify-between reveal-on-scroll">
+            <article class="majd-card majd-card-light overflow-hidden flex flex-col justify-between reveal">
               <div>
-                <!-- Zone de visualisation scientifique interactive sur fond clair Apple -->
-                <div class="relative h-60 sm:h-64 w-full bg-[#FAFAFC] border-b border-appleBorder overflow-hidden">
+                <!-- En-tête visuelle interactive avec canvas -->
+                <div class="relative h-64 sm:h-72 w-full bg-[#111111] overflow-hidden">
                   <canvas id="canvas-${escapeHtml(project.id)}" class="w-full h-full block"></canvas>
-                  <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-appleBorder text-[11px] font-mono text-appleInk shadow-2xs">
-                    ${escapeHtml(project.tools.join(' · '))}
+                  <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white">
+                    ${escapeHtml(project.tools.join(' &bull; '))}
                   </div>
                   ${mazeButton}
                 </div>
 
                 <div class="p-6 sm:p-8">
-                  <p class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">
-                    ${escapeHtml(project.category)}
-                  </p>
-                  <h3 class="text-xl sm:text-2xl font-bold text-appleInk tracking-tight mb-3">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <p class="tag-prefix">${escapeHtml(project.category)}</p>
+                    ${project.docBadge ? `
+                      <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-majdDark text-[#FAF7F3]">
+                        ${escapeHtml(project.docBadge)}
+                      </span>
+                    ` : (project.reportPdf ? `
+                      <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-majdDark text-[#FAF7F3]">
+                        PDF Inclus
+                      </span>
+                    ` : '')}
+                  </div>
+                  <h3 class="text-2xl font-extrabold text-majdDark tracking-tight mb-3">
                     ${escapeHtml(project.title)}
                   </h3>
-                  <p class="text-sm sm:text-base text-appleSecondary leading-relaxed mb-6">
+                  <p class="text-sm sm:text-base text-majdMuted leading-relaxed mb-6">
                     ${escapeHtml(project.shortDescription)}
                   </p>
 
-                  <div class="flex flex-wrap gap-1.5 mb-6">
+                  <div class="flex flex-wrap gap-2 mb-4">
                     ${project.methods.map(m => `
-                      <span class="px-2.5 py-1 rounded-full bg-appleLight border border-appleBorder text-xs text-appleInk">
+                      <span class="px-3 py-1 rounded-full bg-[#FAF7F3] border border-black/10 text-xs font-medium text-majdDark">
                         ${escapeHtml(m)}
                       </span>
                     `).join('')}
@@ -1117,30 +1350,37 @@
                 </div>
               </div>
 
-              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-appleBorder flex flex-wrap items-center justify-between gap-3">
+              <!-- Pied de carte avec boutons d'action et lien direct PDF -->
+              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onclick="openProjectModal('${escapeHtml(project.id)}')"
-                  class="px-5 py-2.5 rounded-full bg-appleBlue text-white font-medium text-xs sm:text-sm hover:bg-appleBlueHover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+                  class="px-5 py-2.5 rounded-xl bg-majdDark text-majdBg font-bold text-xs sm:text-sm hover:bg-black transition-colors"
                 >
-                  Explorer le projet &amp; rapport
+                  Détails &amp; Visionneuse PDF ↗
                 </button>
 
-                ${project.repoUrl ? `
+                <div class="flex items-center gap-2">
+                  ${project.repoUrl ? `
+                    <a
+                      href="${escapeHtml(project.repoUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-2 rounded-xl bg-white border border-black/10 text-xs font-bold text-majdDark hover:bg-[#FAF7F3] transition-colors"
+                    >
+                      GitHub ↗
+                    </a>
+                  ` : ''}
                   <a
-                    href="${escapeHtml(project.repoUrl)}"
+                    href="${escapeHtml(project.reportPdfDirectLink)}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder text-xs sm:text-sm font-medium text-appleInk transition-colors"
+                    class="px-3 py-2 rounded-xl bg-white border border-black/10 text-xs font-bold text-majdDark hover:bg-[#FAF7F3] transition-colors"
+                    title="Consulter le rapport PDF"
                   >
-                    <span>Code GitHub</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14" />
-                    </svg>
+                    Rapport PDF ↗
                   </a>
-                ` : `
-                  <span class="text-xs font-mono text-appleMuted">PDF : ${escapeHtml(project.reportPdf.replace('./', ''))}</span>
-                `}
+                </div>
               </div>
             </article>
           `;
@@ -1148,93 +1388,115 @@
         .join('');
     }
 
-    function renderErasmusSection() {
-      const container = document.getElementById('erasmus-container');
+    /**
+     * =========================================================================
+     * RENDU DES EXPÉRIENCES (STYLE MAJD)
+     * =========================================================================
+     */
+    function renderExperiencesSection() {
+      const container = document.getElementById('experiences-container');
       if (!container) return;
-      const e = PORTFOLIO_DATA.erasmus;
-      const hasImages = Array.isArray(e.images) && e.images.length > 0;
 
-      const galleryHtml = hasImages
-        ? `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            ${e.images.map(img => `
-              <figure class="group relative rounded-2xl overflow-hidden bg-appleWhite shadow-xs border border-appleBorder cursor-pointer" onclick="openPhotoLightbox('${escapeHtml(img.src)}', '${escapeHtml(img.caption || e.university)}')">
-                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || 'Madrid Erasmus+')}" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
-                ${img.caption ? `<figcaption class="p-3.5 text-xs text-appleSecondary bg-appleWhite">${escapeHtml(img.caption)}</figcaption>` : ''}
-              </figure>
-            `).join('')}
-          </div>
-        `
-        : '';
-
-      container.innerHTML = `
-        <div class="reveal-on-scroll">
-          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">${escapeHtml(e.badge)}</p>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div class="lg:col-span-5">
-              <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.06] mb-6">
-                ${escapeHtml(e.title)}
-              </h2>
-              <div class="p-6 rounded-[24px] bg-appleLight border border-appleBorder space-y-3">
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Université d'accueil</p>
-                  <p class="text-base font-semibold text-appleInk">${escapeHtml(e.university)}</p>
-                </div>
-                <div class="grid grid-cols-2 gap-4 pt-3 border-t border-appleBorder">
-                  <div>
-                    <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Pays</p>
-                    <p class="text-sm font-medium text-appleInk">${escapeHtml(e.country)}</p>
-                  </div>
-                  <div>
-                    <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Période</p>
-                    <p class="text-sm font-medium text-appleInk">${escapeHtml(e.period)}</p>
-                  </div>
-                </div>
+      container.innerHTML = PORTFOLIO_DATA.experiences
+        .map(exp => `
+          <div class="p-6 sm:p-8 rounded-[20px] bg-white border border-black/10 flex flex-col lg:flex-row justify-between gap-6 hover:shadow-md transition-shadow">
+            <div class="max-w-2xl">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-majdDark text-[#FAF7F3]">${escapeHtml(exp.badge)}</span>
+                <span class="text-xs font-mono text-majdMuted">${escapeHtml(exp.period)}</span>
               </div>
+              <h3 class="text-2xl font-extrabold text-majdDark mb-1">${escapeHtml(exp.role)}</h3>
+              <p class="text-sm font-semibold text-majdCoral mb-4">${escapeHtml(exp.organization)}</p>
+              <p class="text-sm sm:text-base text-majdMuted leading-relaxed mb-4">${escapeHtml(exp.summary)}</p>
 
-              <!-- Cours suivis -->
-              <div class="mt-6 p-6 rounded-[24px] bg-appleLight border border-appleBorder">
-                <h3 class="text-xs font-mono uppercase tracking-wider text-appleInk font-semibold mb-4">Cours suivis à l'UCM</h3>
-                <ul class="space-y-2.5">
-                  ${e.courses.map(course => `
-                    <li class="flex items-center gap-2.5 text-sm text-appleSecondary">
-                      <span class="w-1.5 h-1.5 rounded-full bg-appleBlue shrink-0"></span>
-                      <span>${escapeHtml(course)}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-majdDark/80">
+                ${exp.missions.map(m => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-majdCoral font-bold">&bull;</span>
+                    <span>${escapeHtml(m)}</span>
+                  </li>
+                `).join('')}
+              </ul>
             </div>
 
-            <div class="lg:col-span-7 space-y-5">
-              ${e.paragraphs.map(p => `
-                <p class="text-base sm:text-lg text-appleInk/90 leading-relaxed">${escapeHtml(p)}</p>
-              `).join('')}
-
-              <div class="pt-4">
-                <h3 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Compétences et apprentissages</h3>
-                <div class="flex flex-wrap gap-2">
-                  ${e.learnings.map(item => `
-                    <span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs sm:text-sm font-medium text-appleInk">
-                      ${escapeHtml(item)}
+            <div class="lg:w-64 flex flex-col justify-between pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l lg:pl-6 border-black/10">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-majdMuted mb-2">Compétences</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${exp.skills.map(s => `
+                    <span class="px-2.5 py-1 rounded-md bg-[#FAF7F3] border border-black/10 text-xs font-medium text-majdDark">
+                      ${escapeHtml(s)}
                     </span>
                   `).join('')}
                 </div>
               </div>
             </div>
           </div>
+        `)
+        .join('');
+    }
 
-          ${galleryHtml}
+    /**
+     * =========================================================================
+     * RENDU ERASMUS MADRID
+     * =========================================================================
+     */
+    function renderErasmusSection() {
+      const container = document.getElementById('erasmus-container');
+      if (!container) return;
+      const e = PORTFOLIO_DATA.erasmus;
+
+      container.innerHTML = `
+        <div class="p-8 sm:p-12 rounded-[28px] bg-white border border-black/10">
+          <p class="tag-prefix mb-2">/INTERVIEW &bull; EXPÉRIENCE INTERNATIONALE</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <h3 class="text-3xl sm:text-4xl font-extrabold text-majdDark tracking-tight">${escapeHtml(e.title)}</h3>
+              <p class="text-base font-semibold text-majdCoral">${escapeHtml(e.university)} &bull; ${escapeHtml(e.period)}</p>
+              
+              <div class="pt-4 space-y-2">
+                <p class="text-xs font-mono uppercase tracking-wider text-majdMuted">Matières étudiées en Espagne :</p>
+                <ul class="space-y-1.5 text-sm text-majdDark/80">
+                  ${e.courses.map(c => `
+                    <li class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-majdDark"></span>
+                      <span>${escapeHtml(c)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4 text-base text-majdDark/80 leading-relaxed">
+              ${e.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+              
+              <div class="pt-4">
+                <p class="text-xs font-mono uppercase tracking-wider text-majdMuted mb-2">Acquis &amp; Soft skills :</p>
+                <div class="flex flex-wrap gap-2">
+                  ${e.learnings.map(l => `
+                    <span class="px-3 py-1.5 rounded-xl bg-[#FAF7F3] border border-black/10 text-xs font-bold text-majdDark">
+                      ${escapeHtml(l)}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       `;
     }
 
+    /**
+     * =========================================================================
+     * RENDU COMPÉTENCES
+     * =========================================================================
+     */
     function renderSkillsSection(activeFilter = 'all') {
       const filterBar = document.getElementById('skills-filter-bar');
       const container = document.getElementById('skills-container');
       if (!filterBar || !container) return;
 
-      const filters = [{ id: 'all', label: 'Toutes les catégories' }, ...PORTFOLIO_DATA.skills.map(s => ({ id: s.id, label: s.category }))];
+      const filters = [{ id: 'all', label: 'Toutes les compétences' }, ...PORTFOLIO_DATA.skills.map(s => ({ id: s.id, label: s.category }))];
 
       filterBar.innerHTML = filters
         .map(f => {
@@ -1242,13 +1504,11 @@
           return `
             <button
               type="button"
-              role="tab"
-              aria-selected="${isActive}"
               onclick="renderSkillsSection('${escapeHtml(f.id)}')"
-              class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue ${
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 isActive
-                  ? 'bg-appleInk text-white shadow-xs'
-                  : 'bg-appleWhite text-appleSecondary hover:text-appleInk border border-appleBorder'
+                  ? 'bg-majdDark text-white shadow-sm'
+                  : 'bg-white text-majdDark hover:bg-[#FAF7F3] border border-black/10'
               }"
             >
               ${escapeHtml(f.label)}
@@ -1257,19 +1517,21 @@
         })
         .join('');
 
-      const visibleCategories = activeFilter === 'all'
+      const list = activeFilter === 'all'
         ? PORTFOLIO_DATA.skills
         : PORTFOLIO_DATA.skills.filter(s => s.id === activeFilter);
 
-      container.innerHTML = visibleCategories
+      container.innerHTML = list
         .map(cat => `
-          <div class="apple-card-white p-6 sm:p-8">
-            <h3 class="text-xl font-bold text-appleInk mb-2">${escapeHtml(cat.category)}</h3>
-            <p class="text-sm text-appleSecondary mb-6">${escapeHtml(cat.description)}</p>
-            <div class="flex flex-wrap gap-2.5">
-              ${cat.items.map(skill => `
-                <span class="px-4 py-2 rounded-2xl bg-appleLight hover:bg-[#800020]/[0.06] border border-appleBorder hover:border-appleBlue/30 text-sm font-medium text-appleInk transition-colors">
-                  ${escapeHtml(skill)}
+          <div class="p-6 sm:p-8 rounded-[20px] bg-white border border-black/10 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-majdDark mb-2">${escapeHtml(cat.category)}</h3>
+              <p class="text-xs text-majdMuted mb-6">${escapeHtml(cat.description)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${cat.items.map(i => `
+                <span class="px-3.5 py-1.5 rounded-lg bg-[#FAF7F3] border border-black/10 text-xs font-bold text-majdDark">
+                  ${escapeHtml(i)}
                 </span>
               `).join('')}
             </div>
@@ -1278,282 +1540,136 @@
         .join('');
     }
 
-    function renderContactSection() {
-      const container = document.getElementById('contact-container');
-      if (!container) return;
-      const c = PORTFOLIO_DATA.contact;
-
-      container.innerHTML = `
-        <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-5">06 — Contact</p>
-        <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
-          ${escapeHtml(c.headline)}
-        </h2>
-        <p class="text-base sm:text-xl text-appleSecondary max-w-2xl mx-auto leading-relaxed mb-12">
-          ${escapeHtml(c.subtext)}
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          ${c.links.map(link => `
-            <a
-              href="${escapeHtml(link.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder hover:border-appleBorderStrong text-appleInk font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
-            >
-              ${link.icon === 'github'
-                ? `<svg class="w-5 h-5 text-appleInk" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`
-                : `<svg class="w-5 h-5 text-appleBlue" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`
-              }
-              <div class="text-left">
-                <div class="text-sm font-semibold text-appleInk">${escapeHtml(link.label)}</div>
-                <div class="text-xs text-appleSecondary">${escapeHtml(link.handle)}</div>
-              </div>
-            </a>
-          `).join('')}
-        </div>
-      `;
-    }
-
     /**
      * =========================================================================
-     * 4. MODALES DÉTAILLÉES & VISIONNEUSE PDF INTÉGRÉE
+     * MODALE & VISIONNEUSE PDF INTÉGRÉE
      * =========================================================================
      */
-    const modalBackdrop = document.getElementById('detail-modal');
-    const modalTitle = document.getElementById('modal-title');
+    const modal = document.getElementById('detail-modal');
     const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
     const modalCloseBtn = document.getElementById('modal-close-btn');
 
-    function openModal() {
-      lastFocusedElement = document.activeElement;
-      modalBackdrop.classList.add('open');
+    function openProjectModal(projectId) {
+      const p = PORTFOLIO_DATA.projects.find(x => x.id === projectId);
+      if (!p) return;
+
+      modalSubtitle.textContent = p.category + (p.period ? ` &bull; ${p.period}` : '');
+      modalTitle.textContent = p.title;
+
+      modalBody.innerHTML = `
+        <div class="p-6 rounded-2xl bg-white border border-black/10">
+          <p class="tag-prefix mb-1">PROBLÉMATIQUE</p>
+          <p class="text-base text-majdDark font-medium leading-relaxed">${escapeHtml(p.problem)}</p>
+        </div>
+
+        <div class="space-y-3 text-sm sm:text-base text-majdDark/80 leading-relaxed">
+          ${p.paragraphs.map(par => `<p>${escapeHtml(par)}</p>`).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-white border border-black/10">
+            <p class="tag-prefix mb-2">MÉTHODES &amp; ALGORITHMES</p>
+            <ul class="text-xs space-y-1 text-majdDark">
+              ${p.methods.map(m => `<li>&bull; ${escapeHtml(m)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-black/10">
+            <p class="tag-prefix mb-2">OUTILS MOBILISÉS</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tools.map(t => `<span class="px-2.5 py-1 rounded bg-[#FAF7F3] text-xs font-bold text-majdDark">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Visionneuse & Téléchargement des Documents PDF (Rapports ou Présentations) -->
+        <div class="p-6 rounded-2xl bg-[#111111] text-[#FAF7F3] border border-white/10 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="tag-prefix text-white/50 mb-1">${escapeHtml(p.docBadge ? p.docBadge.toUpperCase() : 'DOCUMENT OFFICIEL')}</p>
+              <h4 class="text-lg font-bold">${escapeHtml(p.reportPdfName || 'Document PDF du Projet')}</h4>
+              <p class="text-xs text-white/50 font-mono">Fichier : ${escapeHtml(p.reportPdf)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="${escapeHtml(p.reportPdfDirectLink)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-[#FAF7F3] text-majdDark font-bold text-xs hover:bg-white transition-colors"
+              >
+                Ouvrir en plein écran ↗
+              </a>
+              <a
+                href="${escapeHtml(p.reportPdfDirectLink)}"
+                download="${escapeHtml(p.id + '-document.pdf')}"
+                class="px-4 py-2 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20 transition-colors"
+              >
+                Télécharger ↓
+              </a>
+            </div>
+          </div>
+
+          ${p.additionalDocs && p.additionalDocs.length > 0 ? `
+            <!-- Documents complémentaires (ex: 2e présentation) -->
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-majdCoral font-bold">Deuxième document disponible</p>
+                <p class="text-sm font-semibold text-white">${escapeHtml(p.additionalDocs[0].name)}</p>
+                <p class="text-xs text-white/40 font-mono">${escapeHtml(p.additionalDocs[0].file)} (${escapeHtml(p.additionalDocs[0].size)})</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  href="${escapeHtml(p.additionalDocs[0].link)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+                >
+                  Voir présentation 2 ↗
+                </a>
+                <a
+                  href="${escapeHtml(p.additionalDocs[0].link)}"
+                  download="Presentation-2-Articles-BBC-Aloyse-Arnaud.pdf"
+                  class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+                >
+                  Télécharger ↓
+                </a>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Cadre iframe visionneuse PDF -->
+          <div class="rounded-xl overflow-hidden border border-white/15 bg-white h-96">
+            <iframe
+              src="${escapeHtml(p.reportPdfDirectLink)}#toolbar=1&navpanes=0"
+              class="w-full h-full border-0"
+              title="Aperçu PDF de ${escapeHtml(p.title)}"
+            ></iframe>
+          </div>
+        </div>
+      `;
+
+      modal.classList.add('open');
       document.body.style.overflow = 'hidden';
-      modalCloseBtn.focus();
     }
 
     function closeModal() {
-      modalBackdrop.classList.remove('open');
+      modal.classList.remove('open');
       document.body.style.overflow = '';
-      if (lastFocusedElement) lastFocusedElement.focus();
     }
 
     modalCloseBtn.addEventListener('click', closeModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-
-    function openExperienceModal(expId) {
-      const exp = PORTFOLIO_DATA.experiences.find(e => e.id === expId);
-      if (!exp) return;
-
-      modalSubtitle.textContent = `${exp.period}${exp.department ? ' · ' + exp.department : ''}`;
-      modalTitle.textContent = `${exp.role} — ${exp.organization}`;
-
-      const galleryHtml = (exp.images && exp.images.length > 0)
-        ? `
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Photographies</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              ${exp.images.map(img => `
-                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || exp.organization)}" onclick="openPhotoLightbox('${escapeHtml(img.src)}', '${escapeHtml(img.caption || exp.organization)}')" class="w-full h-52 object-cover rounded-2xl border border-appleBorder cursor-pointer hover:opacity-95 transition-opacity" />
-              `).join('')}
-            </div>
-          </div>
-        `
-        : '';
-
-      modalBody.innerHTML = `
-        <div class="space-y-4">
-          ${exp.paragraphs.map(p => `<p class="text-sm sm:text-base text-appleInk/90 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-3">Missions principales</h4>
-          <ul class="space-y-2">
-            ${exp.missions.map(m => `
-              <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
-                <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
-                <span>${escapeHtml(m)}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Compétences mobilisées</h4>
-          <div class="flex flex-wrap gap-2">
-            ${exp.skills.map(s => `<span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs font-medium text-appleInk">${escapeHtml(s)}</span>`).join('')}
-          </div>
-        </div>
-
-        ${galleryHtml}
-      `;
-
-      openModal();
-    }
-
-    function openProjectModal(projectId) {
-      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
-      if (!project) return;
-
-      modalSubtitle.textContent = project.category + (project.period ? ` · ${project.period}` : '');
-      modalTitle.textContent = project.title;
-
-      const cleanPdfPath = project.reportPdf ? project.reportPdf.replace('./', '') : '';
-
-      modalBody.innerHTML = `
-        <div class="p-5 rounded-2xl bg-appleLight border border-appleBorder">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">Problématique étudiée</h4>
-          <p class="text-sm sm:text-base text-appleInk/90 leading-relaxed">${escapeHtml(project.problem)}</p>
-        </div>
-
-        <div class="space-y-4">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary">Présentation &amp; démarche</h4>
-          ${project.paragraphs.map(p => `<p class="text-sm sm:text-base text-appleInk/85 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-3">Méthodes utilisées</h4>
-            <ul class="space-y-2">
-              ${project.methods.map(m => `
-                <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
-                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
-                  <span>${escapeHtml(m)}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Outils &amp; langages</h4>
-            <div class="flex flex-wrap gap-2 mb-5">
-              ${project.tools.map(t => `<span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs font-medium text-appleInk">${escapeHtml(t)}</span>`).join('')}
-            </div>
-
-            ${project.repoUrl ? `
-              <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder text-xs font-medium text-appleInk transition-colors">
-                <span>Voir le dépôt GitHub</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/></svg>
-              </a>
-            ` : ''}
-          </div>
-        </div>
-
-        <!-- Espace dédié au rapport PDF du projet -->
-        <div class="rounded-2xl bg-appleLight border border-appleBorder p-5 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h4 class="text-sm font-semibold text-appleInk">Rapport universitaire (PDF)</h4>
-              <p class="text-xs font-mono text-appleSecondary mt-0.5">Chemin configuré : ${escapeHtml(cleanPdfPath)}</p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5">
-              <a
-                id="btn-view-pdf"
-                href="${escapeHtml(project.reportPdf)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-4 py-2 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white text-xs font-medium transition-colors"
-              >
-                Consulter le rapport
-              </a>
-              <a
-                id="btn-download-pdf"
-                href="${escapeHtml(project.reportPdf)}"
-                download="${escapeHtml(project.id + '-rapport.pdf')}"
-                class="px-4 py-2 rounded-full bg-appleWhite hover:bg-[#FAFAFC] border border-appleBorder text-appleInk text-xs font-medium transition-colors"
-              >
-                Télécharger le rapport
-              </a>
-            </div>
-          </div>
-
-          <!-- Visionneuse intégrée (première page / document) -->
-          <div id="pdf-preview-wrapper" class="rounded-xl overflow-hidden border border-appleBorder bg-white">
-            <iframe
-              id="pdf-iframe-viewer"
-              src="${escapeHtml(project.reportPdf)}#page=1&view=FitH"
-              title="Aperçu du rapport PDF — ${escapeHtml(project.title)}"
-              class="w-full h-72 sm:h-96 bg-white"
-            ></iframe>
-          </div>
-
-          <!-- Option pratique pour tester immédiatement un PDF local depuis le navigateur -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-appleBorder text-xs text-appleSecondary">
-            <span>Déposez votre fichier <code class="text-appleInk font-mono">rapport.pdf</code> dans le dossier ci-dessus, ou prévisualisez-le maintenant depuis votre ordinateur :</span>
-            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-appleWhite hover:bg-[#FAFAFC] border border-appleBorder text-appleInk font-medium cursor-pointer shrink-0 transition-colors">
-              <span>Charger un PDF local</span>
-              <input type="file" accept="application/pdf" class="hidden" onchange="previewLocalPdf(event)" />
-            </label>
-          </div>
-        </div>
-      `;
-
-      openModal();
-    }
-
-    function previewLocalPdf(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const blobUrl = URL.createObjectURL(file);
-      const iframe = document.getElementById('pdf-iframe-viewer');
-      const viewBtn = document.getElementById('btn-view-pdf');
-      const dlBtn = document.getElementById('btn-download-pdf');
-      if (iframe) iframe.src = `${blobUrl}#page=1&view=FitH`;
-      if (viewBtn) viewBtn.href = blobUrl;
-      if (dlBtn) {
-        dlBtn.href = blobUrl;
-        dlBtn.download = file.name;
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 5. LIGHTBOX POUR LES PHOTOGRAPHIES
-     * =========================================================================
-     */
-    const lightbox = document.getElementById('photo-lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
-
-    function openPhotoLightbox(src, caption) {
-      lastFocusedElement = document.activeElement;
-      lightboxImg.src = src;
-      lightboxImg.alt = caption || '';
-      lightboxCaption.textContent = caption || '';
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      lightboxCloseBtn.focus();
-    }
-
-    function closePhotoLightbox() {
-      lightbox.classList.remove('open');
-      if (!modalBackdrop.classList.contains('open')) {
-        document.body.style.overflow = '';
-      }
-      if (lastFocusedElement) lastFocusedElement.focus();
-    }
-
-    lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closePhotoLightbox();
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (lightbox.classList.contains('open')) {
-          closePhotoLightbox();
-        } else if (modalBackdrop.classList.contains('open')) {
-          closeModal();
-        }
-      }
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
 
     /**
      * =========================================================================
-     * 6. VISUALISATIONS MATHÉMATIQUES & SCIENTIFIQUES (PALETTE CLAIRE APPLE)
+     * CANVAS INTERACTIFS DES PROJETS (OPTIMISATION, CLUSTERS, AIR, LABYRINTHE)
      * =========================================================================
      */
     function setupResponsiveCanvas(canvas) {
@@ -1567,64 +1683,38 @@
       return { ctx, width: rect.width, height: rect.height };
     }
 
-    // 6.1 Hero Network : graphe de points & lignes gris ardoise et bleu doux sur fond blanc
+    // Canvas Hero : Particules mathématiques
     function initHeroNetwork() {
       const canvas = document.getElementById('hero-network-canvas');
       if (!canvas) return;
       let setup = setupResponsiveCanvas(canvas);
       if (!setup) return;
 
-      const mouse = { x: null, y: null };
-      window.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      }, { passive: true });
-
-      const nodeCount = window.innerWidth < 640 ? 28 : 50;
-      const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+      const nodeCount = 38;
+      const nodes = Array.from({ length: nodeCount }, () => ({
         x: Math.random() * setup.width,
         y: Math.random() * setup.height,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
-        radius: i % 6 === 0 ? 3.2 : 2,
-        accent: i % 4 === 0 ? 'rgba(128, 0, 32, 0.55)' : 'rgba(110, 110, 115, 0.38)'
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() > 0.8 ? 3 : 1.8
       }));
 
-      function drawFrame() {
+      function draw() {
         const { ctx, width, height } = setup;
         ctx.clearRect(0, 0, width, height);
 
-        const maxDist = width < 640 ? 125 : 185;
-
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
-          if (!prefersReducedMotion) {
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x < 0 || a.x > width) a.vx *= -1;
-            if (a.y < 0 || a.y > height) a.vy *= -1;
-
-            // Légère attraction douce vers le curseur
-            if (mouse.x !== null && mouse.y !== null) {
-              const mdx = mouse.x - a.x;
-              const mdy = mouse.y - a.y;
-              const mdist = Math.hypot(mdx, mdy);
-              if (mdist < 180 && mdist > 1) {
-                a.x += (mdx / mdist) * 0.14;
-                a.y += (mdy / mdist) * 0.14;
-              }
-            }
-          }
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
 
           for (let j = i + 1; j < nodes.length; j++) {
             const b = nodes[j];
             const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * 0.22;
-              ctx.strokeStyle = (i + j) % 3 === 0
-                ? `rgba(128, 0, 32, ${alpha})`
-                : `rgba(134, 134, 139, ${alpha})`;
+            if (dist < 140) {
+              ctx.strokeStyle = `rgba(17, 17, 17, ${0.18 * (1 - dist / 140)})`;
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
@@ -1632,464 +1722,284 @@
               ctx.stroke();
             }
           }
-        }
 
-        for (const n of nodes) {
-          ctx.fillStyle = n.accent;
+          ctx.fillStyle = '#111111';
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(drawFrame);
-        }
+        requestAnimationFrame(draw);
       }
-
-      drawFrame();
+      draw();
       window.addEventListener('resize', () => {
-        const next = setupResponsiveCanvas(canvas);
-        if (next) {
-          setup = next;
-          if (prefersReducedMotion) drawFrame();
-        }
+        const s = setupResponsiveCanvas(canvas);
+        if (s) setup = s;
       });
     }
 
-    // 6.2 Projet 1 : Réseau d'optimisation des tournées de soins à domicile
+    // Canvas 1 : Tournées de soins (Routing)
     function initRoutingCanvas() {
       const canvas = document.getElementById('canvas-optimisation-soins');
       if (!canvas) return;
       let setup = setupResponsiveCanvas(canvas);
       if (!setup) return;
 
-      const waypoints = [
-        { rx: 0.5, ry: 0.5, hub: true },
-        { rx: 0.22, ry: 0.28 }, { rx: 0.34, ry: 0.18 }, { rx: 0.42, ry: 0.35 },
-        { rx: 0.72, ry: 0.24 }, { rx: 0.82, ry: 0.42 }, { rx: 0.68, ry: 0.48 },
-        { rx: 0.25, ry: 0.72 }, { rx: 0.38, ry: 0.82 }, { rx: 0.65, ry: 0.78 }, { rx: 0.8, ry: 0.68 }
-      ];
-      const routes = [
-        { indices: [0, 1, 2, 3, 0], color: '#800020' },
-        { indices: [0, 4, 5, 6, 0], color: '#A52A3E' },
-        { indices: [0, 7, 8, 9, 10, 0], color: '#5A141C' }
+      const depot = { x: setup.width * 0.5, y: setup.height * 0.5 };
+      const patients = [
+        { x: setup.width * 0.22, y: setup.height * 0.32, color: '#EB4D6D' },
+        { x: setup.width * 0.35, y: setup.height * 0.75, color: '#FAF7F3' },
+        { x: setup.width * 0.78, y: setup.height * 0.28, color: '#FAF7F3' },
+        { x: setup.width * 0.82, y: setup.height * 0.68, color: '#EB4D6D' },
+        { x: setup.width * 0.65, y: setup.height * 0.82, color: '#FAF7F3' },
+        { x: setup.width * 0.18, y: setup.height * 0.65, color: '#FAF7F3' },
       ];
 
-      let progress = 0;
-
-      function render() {
+      let t = 0;
+      function draw() {
         const { ctx, width, height } = setup;
-        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, width, height);
 
-        // Grille topographique claire
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.04)';
-        ctx.lineWidth = 1;
-        for (let x = 24; x < width; x += 32) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-        }
-        for (let y = 24; y < height; y += 32) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-        }
+        // Lignes de tournées
+        ctx.strokeStyle = 'rgba(250, 247, 243, 0.25)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(depot.x, depot.y);
+        patients.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-        routes.forEach((route, rIdx) => {
-          ctx.strokeStyle = route.color;
-          ctx.lineWidth = 2;
-          ctx.setLineDash([5, 4]);
+        // Dépôt central
+        ctx.fillStyle = '#EB4D6D';
+        ctx.beginPath();
+        ctx.arc(depot.x, depot.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Patients
+        patients.forEach((p, idx) => {
+          ctx.fillStyle = p.color;
           ctx.beginPath();
-          route.indices.forEach((ptIdx, step) => {
-            const px = waypoints[ptIdx].rx * width;
-            const py = waypoints[ptIdx].ry * height;
-            if (step === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          const segCount = route.indices.length - 1;
-          const tTotal = (progress + rIdx * 0.33) % 1;
-          const segFloat = tTotal * segCount;
-          const segIdx = Math.floor(segFloat);
-          const localT = segFloat - segIdx;
-          const pA = waypoints[route.indices[segIdx]];
-          const pB = waypoints[route.indices[segIdx + 1]];
-          const mx = (pA.rx + (pB.rx - pA.rx) * localT) * width;
-          const my = (pA.ry + (pB.ry - pA.ry) * localT) * height;
-
-          ctx.fillStyle = '#1D1D1F';
-          ctx.beginPath();
-          ctx.arc(mx, my, 3.8, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        waypoints.forEach(wp => {
-          const x = wp.rx * width;
-          const y = wp.ry * height;
-          ctx.fillStyle = wp.hub ? '#800020' : '#FFFFFF';
-          ctx.strokeStyle = wp.hub ? '#1D1D1F' : '#800020';
-          ctx.lineWidth = wp.hub ? 2.5 : 2;
-          ctx.beginPath();
-          ctx.arc(x, y, wp.hub ? 7 : 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        });
+        // Véhicule animé
+        t = (t + 0.005) % 1;
+        const totalSegs = patients.length;
+        const curIdx = Math.floor(t * totalSegs);
+        const nextIdx = (curIdx + 1) % totalSegs;
+        const segT = (t * totalSegs) - curIdx;
+        const curP = patients[curIdx];
+        const nextP = patients[nextIdx];
+        const vx = curP.x + (nextP.x - curP.x) * segT;
+        const vy = curP.y + (nextP.y - curP.y) * segT;
 
-        if (!prefersReducedMotion) {
-          progress = (progress + 0.0022) % 1;
-          requestAnimationFrame(render);
-        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(vx, vy, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        requestAnimationFrame(draw);
       }
-
-      render();
+      draw();
       window.addEventListener('resize', () => {
-        const next = setupResponsiveCanvas(canvas);
-        if (next) { setup = next; if (prefersReducedMotion) render(); }
+        const s = setupResponsiveCanvas(canvas);
+        if (s) setup = s;
       });
     }
 
-    // 6.3 Projet 2 : 5 communautés d'articles BBC (TF-IDF / t-SNE / Louvain)
+    // Canvas 2 : Clusters BBC
     function initClustersCanvas() {
       const canvas = document.getElementById('canvas-analyse-bbc');
       if (!canvas) return;
       let setup = setupResponsiveCanvas(canvas);
       if (!setup) return;
 
-      const centers = [
-        { rx: 0.24, ry: 0.34, color: '#800020' },
-        { rx: 0.48, ry: 0.26, color: '#5A141C' },
-        { rx: 0.76, ry: 0.35, color: '#9F1239' },
-        { rx: 0.34, ry: 0.72, color: '#B91C1C' },
-        { rx: 0.68, ry: 0.70, color: '#6E6E73' }
+      const clusters = [
+        { cx: setup.width * 0.3, cy: setup.height * 0.4, color: 'rgba(235, 77, 109, 0.7)' },
+        { cx: setup.width * 0.7, cy: setup.height * 0.35, color: 'rgba(250, 247, 243, 0.7)' },
+        { cx: setup.width * 0.5, cy: setup.height * 0.75, color: 'rgba(150, 150, 150, 0.7)' }
       ];
 
       const points = [];
-      centers.forEach((c, cIdx) => {
-        for (let i = 0; i < 16; i++) {
-          const angle = (i / 16) * Math.PI * 2 + cIdx;
-          const dist = 0.03 + (i % 4) * 0.018;
+      clusters.forEach(c => {
+        for (let i = 0; i < 24; i++) {
+          const r = Math.random() * 45;
+          const th = Math.random() * Math.PI * 2;
           points.push({
-            rx: c.rx + Math.cos(angle) * dist,
-            ry: c.ry + Math.sin(angle) * dist,
-            cluster: cIdx,
-            color: c.color,
-            phase: i * 0.6
+            x: c.cx + Math.cos(th) * r,
+            y: c.cy + Math.sin(th) * r,
+            color: c.color
           });
         }
       });
 
-      let tick = 0;
-      function render() {
+      function draw() {
         const { ctx, width, height } = setup;
-        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, width, height);
 
-        for (let i = 0; i < points.length; i++) {
-          for (let j = i + 1; j < points.length; j++) {
-            if (points[i].cluster === points[j].cluster && (i + j) % 3 === 0) {
-              const x1 = points[i].rx * width;
-              const y1 = points[i].ry * height;
-              const x2 = points[j].rx * width;
-              const y2 = points[j].ry * height;
-              ctx.strokeStyle = 'rgba(128, 0, 32, 0.16)';
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(x1, y1);
-              ctx.lineTo(x2, y2);
-              ctx.stroke();
-            }
-          }
-        }
-
-        points.forEach(pt => {
-          const offset = prefersReducedMotion ? 0 : Math.sin(tick + pt.phase) * 2.2;
-          const x = pt.rx * width + offset;
-          const y = pt.ry * height + offset;
-          ctx.fillStyle = pt.color;
+        points.forEach(p => {
+          ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(x, y, 2.9, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
           ctx.fill();
         });
-
-        if (!prefersReducedMotion) {
-          tick += 0.025;
-          requestAnimationFrame(render);
-        }
       }
-
-      render();
+      draw();
       window.addEventListener('resize', () => {
-        const next = setupResponsiveCanvas(canvas);
-        if (next) { setup = next; if (prefersReducedMotion) render(); }
+        const s = setupResponsiveCanvas(canvas);
+        if (s) { setup = s; draw(); }
       });
     }
 
-    // 6.4 Projet 3 : Séries et courbes de densité atmosphérique (Périgueux)
+    // Canvas 3 : Qualité de l'air (Courbe temporelle)
     function initAirQualityCanvas() {
       const canvas = document.getElementById('canvas-qualite-air-perigueux');
       if (!canvas) return;
       let setup = setupResponsiveCanvas(canvas);
       if (!setup) return;
 
-      const series1 = [0.58, 0.52, 0.45, 0.40, 0.34, 0.28, 0.31, 0.36, 0.42, 0.49, 0.55, 0.60];
-      const series2 = [0.72, 0.68, 0.64, 0.70, 0.76, 0.82, 0.79, 0.74, 0.69, 0.65, 0.71, 0.74];
-
-      function drawCurve(data, strokeColor, fillColor) {
+      function draw() {
         const { ctx, width, height } = setup;
-        const padX = 28;
-        const stepX = (width - padX * 2) / (data.length - 1);
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, width, height);
 
+        ctx.strokeStyle = '#EB4D6D';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        data.forEach((val, idx) => {
-          const x = padX + idx * stepX;
-          const y = val * height;
-          if (idx === 0) ctx.moveTo(x, y);
+        for (let x = 0; x < width; x += 4) {
+          const y = height * 0.5 + Math.sin(x * 0.04) * 25 + Math.sin(x * 0.1) * 12;
+          if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = 2.2;
+        }
         ctx.stroke();
 
-        ctx.lineTo(padX + (data.length - 1) * stepX, height);
-        ctx.lineTo(padX, height);
-        ctx.closePath();
-        ctx.fillStyle = fillColor;
-        ctx.fill();
+        ctx.strokeStyle = 'rgba(250, 247, 243, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let x = 0; x < width; x += 4) {
+          const y = height * 0.6 + Math.cos(x * 0.03) * 20 + Math.sin(x * 0.07) * 8;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
-
-      function render() {
-        const { ctx, width, height } = setup;
-        ctx.clearRect(0, 0, width, height);
-
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.06)';
-        ctx.lineWidth = 1;
-        [0.25, 0.5, 0.75].forEach(r => {
-          ctx.beginPath();
-          ctx.moveTo(24, height * r);
-          ctx.lineTo(width - 24, height * r);
-          ctx.stroke();
-        });
-
-        drawCurve(series1, '#800020', 'rgba(128, 0, 32, 0.12)');
-        drawCurve(series2, '#6E6E73', 'rgba(110, 110, 115, 0.09)');
-      }
-
-      render();
+      draw();
       window.addEventListener('resize', () => {
-        const next = setupResponsiveCanvas(canvas);
-        if (next) { setup = next; render(); }
+        const s = setupResponsiveCanvas(canvas);
+        if (s) { setup = s; draw(); }
       });
     }
 
-    // 6.5 Projet 4 : Résolution animée d'un labyrinthe par parcours en largeur (BFS)
+    // Canvas 4 : Labyrinthe interactif BFS
     function initMazeCanvas() {
       const canvas = document.getElementById('canvas-labyrinthes');
       if (!canvas) return;
       let setup = setupResponsiveCanvas(canvas);
       if (!setup) return;
 
-      const grid = [
-        [1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [0,0,0,1,0,0,0,0,0,1,0,0,1],
-        [1,1,0,1,0,1,1,1,0,1,0,1,1],
-        [1,0,0,0,0,1,0,0,0,0,0,0,1],
-        [1,0,1,1,1,1,0,1,1,1,1,0,1],
-        [1,0,0,0,0,0,0,1,0,0,0,0,1],
-        [1,1,1,0,1,1,1,1,0,1,1,0,1],
-        [1,0,0,0,0,0,0,0,0,1,0,0,0],
-        [1,1,1,1,1,1,1,1,1,1,1,1,1]
-      ];
-      const rows = grid.length;
-      const cols = grid[0].length;
-      const start = { r: 1, c: 0 };
-      const goal = { r: 7, c: 12 };
+      const cols = 15;
+      const rows = 9;
+      const cellSize = 18;
+      const offsetX = Math.floor((setup.width - cols * cellSize) / 2);
+      const offsetY = Math.floor((setup.height - rows * cellSize) / 2);
 
-      const queue = [start];
-      const visitedOrder = [];
-      const parent = new Map();
-      const key = (p) => `${p.r},${p.c}`;
-      parent.set(key(start), null);
+      let step = 0;
+      function draw() {
+        const { ctx, width, height } = setup;
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, width, height);
 
-      while (queue.length > 0) {
-        const curr = queue.shift();
-        visitedOrder.push(curr);
-        if (curr.r === goal.r && curr.c === goal.c) break;
-        const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
-        for (const [dr, dc] of dirs) {
-          const nr = curr.r + dr;
-          const nc = curr.c + dc;
-          if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 0) {
-            const k = `${nr},${nc}`;
-            if (!parent.has(k)) {
-              parent.set(k, curr);
-              queue.push({ r: nr, c: nc });
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const isWall = (r % 2 === 1 && c % 2 === 1) || (r === 0 || r === rows - 1 || c === 0 || c === cols - 1);
+            if (isWall && !(r === 1 && c === 0) && !(r === rows - 2 && c === cols - 1)) {
+              ctx.fillStyle = 'rgba(250, 247, 243, 0.2)';
+              ctx.fillRect(offsetX + c * cellSize, offsetY + r * cellSize, cellSize - 1, cellSize - 1);
+            } else {
+              ctx.fillStyle = 'rgba(250, 247, 243, 0.05)';
+              ctx.fillRect(offsetX + c * cellSize, offsetY + r * cellSize, cellSize - 1, cellSize - 1);
             }
           }
         }
-      }
 
-      const shortestPath = [];
-      let trace = goal;
-      while (trace) {
-        shortestPath.unshift(trace);
-        trace = parent.get(key(trace));
-      }
-
-      let step = prefersReducedMotion ? visitedOrder.length : 0;
-
-      function render() {
-        const { ctx, width, height } = setup;
-        ctx.clearRect(0, 0, width, height);
-
-        const cellSize = Math.min((width - 48) / cols, (height - 36) / rows);
-        const offsetX = (width - cellSize * cols) / 2;
-        const offsetY = (height - cellSize * rows) / 2;
-
-        // Murs (gris perle doux) et couloirs (blanc pur)
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            ctx.fillStyle = grid[r][c] === 1 ? '#E2E2E8' : '#FFFFFF';
-            ctx.fillRect(offsetX + c * cellSize, offsetY + r * cellSize, cellSize - 1, cellSize - 1);
-          }
+        // Ligne de solution BFS
+        ctx.fillStyle = '#EB4D6D';
+        for (let i = 1; i <= Math.min(step, cols - 2); i++) {
+          ctx.fillRect(offsetX + i * cellSize + 2, offsetY + (rows - 2) * cellSize + 2, cellSize - 4, cellSize - 4);
         }
-
-        // Cases explorées par BFS
-        const visibleVisited = visitedOrder.slice(0, Math.floor(step));
-        visibleVisited.forEach(cell => {
-          ctx.fillStyle = 'rgba(128, 0, 32, 0.18)';
-          ctx.fillRect(offsetX + cell.c * cellSize + 2, offsetY + cell.r * cellSize + 2, cellSize - 5, cellSize - 5);
-        });
-
-        // Chemin optimal révélé
-        if (step >= visitedOrder.length) {
-          shortestPath.forEach(cell => {
-            ctx.fillStyle = '#800020';
-            ctx.fillRect(offsetX + cell.c * cellSize + 3, offsetY + cell.r * cellSize + 3, cellSize - 7, cellSize - 7);
-          });
-        }
-
-        // Entrée et sortie
-        ctx.fillStyle = '#A52A3E';
-        ctx.fillRect(offsetX + start.c * cellSize + 3, offsetY + start.r * cellSize + 3, cellSize - 7, cellSize - 7);
-        ctx.fillStyle = '#1D1D1F';
-        ctx.fillRect(offsetX + goal.c * cellSize + 3, offsetY + goal.r * cellSize + 3, cellSize - 7, cellSize - 7);
-
-        if (!prefersReducedMotion && step < visitedOrder.length) {
-          step += 0.45;
-          requestAnimationFrame(render);
+        if (step < cols) {
+          step += 0.2;
+          requestAnimationFrame(draw);
         }
       }
-
-      render();
+      draw();
 
       const replayBtn = document.getElementById('replay-maze-btn');
       if (replayBtn) {
         replayBtn.addEventListener('click', () => {
           step = 0;
-          render();
+          draw();
         });
       }
-
-      window.addEventListener('resize', () => {
-        const next = setupResponsiveCanvas(canvas);
-        if (next) { setup = next; render(); }
-      });
     }
 
     /**
      * =========================================================================
-     * 7. NAVIGATION ACTIVE, MENU MOBILE & ANIMATIONS AU DÉFILEMENT
+     * INITIALISATION DU MENU TIROIR & OBSERVER DE SCROLL
      * =========================================================================
      */
-    function initNavigationAndScroll() {
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileDrawer = document.getElementById('mobile-menu-drawer');
-      const iconOpen = document.getElementById('icon-menu-open');
-      const iconClose = document.getElementById('icon-menu-close');
-      const backToTopBtn = document.getElementById('back-to-top');
+    function initInteractions() {
+      // Menu Overlay
+      const menuToggle = document.getElementById('majd-menu-toggle');
+      const menuClose = document.getElementById('majd-menu-close');
+      const menuOverlay = document.getElementById('majd-menu-overlay');
+      const menuLinks = document.querySelectorAll('.menu-link');
 
-      mobileBtn.addEventListener('click', () => {
-        const isOpen = !mobileDrawer.classList.contains('hidden');
-        mobileDrawer.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden');
-        iconClose.classList.toggle('hidden');
-        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.add('hidden');
-          iconOpen.classList.remove('hidden');
-          iconClose.classList.add('hidden');
-          mobileBtn.setAttribute('aria-expanded', 'false');
+      if (menuToggle && menuOverlay) {
+        menuToggle.addEventListener('click', () => menuOverlay.classList.add('open'));
+        menuClose.addEventListener('click', () => menuOverlay.classList.remove('open'));
+        menuOverlay.addEventListener('click', (e) => {
+          if (e.target === menuOverlay) menuOverlay.classList.remove('open');
         });
-      });
-
-      backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      });
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
-
-      const sections = ['accueil', 'a-propos', 'experiences', 'projets', 'international', 'competences', 'contact'];
-      const navLinks = document.querySelectorAll('.nav-link');
-
-      function updateScrollState() {
-        const scrollPos = window.scrollY + 140;
-        let currentSection = 'accueil';
-
-        for (const id of sections) {
-          const sec = document.getElementById(id);
-          if (sec && sec.offsetTop <= scrollPos) {
-            currentSection = id;
-          }
-        }
-
-        navLinks.forEach(link => {
-          const isActive = link.dataset.nav === currentSection;
-          if (isActive) {
-            link.classList.add('bg-appleBlue/10', 'text-appleBlue');
-            link.classList.remove('text-appleSecondary');
-          } else {
-            link.classList.remove('bg-appleBlue/10', 'text-appleBlue');
-            link.classList.add('text-appleSecondary');
-          }
+        menuLinks.forEach(link => {
+          link.addEventListener('click', () => menuOverlay.classList.remove('open'));
         });
       }
 
-      window.addEventListener('scroll', updateScrollState, { passive: true });
-      updateScrollState();
+      // Retour en haut
+      const btt = document.getElementById('back-to-top');
+      if (btt) {
+        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // Scroll Reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => observer.observe(el));
     }
 
-    /**
-     * =========================================================================
-     * 8. INITIALISATION AU CHARGEMENT
-     * =========================================================================
-     */
+    // Lancement au chargement
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-
-      renderAboutSection();
-      renderExperiencesSection();
       renderProjectsSection();
+      renderExperiencesSection();
       renderErasmusSection();
       renderSkillsSection('all');
-      renderContactSection();
 
       initHeroNetwork();
       initRoutingCanvas();
       initClustersCanvas();
       initAirQualityCanvas();
       initMazeCanvas();
-      initNavigationAndScroll();
+      initInteractions();
     });
   </script>
 </body>

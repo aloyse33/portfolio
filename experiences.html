@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expériences &amp; Stages — Aloyse Arnaud</title>
+  <meta name="description" content="Parcours professionnel et stages d'Aloyse Arnaud : analyse de données chez Free, missions hospitalières et engagements." />
+
+  <!-- Typographie Inter / SF Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            appleBg: '#F5F5F7',
+            appleCard: '#FFFFFF',
+            appleInk: '#1D1D1F',
+            appleSecondary: '#86868B',
+            appleBorderLight: '#E5E5EA',
+            appleBlue: '#0071E3',
+            appleBlueHover: '#0077ED',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .apple-nav {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .apple-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apple-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .apple-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86868B;
+    }
+
+    .apple-tag {
+      background: rgba(0, 0, 0, 0.04);
+      color: #1D1D1F;
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-appleBlue/20 selection:text-appleInk">
+
+  <!-- Header Apple -->
+  <header class="apple-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between">
+        <a href="index.html" class="font-semibold text-sm tracking-tight text-appleInk hover:opacity-80 transition-opacity">
+          Aloyse Arnaud
+        </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-normal text-appleSecondary">
+        <a href="index.html" class="hover:text-appleInk transition-colors">Accueil</a>
+        <a href="experiences.html" class="text-appleInk font-medium transition-colors">Expériences &amp; Stages</a>
+        <a href="projets.html" class="hover:text-appleInk transition-colors">Projets</a>
+        <a href="international.html" class="hover:text-appleInk transition-colors">International</a>
+      </nav>
+
+      <a href="index.html#contact" class="text-xs text-appleBlue hover:text-appleBlueHover transition-colors font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-20">
+
+    <!-- En-tête de section style Apple -->
+    <section class="bg-white border-b border-appleBorderLight pt-16 pb-20 px-6 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="apple-eyebrow mb-2">Parcours Professionnel</p>
+        <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-appleInk mb-4">
+          Expériences &amp; Stages
+        </h1>
+        <p class="text-lg sm:text-xl text-appleSecondary font-normal max-w-2xl mx-auto leading-relaxed">
+            De l'univers numérique de l'entreprise à la rigueur du milieu hospitalier
+        </p>
+      </div>
+    </section>
+
+    <!-- Cartes d'expériences Apple -->
+    <section class="max-w-5xl mx-auto px-6 py-16 space-y-8">
+
+      <!-- Expérience 1 : Stage Data chez Free -->
+      <article class="apple-card p-8 sm:p-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-appleBorderLight">
+          <div>
+            <span class="apple-eyebrow text-appleBlue">Stage Technique Data</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-appleInk mt-1">Analyse et traitement des données</h2>
+            <p class="text-sm font-medium text-appleSecondary mt-0.5">Free &bull; Pôle Qualité et Formation &bull; Équipe Data X et Connaissance</p>
+          </div>
+          <span class="text-xs text-gray-400 hover:text-appleInk/70 transition-colors">Juillet – août 2024</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+          <div class="lg:col-span-8 space-y-4 text-base text-appleSecondary leading-relaxed">
+            <p>
+                Durant l’été 2024, j’ai réalisé un stage au sein de l’équipe Data X et Connaissance de Free. Intégrée à une équipe, j’ai contribué au développement d’outils numériques dédiés à la formation et à l’analyse de données internes.
+            </p>
+            <p>
+              J'ai notamment développé des <strong>supports de formation interactifs</strong> et conçu un <strong>tableau de bord Streamlit </strong>pour visualiser et analyser des données d’incidents. Cette expérience m’a permis de renforcer mes compétences en programmation, en traitement de données et en travail d’équipe.
+            </p>
+
+            <div class="pt-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-appleInk mb-3">Missions principales</h3>
+              <ul class="space-y-2 text-sm text-appleInk">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Conception d'un tableau de bord sous Streamlit à partir de données d'incidents.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Manipulation, agrégation et analyse de données en Python.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Création de modules de formation interactifs.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Collaboration transverse au sein d'une équipe technique.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-appleBg p-6 rounded-2xl border border-appleBorderLight space-y-4">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-appleInk">Outils &amp; Technologies</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="apple-tag">Python</span>
+              <span class="apple-tag">Streamlit</span>
+              <span class="apple-tag">Microsoft 365</span>
+              <span class="apple-tag">Genially</span>
+            </div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-appleInk">Compétences Développées</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="apple-tag">Traitement des données</span>
+              <span class="apple-tag">Data Analysis</span>
+              <span class="apple-tag">Création de supports interactifs</span>
+              <span class="apple-tag">Travail en équipe</span>
+            </div>
+            <p class="text-xs text-appleSecondary leading-relaxed pt-2">
+              Mise en application directe des compétences de programmation au service des utilisateurs métiers.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Expérience 2 : Hôpital Suburbain du Bouscat -->
+      <article class="apple-card p-8 sm:p-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-appleBorderLight">
+          <div>
+            <span class="apple-eyebrow text-appleBlue">Emploi étudiant</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-appleInk mt-1">Agente des services hospitaliers</h2>
+            <p class="text-sm font-medium text-appleSecondary mt-0.5">Hôpital Suburbain du Bouscat</p>
+          </div>
+          <span class="text-xs text-gray-400 hover:text-appleInk/70 transition-colors" >Depuis juin 2025</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+          <div class="lg:col-span-8 space-y-4 text-base text-appleSecondary leading-relaxed">
+            <p>
+              En parallèle de mes études, j'exerce à l'Hôpital Suburbain du Bouscat. Je suis principalement chargée du <strong>bionettoyage des blocs opératoires</strong>, une responsabilité qui impose une rigueur absolue, une vigilance constante et le respect strict des protocoles d'asepsie.
+            </p>
+            <p>
+              J'ai également été amenée à <strong>former de nouveaux agents</strong> aux protocoles de bionettoyage des blocs opératoires, et j'ai été formée au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC).
+            </p>
+
+            <div class="pt-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-appleInk mb-3">Missions &amp; Responsabilités</h3>
+              <ul class="space-y-2 text-sm text-appleInk">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Bionettoyage et décontamination des blocs opératoires.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Formation de personnes aux protocoles de bionettoyage des blocs.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Formation et intervention en Unité de Reconstitution des Chimiothérapies (URC).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Bionettoyage des chambres et service des repas.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-appleBg p-6 rounded-2xl border border-appleBorderLight space-y-4">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-appleInk">Compétences Développées</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="apple-tag">Rigueur</span>
+              <span class="apple-tag">Respect des protocoles</span>
+              <span class="apple-tag">Formation &amp; Transmission</span>
+              <span class="apple-tag">Autonomie</span>
+              <span class="apple-tag">Responsabilité</span>
+            </div>
+            <p class="text-xs text-appleSecondary leading-relaxed pt-2">
+              Compréhension approfondie des contraintes du milieu de la santé et de la logistique hospitalière.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Expérience 3 : Restaurant Bruno Huître -->
+      <article class="apple-card p-8 sm:p-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-appleBorderLight">
+          <div>
+            <span class="apple-eyebrow text-appleBlue">Activité Saisonnière</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-appleInk mt-1">Employée saisonnière</h2>
+            <p class="text-sm font-medium text-appleSecondary mt-0.5">Restaurant Bruno Huître</p>
+          </div>
+          <span class="text-xs text-gray-400 hover:text-appleInk/70 transition-colors">2022-2023</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+          <!-- Colonne gauche -->
+          <div class="lg:col-span-8 space-y-4 text-base text-appleSecondary leading-relaxed">
+            <p>
+                J’ai travaillé au restaurant Bruno Huître pendant les fêtes de fin d’année. Cette expérience m’a permis de découvrir le fonctionnement d’un restaurant et de développer ma <strong>polyvalence</strong>, ma <strong>réactivité</strong> et mon <strong>sens du service</strong>.
+            </p>
+            <p>
+                Mes missions comprenaient la préparation des commandes, la gestion de la caisse et l’accueil des clients. J’ai appris à m’organiser efficacement, à gérer les priorités et à travailler en équipe.
+            </p>
+
+            <div class="pt-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-appleInk mb-3">Missions &amp; Responsabilités</h3>
+              <ul class="space-y-2 text-sm text-appleInk">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Préparation des commandes.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span> Gestion de la caisse et des encaissements.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Accueil et service client.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Colonne droite -->
+          <div class="lg:col-span-4 bg-appleBg p-6 rounded-2xl border border-appleBorderLight space-y-4">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-appleInk">Compétences Développées</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="apple-tag">Service client</span>
+              <span class="apple-tag">Préparation des commandes</span>
+              <span class="apple-tag">Gestion de caisse</span>
+              <span class="apple-tag">Polyvalence</span>
+              <span class="apple-tag">Réactivité</span>
+              <span class="apple-tag">Organisation</span>
+            </div>
+            <p class="text-xs text-appleSecondary leading-relaxed pt-2">
+              Sens du service et capacité à rester organisée en période de forte affluence.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Expérience 4 : Croix-Rouge -->
+      <article class="apple-card p-8 sm:p-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-appleBorderLight">
+          <div>
+            <span class="apple-eyebrow text-appleBlue">Engagement Bénévole</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-appleInk mt-1">Bénévole solidaire</h2>
+            <p class="text-sm font-medium text-appleSecondary mt-0.5">Croix-Rouge française</p>
+          </div>
+          <span class="text-xs text-gray-400 hover:text-appleInk/70 transition-colors">2022</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+          <!-- Colonne gauche -->
+          <div class="lg:col-span-8 space-y-4 text-base text-appleSecondary leading-relaxed">
+            <p>
+                Lors de mon engagement bénévole à la Croix-Rouge française, j’ai participé aux activités d’une<strong> boutique solidaire</strong> , contribuant à son fonctionnement et aux actions de solidarité de l’association.
+            </p>
+            <p>
+                Mes missions m’ont permis de développer mon<strong>  sens de l’organisation</strong> , mon<strong>  esprit d’équipe</strong>  et de découvrir le fonctionnement d’une structure associative.
+            </p>
+
+            <div class="pt-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-appleInk mb-3">Missions &amp; Responsabilités</h3>
+              <ul class="space-y-2 text-sm text-appleInk">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Tri et rangement des dons reçus.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Entretien et organisation de la boutique solidaire.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>Participation au bon fonctionnement de la structure.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Colonne droite -->
+          <div class="lg:col-span-4 bg-appleBg p-6 rounded-2xl border border-appleBorderLight space-y-4">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-appleInk">Compétences Développées</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="apple-tag">Tri</span>
+              <span class="apple-tag">Travail en équipe</span>
+              <span class="apple-tag">Engagement associatif.</span>
+              <span class="apple-tag">Organisation</span>
+            </div>
+            <p class="text-xs text-appleSecondary leading-relaxed pt-2">
+              Sensibilisation au réemploi et à la valorisation des dons.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Call to action vers Projets -->
+    <section class="max-w-5xl mx-auto px-6 pt-10 text-center reveal">
+      <div class="apple-card p-10 bg-white">
+        <p class="apple-eyebrow mb-2">Poursuivre la visite</p>
+        <h3 class="text-2xl font-semibold text-appleInk mb-3">Découvrir mes projets universitaires</h3>
+        <p class="text-sm text-appleSecondary mb-6 max-w-lg mx-auto">
+          Explorez mes réalisations en optimisation combinatoire, NLP et analyse de données avec leurs rapports PDF.
+        </p>
+        <a href="projets.html" class="inline-flex items-center gap-1.5 text-appleBlue font-medium text-sm hover:underline">
+          <span>Consulter les projets &amp; PDF</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-appleBorderLight bg-appleBg py-8 px-6 text-xs text-appleSecondary text-center">
+    <p>© 2026 Aloyse Arnaud &bull; Expériences &amp; Stages</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

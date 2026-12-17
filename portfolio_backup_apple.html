@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aloyse Arnaud — Optimisation, Statistique &amp; Intelligence Artificielle</title>
+  <meta name="description" content="Portfolio personnel et professionnel d'Aloyse Arnaud — Optimisation mathématique, aide à la décision, statistique et science des données." />
+
+  <!-- Police Inter pour une typographie éditoriale nette et moderne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            appleWhite: '#FFFFFF',
+            appleLight: '#F5F5F7',
+            appleBorder: '#E8E8ED',
+            appleBorderStrong: '#D2D2D7',
+            appleInk: '#1D1D1F',
+            appleSecondary: '#6E6E73',
+            appleMuted: '#86868B',
+            appleBlue: '#800020',
+            appleBlueHover: '#5A141C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       TOKENS & DIRECTION ARTISTIQUE LUMINEUSE BLANC & GRIS (APPLE.COM AESTHETIC)
+       ========================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-gray: #F5F5F7;
+      --border-subtle: #E8E8ED;
+      --border-strong: #D2D2D7;
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #6E6E73;
+      --ink-muted: #86868B;
+      --apple-blue: #800020;
+      --apple-blue-hover: #5A141C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Barre de navigation fixe translucide façon Apple */
+    .apple-glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Typographie signature Apple à tracking serré */
+    .apple-hero-title {
+      letter-spacing: -0.032em;
+      color: #1D1D1F;
+    }
+
+    .apple-section-title {
+      letter-spacing: -0.026em;
+      color: #1D1D1F;
+    }
+
+    /* Cartes vitrine Apple (coins arrondis 24px-28px, ombres diffuses très légères) */
+    .apple-card-white {
+      background-color: #FFFFFF;
+      border: 1px solid #E8E8ED;
+      border-radius: 26px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apple-card-white:hover,
+    .apple-card-white:focus-within {
+      transform: translateY(-4px);
+      border-color: #D2D2D7;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.065), 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .apple-card-gray {
+      background-color: #F5F5F7;
+      border: 1px solid #E8E8ED;
+      border-radius: 26px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apple-card-gray:hover,
+    .apple-card-gray:focus-within {
+      transform: translateY(-4px);
+      border-color: #D2D2D7;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.055);
+    }
+
+    /* Révélation progressive au défilement */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Indicateur de défilement discret */
+    @keyframes pulseLine {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.35; }
+      50% { transform: scaleY(1); opacity: 0.95; }
+    }
+
+    .scroll-cue-line {
+      transform-origin: top;
+      animation: pulseLine 2.4s ease-in-out infinite;
+    }
+
+    /* Modale lumineuse Apple */
+    .modal-backdrop {
+      background: rgba(29, 29, 31, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(20px) scale(0.985);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Barre de défilement claire et discrète */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F5F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D2D2D7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #AEAEB2;
+    }
+
+    /* Respect strict de prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .apple-card-white,
+      .apple-card-gray,
+      .modal-backdrop,
+      .modal-panel,
+      .scroll-cue-line {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-appleBlue/15 selection:text-appleInk">
+
+  <!-- Lien d'évitement accessibilité clavier -->
+  <a href="#accueil" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-appleBlue focus:text-white focus:text-sm focus:font-medium">
+    Aller au contenu principal
+  </a>
+
+  <!-- ========================================================================
+       NAVIGATION MINIMALISTE INSPIRÉE D'APPLE
+       ======================================================================== -->
+  <header id="main-navbar" class="apple-glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+      <!-- Identité -->
+      <a href="#accueil" class="flex items-center gap-2.5 font-semibold tracking-tight text-sm sm:text-base text-appleInk focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue rounded-lg px-1">
+        <span class="w-2 h-2 rounded-full bg-appleBlue inline-block"></span>
+        <span>Aloyse Arnaud</span>
+      </a>
+
+      <!-- Liens Desktop -->
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1">
+        <a href="#accueil" data-nav="accueil" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Accueil</a>
+        <a href="#a-propos" data-nav="a-propos" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">À propos</a>
+        <a href="#experiences" data-nav="experiences" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Expériences</a>
+        <a href="#projets" data-nav="projets" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Projets</a>
+        <a href="#international" data-nav="international" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">International</a>
+        <a href="#competences" data-nav="competences" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Compétences</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-appleSecondary hover:text-appleInk transition-colors">Contact</a>
+      </nav>
+
+      <!-- Bouton Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        aria-label="Ouvrir le menu de navigation"
+        class="lg:hidden p-2 rounded-xl border border-appleBorder text-appleInk hover:bg-appleLight focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+      >
+        <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tiroir Mobile -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-appleBorder px-5 py-4 space-y-1">
+      <a href="#accueil" data-nav="accueil" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Accueil</a>
+      <a href="#a-propos" data-nav="a-propos" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">À propos</a>
+      <a href="#experiences" data-nav="experiences" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Expériences</a>
+      <a href="#projets" data-nav="projets" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Projets</a>
+      <a href="#international" data-nav="international" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">International</a>
+      <a href="#competences" data-nav="competences" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Compétences</a>
+      <a href="#contact" data-nav="contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-appleInk hover:bg-appleLight">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1 — ACCUEIL (HERO LUMINEUX PLEIN ÉCRAN #FFFFFF)
+         ====================================================================== -->
+    <section id="accueil" class="relative min-h-[96vh] bg-appleWhite flex flex-col justify-center overflow-hidden pt-20 pb-14">
+      <!-- Lueur radiale très douce façon Apple en bordeaux léger -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="absolute -top-24 right-1/4 w-[34rem] h-[34rem] rounded-full bg-[#800020]/[0.06] blur-[130px]"></div>
+        <div class="absolute bottom-0 left-1/5 w-[28rem] h-[28rem] rounded-full bg-slate-100/80 blur-[120px]"></div>
+      </div>
+
+      <!-- Canvas d'introduction mathématique : graphe de points & lignes en gris ardoise / bordeaux -->
+      <canvas id="hero-network-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <!-- Contenu principal Hero -->
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs sm:text-sm text-appleSecondary mb-7">
+            <span class="w-2 h-2 rounded-full bg-appleBlue"></span>
+            <span>CMI Optimisation mathématique &amp; aide à la décision — Université de Bordeaux</span>
+          </div>
+
+          <p class="text-xl sm:text-2xl font-semibold text-appleInk tracking-tight mb-3">
+            Aloyse Arnaud
+          </p>
+
+          <h1 class="apple-hero-title text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[1.03] mb-8">
+            Optimisation, Statistique &amp; <span class="bg-gradient-to-r from-[#800020] to-[#5A141C] bg-clip-text text-transparent">Intelligence Artificielle</span>
+          </h1>
+
+          <p class="text-lg sm:text-2xl md:text-[1.6rem] font-normal text-appleSecondary leading-relaxed max-w-3xl mb-11">
+            « Je transforme des problématiques concrètes en solutions mathématiques et informatiques. »
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#projets" class="px-7 py-3.5 rounded-full bg-appleBlue text-white font-medium text-sm sm:text-base hover:bg-appleBlueHover transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue focus-visible:ring-offset-2">
+              Découvrir mes projets
+            </a>
+            <a href="#experiences" class="px-7 py-3.5 rounded-full bg-appleLight border border-appleBorder text-appleInk font-medium text-sm sm:text-base hover:bg-[#EBEBF0] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue">
+              Mon parcours
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indication discrète invitant à faire défiler -->
+      <div class="relative z-10 mt-auto pt-12 flex flex-col items-center justify-center text-center">
+        <a href="#a-propos" aria-label="Faire défiler vers la section À propos" class="group inline-flex flex-col items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-appleMuted hover:text-appleInk transition-colors p-2">
+          <span>Défiler</span>
+          <span class="w-px h-10 bg-gradient-to-b from-appleBlue to-transparent scroll-cue-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — À PROPOS (FOND GRIS APPLE #F5F5F7)
+         ====================================================================== -->
+    <section id="a-propos" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Colonne titre éditorial -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">01 — À propos</p>
+            <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.08] mb-6">
+              Modéliser le réel avec rigueur et clarté.
+            </h2>
+            <p class="text-appleSecondary text-base sm:text-lg leading-relaxed">
+              Diplômée d'une licence CMI en Optimisation mathématique et aide à la décision à l'Université de Bordeaux.
+            </p>
+          </div>
+
+          <!-- Colonne récit éditorial -->
+          <div id="about-editorial-content" class="lg:col-span-7 space-y-8 reveal-on-scroll">
+            <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.about -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — EXPÉRIENCES PROFESSIONNELLES (FOND BLANC PUR #FFFFFF)
+         ====================================================================== -->
+    <section id="experiences" class="relative py-28 sm:py-36 bg-appleWhite border-t border-appleBorder">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-16 sm:mb-24 reveal-on-scroll">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">02 — Expériences professionnelles</p>
+          <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
+            Du terrain opérationnel à la donnée en entreprise.
+          </h2>
+          <p class="text-appleSecondary text-base sm:text-xl leading-relaxed">
+            Chaque expérience a renforcé mon sens des responsabilités, ma capacité d'adaptation et ma compréhension concrète des environnements de travail.
+          </p>
+        </div>
+
+        <!-- Liste des grandes scènes d'expériences -->
+        <div id="experiences-container" class="space-y-8 sm:space-y-12">
+          <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.experiences -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — PROJETS UNIVERSITAIRES & INFORMATIQUES (FOND #F5F5F7)
+         ====================================================================== -->
+    <section id="projets" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-16 sm:mb-24 reveal-on-scroll">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">03 — Projets universitaires &amp; informatiques</p>
+          <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
+            Algorithmes, modélisation et exploration de données.
+          </h2>
+          <p class="text-appleSecondary text-base sm:text-xl leading-relaxed">
+            Découvrez mes réalisations académiques accompagnées de visualisations interactives, du code source disponible et de l'espace dédié à mes rapports PDF.
+          </p>
+        </div>
+
+        <!-- Grille immersive des projets -->
+        <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+          <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — EXPÉRIENCE INTERNATIONALE — ERASMUS+ (FOND #FFFFFF)
+         ====================================================================== -->
+    <section id="international" class="relative py-28 sm:py-36 bg-appleWhite border-t border-appleBorder">
+      <div id="erasmus-container" class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.erasmus -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — COMPÉTENCES (FOND #F5F5F7, SANS NIVEAUX CHIFFRÉS)
+         ====================================================================== -->
+    <section id="competences" class="relative py-28 sm:py-36 bg-appleLight border-t border-appleBorder">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-14 reveal-on-scroll">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">05 — Compétences</p>
+          <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.08] mb-5">
+            Un socle mathématique et informatique polyvalent.
+          </h2>
+          <p class="text-appleSecondary text-base sm:text-lg leading-relaxed">
+            Méthodes d'optimisation, langages de programmation, analyse statistique et outils scientifiques mobilisés dans mes projets.
+          </p>
+        </div>
+
+        <!-- Filtre interactif par catégorie -->
+        <div id="skills-filter-bar" role="tablist" aria-label="Filtrer les compétences par domaine" class="flex flex-wrap gap-2.5 mb-10 reveal-on-scroll">
+          <!-- Boutons injectés dynamiquement -->
+        </div>
+
+        <!-- Grille des catégories de compétences -->
+        <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal-on-scroll">
+          <!-- Cartes injectées dynamiquement depuis PORTFOLIO_DATA.skills -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7 — CONTACT (FINALE MINIMALISTE #FFFFFF)
+         ====================================================================== -->
+    <section id="contact" class="relative py-28 sm:py-40 bg-appleWhite border-t border-appleBorder overflow-hidden">
+      <div id="contact-container" class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center reveal-on-scroll">
+        <!-- Injecté dynamiquement depuis PORTFOLIO_DATA.contact -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page minimaliste & bouton retour en haut -->
+  <footer class="border-t border-appleBorder py-8 px-5 sm:px-8 bg-appleLight">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-appleSecondary">
+      <p>© <span id="current-year"></span> Aloyse Arnaud — Portfolio personnel et professionnel.</p>
+      <button
+        id="back-to-top"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-appleWhite border border-appleBorder hover:border-appleBorderStrong text-appleInk font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+      >
+        <span>Retour en haut</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALE DÉTAILLÉE (PROJETS, EXPÉRIENCES & VISIONNEUSE PDF INTÉGRÉE)
+       ======================================================================== -->
+  <div
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+  >
+    <div class="modal-panel relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-appleWhite border border-appleBorder text-appleInk shadow-2xl p-6 sm:p-10">
+      <div class="flex items-start justify-between gap-4 pb-6 border-b border-appleBorder">
+        <div>
+          <p id="modal-subtitle" class="text-xs font-mono uppercase tracking-[0.18em] text-appleBlue mb-2"></p>
+          <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-appleInk"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Fermer la fenêtre détaillée"
+          class="p-2.5 rounded-full bg-appleLight hover:bg-[#E5E5EA] text-appleInk transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="pt-6 space-y-8">
+        <!-- Contenu injecté dynamiquement selon l'expérience ou le projet -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LIGHTBOX AGRANDISSEMENT PHOTOGRAPHIES
+       ======================================================================== -->
+  <div
+    id="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Agrandissement de la photographie"
+    class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-8"
+  >
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <button
+        id="lightbox-close-btn"
+        type="button"
+        aria-label="Fermer l'aperçu photo"
+        class="self-end mb-3 p-2.5 rounded-full bg-white text-appleInk hover:bg-appleLight shadow-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-2xl object-contain bg-white border border-appleBorder shadow-2xl" />
+      <p id="lightbox-caption" class="mt-4 px-4 py-1.5 rounded-full bg-white/90 text-xs sm:text-sm text-appleInk text-center shadow-sm"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DONNÉES STRUCTURÉES DU PORTFOLIO & LOGIQUE APPLICATIVE
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. COUCHE DE DONNÉES SÉPARÉE (PORTFOLIO_DATA)
+     * Modifiez simplement les textes, dates, chemins d'images ou rapports PDF ici.
+     * Aucune donnée fictive n'est générée.
+     * =========================================================================
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Aloyse Arnaud",
+        title: "Optimisation, Statistique & Intelligence Artificielle",
+        tagline: "« Je transforme des problématiques concrètes en solutions mathématiques et informatiques. »",
+        degree: "Licence CMI en Optimisation mathématique et aide à la décision — Université de Bordeaux"
+      },
+
+      about: {
+        highlights: [
+          {
+            label: "Formation",
+            value: "Licence CMI Optimisation mathématique et aide à la décision",
+            detail: "Université de Bordeaux"
+          },
+          {
+            label: "Domaines d'intérêt",
+            value: "Recherche opérationnelle, santé, transports, logistique et gestion des ressources",
+            detail: "Applications concrètes"
+          },
+          {
+            label: "Perspective",
+            value: "Recherche appliquée & ouverture internationale",
+            detail: "Semestre Erasmus+ à Madrid"
+          }
+        ],
+        paragraphs: [
+          "Je suis diplômée d'une licence CMI en Optimisation mathématique et aide à la décision à l'Université de Bordeaux. Mon parcours associe mathématiques, informatique, algorithmique, optimisation et analyse de données.",
+          "Je m'intéresse particulièrement aux problématiques concrètes, notamment dans les domaines de la recherche opérationnelle, de la santé, des transports, de la logistique et de la gestion des ressources.",
+          "Mon objectif est de découvrir davantage le monde de la recherche appliquée et de mettre mes compétences au service de projets concrets, en France comme dans un environnement international."
+        ]
+      },
+
+      experiences: [
+        {
+          id: "hopital-bouscat",
+          organization: "Hôpital Suburbain du Bouscat",
+          role: "Agente des services hospitaliers",
+          period: "Depuis juin 2025",
+          themeTag: "Milieu hospitalier & protocoles",
+          summary: "Bionettoyage des blocs opératoires, formation aux protocoles d'hygiène et découverte des exigences d'un établissement de santé.",
+          paragraphs: [
+            "En parallèle de mes études, je travaille comme agente des services hospitaliers au sein de l'Hôpital Suburbain du Bouscat. Je suis principalement chargée du bionettoyage des blocs opératoires, une mission qui exige rigueur, vigilance et respect strict des protocoles d'hygiène.",
+            "Au cours de cette expérience, j'ai également été amenée à former des personnes aux protocoles de bionettoyage des blocs opératoires. Cette responsabilité m'a permis de développer mes capacités à transmettre des consignes et à accompagner d'autres personnes dans leur travail.",
+            "J'ai par ailleurs été formée au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC), un environnement nécessitant des procédures spécifiques.",
+            "Cette expérience m'a permis de mieux comprendre les exigences du milieu hospitalier, l'importance du respect des protocoles et le rôle de chaque professionnel dans le bon fonctionnement d'un établissement de santé."
+          ],
+          missions: [
+            "Service des repas.",
+            "Bionettoyage des chambres.",
+            "Bionettoyage des blocs opératoires.",
+            "Formation de personnes aux protocoles de bionettoyage des blocs opératoires.",
+            "Formation au bionettoyage de l'Unité de Reconstitution des Chimiothérapies (URC)."
+          ],
+          skills: [
+            "Rigueur",
+            "Respect des protocoles",
+            "Formation et transmission",
+            "Autonomie",
+            "Travail en équipe",
+            "Sens des responsabilités"
+          ],
+          assetsFolder: "assets/experiences/hopital/images/",
+          images: [
+            // Ajoutez vos photographies réelles ici, par exemple :
+            // { src: "./assets/experiences/hopital/images/photo-1.jpg", caption: "Hôpital Suburbain du Bouscat" }
+          ]
+        },
+        {
+          id: "free",
+          organization: "Free",
+          department: "Pôle Qualité et Formation, équipe Data X et Connaissance",
+          role: "Stage en analyse et traitement des données",
+          period: "Juillet – août 2024 (02/07/2024 – 23/08/2024)",
+          themeTag: "Data & Outils numériques en entreprise",
+          summary: "Création de supports de formation interactifs et d'un tableau de bord Streamlit d'analyse d'incidents au sein de l'équipe Data X et Connaissance.",
+          paragraphs: [
+            "Durant l'été 2024, j'ai réalisé un stage au sein de l'équipe Data X et Connaissance de Free. Intégrée à une équipe, j'ai participé à la création d'outils numériques destinés à faciliter la formation et l'analyse de données internes.",
+            "J'ai notamment conçu des supports de formation interactifs pour accompagner les utilisateurs lors des mises à jour d'un logiciel interne. J'ai également réalisé un tableau de bord sous Streamlit permettant de visualiser et d'analyser des données liées aux incidents.",
+            "Cette expérience m'a permis de mettre en pratique mes compétences en programmation et en traitement des données dans un environnement professionnel. J'ai également découvert l'importance du travail en équipe et de la conception d'outils adaptés aux besoins des utilisateurs."
+          ],
+          missions: [
+            "Travail en équipe.",
+            "Création de supports de formation interactifs pour accompagner les mises à jour de logiciels internes.",
+            "Création d'un tableau de bord simple à partir de données d'incidents.",
+            "Utilisation de n8n, 360Learning et Streamlit.",
+            "Analyse et manipulation de données."
+          ],
+          skills: [
+            "Python",
+            "Streamlit",
+            "n8n",
+            "360Learning",
+            "Traitement des données",
+            "Création de supports interactifs",
+            "Travail en équipe"
+          ],
+          assetsFolder: "assets/experiences/free/images/",
+          images: []
+        },
+        {
+          id: "bruno-huitre",
+          organization: "Restaurant Bruno Huître",
+          role: "Employée saisonnière",
+          period: "Chaque année pendant les fêtes de fin d'année",
+          themeTag: "Polyvalence & Relation client",
+          summary: "Préparation des commandes, gestion de caisse et accueil client durant les périodes de forte activité des fêtes de fin d'année.",
+          paragraphs: [
+            "Je travaille chaque année pendant les fêtes de fin d'année au restaurant Bruno Huître. Cette expérience saisonnière me permet de participer à différentes activités liées au fonctionnement du restaurant et à l'accueil des clients.",
+            "Mes missions comprennent la préparation des commandes, la gestion de caisse et le service client. Ces tâches demandent de l'organisation, de la réactivité et une capacité à s'adapter au rythme de l'activité, particulièrement durant les périodes de forte fréquentation.",
+            "Cette expérience m'a permis de développer mon sens du service, ma polyvalence et ma capacité à gérer plusieurs missions dans un environnement dynamique."
+          ],
+          missions: [
+            "Préparation des commandes.",
+            "Encaissement et gestion de caisse.",
+            "Accueil et service client."
+          ],
+          skills: [
+            "Service client",
+            "Préparation des commandes",
+            "Gestion de caisse",
+            "Polyvalence",
+            "Réactivité",
+            "Organisation"
+          ],
+          assetsFolder: "assets/experiences/bruno-huitre/images/",
+          images: []
+        },
+        {
+          id: "croix-rouge",
+          organization: "Croix-Rouge française",
+          role: "Bénévole",
+          period: "27 mars – 2 avril 2022",
+          themeTag: "Engagement associatif & Solidarité",
+          summary: "Participation aux activités d'une boutique solidaire : tri des dons, rangement et fonctionnement collectif.",
+          paragraphs: [
+            "Lors de mon engagement bénévole à la Croix-Rouge française, j'ai participé aux activités d'une boutique solidaire. Mes missions consistaient notamment à trier les dons reçus et à contribuer à l'entretien et au bon fonctionnement de la boutique.",
+            "Cette expérience m'a permis de découvrir le fonctionnement d'une structure associative et de participer à une action de solidarité. Elle m'a également sensibilisée à l'importance de l'organisation et du travail collectif dans le cadre d'une activité bénévole."
+          ],
+          missions: [
+            "Tri des dons.",
+            "Entretien et rangement de la boutique solidaire.",
+            "Participation au fonctionnement de la structure."
+          ],
+          skills: [
+            "Organisation",
+            "Tri",
+            "Travail en équipe",
+            "Engagement associatif"
+          ],
+          assetsFolder: "assets/experiences/croix-rouge/images/",
+          images: []
+        },
+        {
+          id: "faugeres",
+          organization: "Vignoble Faugères",
+          role: "Stage en viticulture",
+          period: "7 – 18 juin 2021",
+          themeTag: "Découverte sectorielle",
+          summary: "Participation à la mise en bouteille, découverte de l'œnologie et sensibilisation à la stratégie de commercialisation.",
+          paragraphs: [
+            "Lors de mon stage au vignoble Faugères, j'ai découvert plusieurs aspects de l'activité viticole. J'ai participé à des opérations de mise en bouteille et découvert des notions liées à l'œnologie.",
+            "J'ai également été sensibilisée à la stratégie marketing du vignoble, ce qui m'a permis d'appréhender différentes dimensions de l'activité, de la production à la valorisation des produits.",
+            "Cette expérience m'a offert une première découverte du monde professionnel et d'un secteur d'activité différent de mon domaine d'études actuel."
+          ],
+          missions: [
+            "Participation à la mise en bouteille.",
+            "Découverte de la stratégie de commercialisation.",
+            "Découverte de l'œnologie."
+          ],
+          skills: [
+            "Découverte de la production viticole",
+            "Mise en bouteille",
+            "Notions d'œnologie",
+            "Sensibilisation au marketing"
+          ],
+          assetsFolder: "assets/experiences/faugeres/images/",
+          images: []
+        },
+        {
+          id: "creche",
+          organization: "Crèche collective municipale",
+          role: "Stage d'observation",
+          period: "15 – 22 novembre 2019",
+          themeTag: "Observation & Accompagnement",
+          summary: "Découverte du fonctionnement d'une crèche collective municipale et participation aux temps d'accueil et d'activités.",
+          paragraphs: [
+            "Lors de ce stage d'observation, j'ai découvert le fonctionnement d'une crèche collective municipale et le quotidien des professionnels de la petite enfance.",
+            "J'ai participé à l'accueil des enfants et des parents, aux activités pédagogiques ainsi qu'à l'aide lors des repas. Cette expérience m'a permis de découvrir les responsabilités liées à l'accompagnement des jeunes enfants et l'importance de leur environnement quotidien."
+          ],
+          missions: [
+            "Accueil des enfants et des parents.",
+            "Participation aux activités pédagogiques.",
+            "Aide pendant les repas."
+          ],
+          skills: [
+            "Communication",
+            "Observation",
+            "Accompagnement",
+            "Travail en équipe"
+          ],
+          assetsFolder: "assets/experiences/creche/images/",
+          images: []
+        }
+      ],
+
+      projects: [
+        {
+          id: "optimisation-soins",
+          title: "Optimisation de la planification des soins à domicile",
+          category: "Projet universitaire — CMI Optimisation mathématique et aide à la décision",
+          shortDescription: "Modélisation et résolution d'un problème de tournées et de planification de soins à domicile sous contraintes multiples.",
+          visualType: "routing",
+          problem: "Sélectionner les patients pouvant être pris en charge et organiser les interventions des professionnels de santé en tenant compte des durées de soins, des temps de déplacement, des horaires et des compétences nécessaires.",
+          paragraphs: [
+            "Dans le cadre de ma formation, j'ai participé à un projet consacré à l'optimisation de la planification des soins à domicile. L'objectif était de concevoir une solution permettant d'organiser les interventions des professionnels de santé tout en respectant les contraintes liées aux patients, aux horaires et aux déplacements.",
+            "Le problème consistait notamment à sélectionner les patients pouvant être pris en charge et à organiser les interventions en tenant compte des durées de soins, des temps de déplacement et des compétences nécessaires.",
+            "Pour résoudre ce problème, nous avons utilisé la programmation linéaire en nombres entiers et le solveur Gurobi. J'ai également travaillé sur le développement d'une solution en C++ et sur la mise en place d'heuristiques permettant de construire des solutions réalisables.",
+            "Ce projet m'a permis d'approfondir mes connaissances en optimisation combinatoire et de comprendre les difficultés liées à la résolution de problèmes d'organisation à contraintes multiples."
+          ],
+          methods: [
+            "Modélisation mathématique d'un problème d'optimisation",
+            "Programmation linéaire en nombres entiers (PLNE)",
+            "Optimisation combinatoire",
+            "Méthodes heuristiques"
+          ],
+          tools: ["C++", "Gurobi"],
+          repoUrl: "https://github.com/aloyse33/Optimisation-soin-domicile",
+          reportPdf: "./assets/projects/optimisation-soins/rapport.pdf",
+          assetsFolder: "assets/projects/optimisation-soins/",
+          images: []
+        },
+        {
+          id: "analyse-bbc",
+          title: "Analyse et regroupement d'articles de presse",
+          category: "Projet universitaire — Analyse de données",
+          shortDescription: "Exploration d'un corpus d'environ 2 500 articles de la BBC répartis en 5 catégories via vectorisation TF-IDF et détection de communautés.",
+          visualType: "clusters",
+          problem: "Explorer un corpus d'environ 2 500 articles de presse de la BBC répartis en cinq catégories afin d'étudier les relations entre les textes et d'identifier des groupes présentant des similarités.",
+          paragraphs: [
+            "Ce projet avait pour objectif d'explorer un corpus d'environ 2 500 articles de presse de la BBC répartis en cinq catégories. L'enjeu était d'étudier les relations entre les articles et d'identifier des groupes de textes présentant des similarités.",
+            "J'ai travaillé sur la représentation numérique des textes à l'aide de la méthode TF-IDF, permettant de transformer les articles en vecteurs exploitables par des méthodes d'analyse de données.",
+            "J'ai ensuite étudié différentes techniques de réduction de dimension, notamment PCA et t-SNE, afin de mieux visualiser la structure du corpus. Une approche basée sur la similarité entre les documents et la détection de communautés a également été explorée pour regrouper les articles proches les uns des autres.",
+            "Ce projet m'a permis de découvrir les différentes étapes d'un pipeline d'analyse de textes, depuis la préparation des données jusqu'à l'exploration des relations entre documents."
+          ],
+          methods: [
+            "Vectorisation textuelle TF-IDF",
+            "Analyse en composantes principales (PCA / ACP)",
+            "Réduction de dimension t-SNE",
+            "Similarité cosinus",
+            "Détection de communautés (Louvain)"
+          ],
+          tools: ["Python", "scikit-learn"],
+          repoUrl: null,
+          reportPdf: "./assets/projects/analyse-bbc/rapport.pdf",
+          assetsFolder: "assets/projects/analyse-bbc/",
+          images: []
+        },
+        {
+          id: "qualite-air-perigueux",
+          title: "Analyse des données de qualité de l'air à Périgueux",
+          category: "Projet universitaire — Analyse statistique",
+          period: "Novembre 2023 à novembre 2024",
+          shortDescription: "Étude statistique descriptive et visualisation de polluants atmosphériques et variables météorologiques sur un an à Périgueux.",
+          visualType: "airquality",
+          problem: "Nettoyer, préparer et analyser un jeu de données environnementales mesurées à Périgueux de novembre 2023 à novembre 2024 en traitant les valeurs manquantes et la variabilité des polluants.",
+          paragraphs: [
+            "Ce projet consistait à étudier les données de qualité de l'air mesurées à Périgueux sur une période d'environ un an, de novembre 2023 à novembre 2024.",
+            "J'ai réalisé un travail de préparation et de nettoyage des données afin de rendre le jeu de données exploitable pour l'analyse statistique. Cette étape comprenait notamment le traitement des valeurs manquantes, la conversion des variables au bon format et la vérification de la cohérence des données.",
+            "J'ai ensuite étudié plusieurs variables liées à la qualité de l'air et aux conditions météorologiques, notamment l'ozone, le dioxyde d'azote, les particules PM10, la température et l'humidité.",
+            "L'analyse s'est appuyée sur des statistiques descriptives et des représentations graphiques, telles que des histogrammes, des courbes de densité et des diagrammes en boîte, afin de mieux comprendre la distribution des mesures et leur variabilité.",
+            "Ce projet m'a permis de développer mes compétences en analyse statistique et de mieux comprendre l'importance de la qualité des données avant toute interprétation."
+          ],
+          methods: [
+            "Nettoyage et préparation des données",
+            "Gestion des valeurs manquantes",
+            "Statistiques descriptives",
+            "Analyse de polluants (O3, NO2, PM10) et variables météo",
+            "Visualisation (histogrammes, densité, diagrammes en boîte)"
+          ],
+          tools: ["R"],
+          repoUrl: null,
+          reportPdf: "./assets/projects/qualite-air-perigueux/rapport.pdf",
+          assetsFolder: "assets/projects/qualite-air-perigueux/",
+          images: []
+        },
+        {
+          id: "labyrinthes",
+          title: "Génération et résolution de labyrinthes",
+          category: "Projet universitaire — Algorithmique",
+          shortDescription: "Représentation de labyrinthes et recherche de chemins optimaux dans un graphe non pondéré par parcours en largeur (BFS).",
+          visualType: "maze",
+          problem: "Représenter un labyrinthe sous forme de structure de données adaptée et explorer progressivement les cases accessibles pour retrouver un chemin vers la sortie.",
+          paragraphs: [
+            "Ce projet portait sur la représentation et la résolution de labyrinthes à l'aide d'algorithmes de parcours de graphes.",
+            "J'ai travaillé sur la recherche de chemins dans un labyrinthe en utilisant notamment le parcours en largeur (BFS). Cette méthode permet d'explorer progressivement les cases accessibles et de retrouver un chemin vers la sortie dans un labyrinthe non pondéré.",
+            "Le projet m'a amenée à manipuler des structures de données permettant de représenter les labyrinthes et de mémoriser les positions explorées au cours de l'algorithme.",
+            "Cette expérience m'a permis de renforcer mes compétences en algorithmique, en programmation C++ et en résolution de problèmes de parcours de graphes."
+          ],
+          methods: [
+            "Parcours en largeur (BFS)",
+            "Modélisation de graphes non pondérés",
+            "Structures de données et mémorisation des états",
+            "Recherche de chemins"
+          ],
+          tools: ["C++"],
+          repoUrl: null,
+          reportPdf: "./assets/projects/labyrinthes/rapport.pdf",
+          assetsFolder: "assets/projects/labyrinthes/",
+          images: []
+        }
+      ],
+
+      erasmus: {
+        badge: "04 — Expérience internationale · Erasmus+",
+        title: "Semestre d'échange Erasmus+ — Madrid",
+        university: "Universidad Complutense de Madrid (UCM)",
+        country: "Espagne",
+        period: "Janvier – mai 2026 (Semestre de printemps 2026)",
+        paragraphs: [
+          "Dans le cadre de ma troisième année de CMI Optimisation mathématique et aide à la décision à l'Université de Bordeaux, j'ai effectué un semestre d'échange Erasmus+ à l'Universidad Complutense de Madrid, en Espagne.",
+          "Cette mobilité m'a permis de poursuivre mes études dans un environnement universitaire international et de découvrir de nouvelles méthodes d'enseignement. J'y ai suivi plusieurs enseignements en informatique et en mathématiques, notamment en génie logiciel, en programmation, en probabilités et statistiques, ainsi qu'en mathématiques discrètes et logique.",
+          "Le cours de génie logiciel a particulièrement marqué mon expérience. J'y ai découvert la méthode agile Scrum et le fonctionnement d'un projet informatique organisé en équipe. Cette approche m'a permis de mieux comprendre les différentes étapes de développement d'un projet et le rôle de coordination associé au métier de Product Owner.",
+          "J'ai également approfondi mes compétences en programmation orientée objet grâce à Java, un langage que je connaissais moins que le C++. Cette expérience m'a amenée à adapter mes méthodes de travail et à développer davantage mon autonomie dans l'apprentissage de nouvelles technologies.",
+          "Au-delà de l'aspect universitaire, vivre à Madrid m'a permis de découvrir une nouvelle culture, de pratiquer les langues et de rencontrer des personnes issues de différents horizons. Cette expérience m'a également appris à gérer seule mon quotidien dans un pays étranger et à faire face aux imprévus.",
+          "Ce semestre a renforcé ma confiance en moi, ma capacité d'adaptation et mon envie de poursuivre un parcours professionnel à dimension internationale."
+        ],
+        courses: [
+          "Software Engineering",
+          "Discrete Mathematics and Logic",
+          "Programming Technologies",
+          "Probability and Statistics",
+          "Electricity and Electronics"
+        ],
+        learnings: [
+          "Travail avec la méthode Scrum (rôle de Product Owner)",
+          "Programmation Java & programmation orientée objet",
+          "Adaptation à un nouvel environnement universitaire",
+          "Autonomie",
+          "Communication dans un contexte international"
+        ],
+        assetsFolder: "assets/international/madrid/images/",
+        images: [
+          // Ajoutez vos photographies de Madrid ici dès qu'elles sont placées dans le dossier :
+          // { src: "./assets/international/madrid/images/madrid-1.jpg", caption: "Universidad Complutense de Madrid" }
+        ]
+      },
+
+      skills: [
+        {
+          id: "opti-math",
+          category: "Optimisation et mathématiques",
+          description: "Modélisation de systèmes complexes, formulation de contraintes et aide à la décision.",
+          items: [
+            "Optimisation mathématique",
+            "Recherche opérationnelle",
+            "Aide à la décision",
+            "Programmation linéaire"
+          ]
+        },
+        {
+          id: "programmation",
+          category: "Programmation",
+          description: "Développement d'algorithmes performants, programmation orientée objet et interfaces web.",
+          items: [
+            "Python",
+            "C++",
+            "Java",
+            "HTML / CSS",
+            "JavaScript"
+          ]
+        },
+        {
+          id: "data-analysis",
+          category: "Analyse de données",
+          description: "Préparation de jeux de données, analyse statistique, NLP et restitution visuelle.",
+          items: [
+            "R",
+            "Python",
+            "Streamlit",
+            "Analyse statistique",
+            "Visualisation de données",
+            "TF-IDF"
+          ]
+        },
+        {
+          id: "outils",
+          category: "Outils",
+          description: "Solveurs industriels, gestion de versions, rédaction scientifique et environnements interactifs.",
+          items: [
+            "Gurobi",
+            "Git / GitHub",
+            "LaTeX",
+            "Jupyter Notebook"
+          ]
+        }
+      ],
+
+      contact: {
+        headline: "Et si nous construisions quelque chose ensemble ?",
+        subtext: "Disponible pour échanger autour d'opportunités de stage en optimisation mathématique, statistique, science des données et recherche appliquée.",
+        links: [
+          {
+            label: "GitHub",
+            handle: "github.com/aloyse33",
+            url: "https://github.com/aloyse33",
+            icon: "github"
+          },
+          {
+            label: "LinkedIn",
+            handle: "linkedin.com/in/aloyse-arnaud",
+            url: "https://www.linkedin.com/in/aloyse-arnaud/",
+            icon: "linkedin"
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. UTILITAIRES & ACCESSIBILITÉ
+     * =========================================================================
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastFocusedElement = null;
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * =========================================================================
+     * 3. RENDU DES SECTIONS DU PORTFOLIO (ESTHÉTIQUE BLANC & GRIS APPLE)
+     * =========================================================================
+     */
+    function renderAboutSection() {
+      const container = document.getElementById('about-editorial-content');
+      if (!container) return;
+
+      const paragraphsHtml = PORTFOLIO_DATA.about.paragraphs
+        .map(p => `<p class="text-lg sm:text-xl text-appleInk/90 font-normal leading-relaxed">${escapeHtml(p)}</p>`)
+        .join('');
+
+      const highlightsHtml = PORTFOLIO_DATA.about.highlights
+        .map(item => `
+          <div class="p-6 rounded-2xl bg-appleWhite border border-appleBorder shadow-2xs">
+            <p class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">${escapeHtml(item.label)}</p>
+            <p class="text-base font-semibold text-appleInk mb-1">${escapeHtml(item.value)}</p>
+            <p class="text-xs text-appleSecondary">${escapeHtml(item.detail)}</p>
+          </div>
+        `)
+        .join('');
+
+      container.innerHTML = `
+        <div class="space-y-6">${paragraphsHtml}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">${highlightsHtml}</div>
+      `;
+    }
+
+    function renderExperiencesSection() {
+      const container = document.getElementById('experiences-container');
+      if (!container) return;
+
+      container.innerHTML = PORTFOLIO_DATA.experiences
+        .map((exp, idx) => {
+          const hasImages = Array.isArray(exp.images) && exp.images.length > 0;
+          const isEven = idx % 2 === 1;
+
+          const mediaBlock = hasImages
+            ? `
+              <div class="lg:col-span-5 ${isEven ? 'lg:order-1' : ''}">
+                <div class="relative h-64 sm:h-80 lg:h-full min-h-[260px] rounded-2xl overflow-hidden border border-appleBorder group cursor-pointer bg-appleWhite" onclick="openPhotoLightbox('${escapeHtml(exp.images[0].src)}', '${escapeHtml(exp.images[0].caption || exp.organization)}')">
+                  <img src="${escapeHtml(exp.images[0].src)}" alt="${escapeHtml(exp.organization)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-medium text-appleInk border border-appleBorder shadow-xs">
+                    Agrandir (${exp.images.length} photo${exp.images.length > 1 ? 's' : ''})
+                  </span>
+                </div>
+              </div>
+            `
+            : '';
+
+          return `
+            <article class="apple-card-gray p-6 sm:p-10 reveal-on-scroll">
+              <div class="grid grid-cols-1 ${hasImages ? 'lg:grid-cols-12 gap-8 items-stretch' : 'gap-6'}">
+                <div class="${hasImages ? `lg:col-span-7 ${isEven ? 'lg:order-2' : ''}` : ''} flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                      <span class="px-3 py-1 rounded-full bg-appleWhite border border-appleBorder text-xs font-medium text-appleBlue">
+                        ${escapeHtml(exp.period)}
+                      </span>
+                      ${exp.department ? `<span class="text-xs text-appleSecondary">${escapeHtml(exp.department)}</span>` : ''}
+                      <span class="text-xs font-mono text-appleMuted">${escapeHtml(exp.themeTag)}</span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-bold text-appleInk tracking-tight mb-1">
+                      ${escapeHtml(exp.organization)}
+                    </h3>
+                    <p class="text-base sm:text-lg font-medium text-appleBlue mb-5">
+                      ${escapeHtml(exp.role)}
+                    </p>
+
+                    <p class="text-sm sm:text-base text-appleInk/85 leading-relaxed mb-6">
+                      ${escapeHtml(exp.summary)}
+                    </p>
+
+                    <ul class="grid grid-cols-1 ${hasImages ? '' : 'md:grid-cols-2'} gap-x-8 gap-y-2 mb-7">
+                      ${exp.missions.map(m => `
+                        <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
+                          <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                          <span>${escapeHtml(m)}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="pt-5 border-t border-appleBorder flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${exp.skills.map(skill => `
+                        <span class="px-3 py-1 rounded-full bg-appleWhite border border-appleBorder text-xs text-appleInk">
+                          ${escapeHtml(skill)}
+                        </span>
+                      `).join('')}
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="openExperienceModal('${escapeHtml(exp.id)}')"
+                      class="inline-flex items-center gap-1.5 text-sm font-medium text-appleBlue hover:text-appleBlueHover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue rounded-lg py-1"
+                    >
+                      <span>Détails de l'expérience</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                ${mediaBlock}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderProjectsSection() {
+      const container = document.getElementById('projects-container');
+      if (!container) return;
+
+      container.innerHTML = PORTFOLIO_DATA.projects
+        .map(project => {
+          const mazeButton = project.visualType === 'maze'
+            ? `<button type="button" id="replay-maze-btn" class="absolute bottom-3 right-3 z-10 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-appleBorder text-xs font-medium text-appleInk shadow-xs backdrop-blur-md transition-colors">Relancer le BFS</button>`
+            : '';
+
+          return `
+            <article class="apple-card-white overflow-hidden flex flex-col justify-between reveal-on-scroll">
+              <div>
+                <!-- Zone de visualisation scientifique interactive sur fond clair Apple -->
+                <div class="relative h-60 sm:h-64 w-full bg-[#FAFAFC] border-b border-appleBorder overflow-hidden">
+                  <canvas id="canvas-${escapeHtml(project.id)}" class="w-full h-full block"></canvas>
+                  <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-appleBorder text-[11px] font-mono text-appleInk shadow-2xs">
+                    ${escapeHtml(project.tools.join(' · '))}
+                  </div>
+                  ${mazeButton}
+                </div>
+
+                <div class="p-6 sm:p-8">
+                  <p class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">
+                    ${escapeHtml(project.category)}
+                  </p>
+                  <h3 class="text-xl sm:text-2xl font-bold text-appleInk tracking-tight mb-3">
+                    ${escapeHtml(project.title)}
+                  </h3>
+                  <p class="text-sm sm:text-base text-appleSecondary leading-relaxed mb-6">
+                    ${escapeHtml(project.shortDescription)}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-6">
+                    ${project.methods.map(m => `
+                      <span class="px-2.5 py-1 rounded-full bg-appleLight border border-appleBorder text-xs text-appleInk">
+                        ${escapeHtml(m)}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-appleBorder flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onclick="openProjectModal('${escapeHtml(project.id)}')"
+                  class="px-5 py-2.5 rounded-full bg-appleBlue text-white font-medium text-xs sm:text-sm hover:bg-appleBlueHover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+                >
+                  Explorer le projet &amp; rapport
+                </button>
+
+                ${project.repoUrl ? `
+                  <a
+                    href="${escapeHtml(project.repoUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder text-xs sm:text-sm font-medium text-appleInk transition-colors"
+                  >
+                    <span>Code GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14" />
+                    </svg>
+                  </a>
+                ` : `
+                  <span class="text-xs font-mono text-appleMuted">PDF : ${escapeHtml(project.reportPdf.replace('./', ''))}</span>
+                `}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderErasmusSection() {
+      const container = document.getElementById('erasmus-container');
+      if (!container) return;
+      const e = PORTFOLIO_DATA.erasmus;
+      const hasImages = Array.isArray(e.images) && e.images.length > 0;
+
+      const galleryHtml = hasImages
+        ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
+            ${e.images.map(img => `
+              <figure class="group relative rounded-2xl overflow-hidden bg-appleWhite shadow-xs border border-appleBorder cursor-pointer" onclick="openPhotoLightbox('${escapeHtml(img.src)}', '${escapeHtml(img.caption || e.university)}')">
+                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || 'Madrid Erasmus+')}" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+                ${img.caption ? `<figcaption class="p-3.5 text-xs text-appleSecondary bg-appleWhite">${escapeHtml(img.caption)}</figcaption>` : ''}
+              </figure>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      container.innerHTML = `
+        <div class="reveal-on-scroll">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-4">${escapeHtml(e.badge)}</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5">
+              <h2 class="apple-section-title text-3xl sm:text-5xl font-bold leading-[1.06] mb-6">
+                ${escapeHtml(e.title)}
+              </h2>
+              <div class="p-6 rounded-[24px] bg-appleLight border border-appleBorder space-y-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Université d'accueil</p>
+                  <p class="text-base font-semibold text-appleInk">${escapeHtml(e.university)}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 pt-3 border-t border-appleBorder">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Pays</p>
+                    <p class="text-sm font-medium text-appleInk">${escapeHtml(e.country)}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-appleMuted font-mono">Période</p>
+                    <p class="text-sm font-medium text-appleInk">${escapeHtml(e.period)}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cours suivis -->
+              <div class="mt-6 p-6 rounded-[24px] bg-appleLight border border-appleBorder">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-appleInk font-semibold mb-4">Cours suivis à l'UCM</h3>
+                <ul class="space-y-2.5">
+                  ${e.courses.map(course => `
+                    <li class="flex items-center gap-2.5 text-sm text-appleSecondary">
+                      <span class="w-1.5 h-1.5 rounded-full bg-appleBlue shrink-0"></span>
+                      <span>${escapeHtml(course)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              ${e.paragraphs.map(p => `
+                <p class="text-base sm:text-lg text-appleInk/90 leading-relaxed">${escapeHtml(p)}</p>
+              `).join('')}
+
+              <div class="pt-4">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Compétences et apprentissages</h3>
+                <div class="flex flex-wrap gap-2">
+                  ${e.learnings.map(item => `
+                    <span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs sm:text-sm font-medium text-appleInk">
+                      ${escapeHtml(item)}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${galleryHtml}
+        </div>
+      `;
+    }
+
+    function renderSkillsSection(activeFilter = 'all') {
+      const filterBar = document.getElementById('skills-filter-bar');
+      const container = document.getElementById('skills-container');
+      if (!filterBar || !container) return;
+
+      const filters = [{ id: 'all', label: 'Toutes les catégories' }, ...PORTFOLIO_DATA.skills.map(s => ({ id: s.id, label: s.category }))];
+
+      filterBar.innerHTML = filters
+        .map(f => {
+          const isActive = f.id === activeFilter;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              onclick="renderSkillsSection('${escapeHtml(f.id)}')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue ${
+                isActive
+                  ? 'bg-appleInk text-white shadow-xs'
+                  : 'bg-appleWhite text-appleSecondary hover:text-appleInk border border-appleBorder'
+              }"
+            >
+              ${escapeHtml(f.label)}
+            </button>
+          `;
+        })
+        .join('');
+
+      const visibleCategories = activeFilter === 'all'
+        ? PORTFOLIO_DATA.skills
+        : PORTFOLIO_DATA.skills.filter(s => s.id === activeFilter);
+
+      container.innerHTML = visibleCategories
+        .map(cat => `
+          <div class="apple-card-white p-6 sm:p-8">
+            <h3 class="text-xl font-bold text-appleInk mb-2">${escapeHtml(cat.category)}</h3>
+            <p class="text-sm text-appleSecondary mb-6">${escapeHtml(cat.description)}</p>
+            <div class="flex flex-wrap gap-2.5">
+              ${cat.items.map(skill => `
+                <span class="px-4 py-2 rounded-2xl bg-appleLight hover:bg-[#800020]/[0.06] border border-appleBorder hover:border-appleBlue/30 text-sm font-medium text-appleInk transition-colors">
+                  ${escapeHtml(skill)}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderContactSection() {
+      const container = document.getElementById('contact-container');
+      if (!container) return;
+      const c = PORTFOLIO_DATA.contact;
+
+      container.innerHTML = `
+        <p class="text-xs font-mono uppercase tracking-[0.22em] text-appleBlue mb-5">06 — Contact</p>
+        <h2 class="apple-section-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] mb-6">
+          ${escapeHtml(c.headline)}
+        </h2>
+        <p class="text-base sm:text-xl text-appleSecondary max-w-2xl mx-auto leading-relaxed mb-12">
+          ${escapeHtml(c.subtext)}
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          ${c.links.map(link => `
+            <a
+              href="${escapeHtml(link.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder hover:border-appleBorderStrong text-appleInk font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-appleBlue"
+            >
+              ${link.icon === 'github'
+                ? `<svg class="w-5 h-5 text-appleInk" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`
+                : `<svg class="w-5 h-5 text-appleBlue" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`
+              }
+              <div class="text-left">
+                <div class="text-sm font-semibold text-appleInk">${escapeHtml(link.label)}</div>
+                <div class="text-xs text-appleSecondary">${escapeHtml(link.handle)}</div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 4. MODALES DÉTAILLÉES & VISIONNEUSE PDF INTÉGRÉE
+     * =========================================================================
+     */
+    const modalBackdrop = document.getElementById('detail-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalBody = document.getElementById('modal-body');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    function openModal() {
+      lastFocusedElement = document.activeElement;
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    function openExperienceModal(expId) {
+      const exp = PORTFOLIO_DATA.experiences.find(e => e.id === expId);
+      if (!exp) return;
+
+      modalSubtitle.textContent = `${exp.period}${exp.department ? ' · ' + exp.department : ''}`;
+      modalTitle.textContent = `${exp.role} — ${exp.organization}`;
+
+      const galleryHtml = (exp.images && exp.images.length > 0)
+        ? `
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Photographies</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${exp.images.map(img => `
+                <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || exp.organization)}" onclick="openPhotoLightbox('${escapeHtml(img.src)}', '${escapeHtml(img.caption || exp.organization)}')" class="w-full h-52 object-cover rounded-2xl border border-appleBorder cursor-pointer hover:opacity-95 transition-opacity" />
+              `).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      modalBody.innerHTML = `
+        <div class="space-y-4">
+          ${exp.paragraphs.map(p => `<p class="text-sm sm:text-base text-appleInk/90 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-3">Missions principales</h4>
+          <ul class="space-y-2">
+            ${exp.missions.map(m => `
+              <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                <span>${escapeHtml(m)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Compétences mobilisées</h4>
+          <div class="flex flex-wrap gap-2">
+            ${exp.skills.map(s => `<span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs font-medium text-appleInk">${escapeHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+
+        ${galleryHtml}
+      `;
+
+      openModal();
+    }
+
+    function openProjectModal(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      modalSubtitle.textContent = project.category + (project.period ? ` · ${project.period}` : '');
+      modalTitle.textContent = project.title;
+
+      const cleanPdfPath = project.reportPdf ? project.reportPdf.replace('./', '') : '';
+
+      modalBody.innerHTML = `
+        <div class="p-5 rounded-2xl bg-appleLight border border-appleBorder">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-2">Problématique étudiée</h4>
+          <p class="text-sm sm:text-base text-appleInk/90 leading-relaxed">${escapeHtml(project.problem)}</p>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary">Présentation &amp; démarche</h4>
+          ${project.paragraphs.map(p => `<p class="text-sm sm:text-base text-appleInk/85 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-appleBlue mb-3">Méthodes utilisées</h4>
+            <ul class="space-y-2">
+              ${project.methods.map(m => `
+                <li class="flex items-start gap-2.5 text-sm text-appleSecondary">
+                  <span class="w-1.5 h-1.5 rounded-full bg-appleBlue mt-2 shrink-0"></span>
+                  <span>${escapeHtml(m)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-appleSecondary mb-3">Outils &amp; langages</h4>
+            <div class="flex flex-wrap gap-2 mb-5">
+              ${project.tools.map(t => `<span class="px-3.5 py-1.5 rounded-full bg-appleLight border border-appleBorder text-xs font-medium text-appleInk">${escapeHtml(t)}</span>`).join('')}
+            </div>
+
+            ${project.repoUrl ? `
+              <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-appleLight hover:bg-[#EBEBF0] border border-appleBorder text-xs font-medium text-appleInk transition-colors">
+                <span>Voir le dépôt GitHub</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/></svg>
+              </a>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Espace dédié au rapport PDF du projet -->
+        <div class="rounded-2xl bg-appleLight border border-appleBorder p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-semibold text-appleInk">Rapport universitaire (PDF)</h4>
+              <p class="text-xs font-mono text-appleSecondary mt-0.5">Chemin configuré : ${escapeHtml(cleanPdfPath)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                id="btn-view-pdf"
+                href="${escapeHtml(project.reportPdf)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white text-xs font-medium transition-colors"
+              >
+                Consulter le rapport
+              </a>
+              <a
+                id="btn-download-pdf"
+                href="${escapeHtml(project.reportPdf)}"
+                download="${escapeHtml(project.id + '-rapport.pdf')}"
+                class="px-4 py-2 rounded-full bg-appleWhite hover:bg-[#FAFAFC] border border-appleBorder text-appleInk text-xs font-medium transition-colors"
+              >
+                Télécharger le rapport
+              </a>
+            </div>
+          </div>
+
+          <!-- Visionneuse intégrée (première page / document) -->
+          <div id="pdf-preview-wrapper" class="rounded-xl overflow-hidden border border-appleBorder bg-white">
+            <iframe
+              id="pdf-iframe-viewer"
+              src="${escapeHtml(project.reportPdf)}#page=1&view=FitH"
+              title="Aperçu du rapport PDF — ${escapeHtml(project.title)}"
+              class="w-full h-72 sm:h-96 bg-white"
+            ></iframe>
+          </div>
+
+          <!-- Option pratique pour tester immédiatement un PDF local depuis le navigateur -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-appleBorder text-xs text-appleSecondary">
+            <span>Déposez votre fichier <code class="text-appleInk font-mono">rapport.pdf</code> dans le dossier ci-dessus, ou prévisualisez-le maintenant depuis votre ordinateur :</span>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-appleWhite hover:bg-[#FAFAFC] border border-appleBorder text-appleInk font-medium cursor-pointer shrink-0 transition-colors">
+              <span>Charger un PDF local</span>
+              <input type="file" accept="application/pdf" class="hidden" onchange="previewLocalPdf(event)" />
+            </label>
+          </div>
+        </div>
+      `;
+
+      openModal();
+    }
+
+    function previewLocalPdf(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const iframe = document.getElementById('pdf-iframe-viewer');
+      const viewBtn = document.getElementById('btn-view-pdf');
+      const dlBtn = document.getElementById('btn-download-pdf');
+      if (iframe) iframe.src = `${blobUrl}#page=1&view=FitH`;
+      if (viewBtn) viewBtn.href = blobUrl;
+      if (dlBtn) {
+        dlBtn.href = blobUrl;
+        dlBtn.download = file.name;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. LIGHTBOX POUR LES PHOTOGRAPHIES
+     * =========================================================================
+     */
+    const lightbox = document.getElementById('photo-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+    function openPhotoLightbox(src, caption) {
+      lastFocusedElement = document.activeElement;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || '';
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lightboxCloseBtn.focus();
+    }
+
+    function closePhotoLightbox() {
+      lightbox.classList.remove('open');
+      if (!modalBackdrop.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closePhotoLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) {
+          closePhotoLightbox();
+        } else if (modalBackdrop.classList.contains('open')) {
+          closeModal();
+        }
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 6. VISUALISATIONS MATHÉMATIQUES & SCIENTIFIQUES (PALETTE CLAIRE APPLE)
+     * =========================================================================
+     */
+    function setupResponsiveCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { ctx, width: rect.width, height: rect.height };
+    }
+
+    // 6.1 Hero Network : graphe de points & lignes gris ardoise et bleu doux sur fond blanc
+    function initHeroNetwork() {
+      const canvas = document.getElementById('hero-network-canvas');
+      if (!canvas) return;
+      let setup = setupResponsiveCanvas(canvas);
+      if (!setup) return;
+
+      const mouse = { x: null, y: null };
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      }, { passive: true });
+
+      const nodeCount = window.innerWidth < 640 ? 28 : 50;
+      const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+        x: Math.random() * setup.width,
+        y: Math.random() * setup.height,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        radius: i % 6 === 0 ? 3.2 : 2,
+        accent: i % 4 === 0 ? 'rgba(128, 0, 32, 0.55)' : 'rgba(110, 110, 115, 0.38)'
+      }));
+
+      function drawFrame() {
+        const { ctx, width, height } = setup;
+        ctx.clearRect(0, 0, width, height);
+
+        const maxDist = width < 640 ? 125 : 185;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!prefersReducedMotion) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            // Légère attraction douce vers le curseur
+            if (mouse.x !== null && mouse.y !== null) {
+              const mdx = mouse.x - a.x;
+              const mdy = mouse.y - a.y;
+              const mdist = Math.hypot(mdx, mdy);
+              if (mdist < 180 && mdist > 1) {
+                a.x += (mdx / mdist) * 0.14;
+                a.y += (mdy / mdist) * 0.14;
+              }
+            }
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.22;
+              ctx.strokeStyle = (i + j) % 3 === 0
+                ? `rgba(128, 0, 32, ${alpha})`
+                : `rgba(134, 134, 139, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (const n of nodes) {
+          ctx.fillStyle = n.accent;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      drawFrame();
+      window.addEventListener('resize', () => {
+        const next = setupResponsiveCanvas(canvas);
+        if (next) {
+          setup = next;
+          if (prefersReducedMotion) drawFrame();
+        }
+      });
+    }
+
+    // 6.2 Projet 1 : Réseau d'optimisation des tournées de soins à domicile
+    function initRoutingCanvas() {
+      const canvas = document.getElementById('canvas-optimisation-soins');
+      if (!canvas) return;
+      let setup = setupResponsiveCanvas(canvas);
+      if (!setup) return;
+
+      const waypoints = [
+        { rx: 0.5, ry: 0.5, hub: true },
+        { rx: 0.22, ry: 0.28 }, { rx: 0.34, ry: 0.18 }, { rx: 0.42, ry: 0.35 },
+        { rx: 0.72, ry: 0.24 }, { rx: 0.82, ry: 0.42 }, { rx: 0.68, ry: 0.48 },
+        { rx: 0.25, ry: 0.72 }, { rx: 0.38, ry: 0.82 }, { rx: 0.65, ry: 0.78 }, { rx: 0.8, ry: 0.68 }
+      ];
+      const routes = [
+        { indices: [0, 1, 2, 3, 0], color: '#800020' },
+        { indices: [0, 4, 5, 6, 0], color: '#A52A3E' },
+        { indices: [0, 7, 8, 9, 10, 0], color: '#5A141C' }
+      ];
+
+      let progress = 0;
+
+      function render() {
+        const { ctx, width, height } = setup;
+        ctx.clearRect(0, 0, width, height);
+
+        // Grille topographique claire
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.04)';
+        ctx.lineWidth = 1;
+        for (let x = 24; x < width; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+        }
+        for (let y = 24; y < height; y += 32) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+        }
+
+        routes.forEach((route, rIdx) => {
+          ctx.strokeStyle = route.color;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          route.indices.forEach((ptIdx, step) => {
+            const px = waypoints[ptIdx].rx * width;
+            const py = waypoints[ptIdx].ry * height;
+            if (step === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const segCount = route.indices.length - 1;
+          const tTotal = (progress + rIdx * 0.33) % 1;
+          const segFloat = tTotal * segCount;
+          const segIdx = Math.floor(segFloat);
+          const localT = segFloat - segIdx;
+          const pA = waypoints[route.indices[segIdx]];
+          const pB = waypoints[route.indices[segIdx + 1]];
+          const mx = (pA.rx + (pB.rx - pA.rx) * localT) * width;
+          const my = (pA.ry + (pB.ry - pA.ry) * localT) * height;
+
+          ctx.fillStyle = '#1D1D1F';
+          ctx.beginPath();
+          ctx.arc(mx, my, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        waypoints.forEach(wp => {
+          const x = wp.rx * width;
+          const y = wp.ry * height;
+          ctx.fillStyle = wp.hub ? '#800020' : '#FFFFFF';
+          ctx.strokeStyle = wp.hub ? '#1D1D1F' : '#800020';
+          ctx.lineWidth = wp.hub ? 2.5 : 2;
+          ctx.beginPath();
+          ctx.arc(x, y, wp.hub ? 7 : 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        if (!prefersReducedMotion) {
+          progress = (progress + 0.0022) % 1;
+          requestAnimationFrame(render);
+        }
+      }
+
+      render();
+      window.addEventListener('resize', () => {
+        const next = setupResponsiveCanvas(canvas);
+        if (next) { setup = next; if (prefersReducedMotion) render(); }
+      });
+    }
+
+    // 6.3 Projet 2 : 5 communautés d'articles BBC (TF-IDF / t-SNE / Louvain)
+    function initClustersCanvas() {
+      const canvas = document.getElementById('canvas-analyse-bbc');
+      if (!canvas) return;
+      let setup = setupResponsiveCanvas(canvas);
+      if (!setup) return;
+
+      const centers = [
+        { rx: 0.24, ry: 0.34, color: '#800020' },
+        { rx: 0.48, ry: 0.26, color: '#5A141C' },
+        { rx: 0.76, ry: 0.35, color: '#9F1239' },
+        { rx: 0.34, ry: 0.72, color: '#B91C1C' },
+        { rx: 0.68, ry: 0.70, color: '#6E6E73' }
+      ];
+
+      const points = [];
+      centers.forEach((c, cIdx) => {
+        for (let i = 0; i < 16; i++) {
+          const angle = (i / 16) * Math.PI * 2 + cIdx;
+          const dist = 0.03 + (i % 4) * 0.018;
+          points.push({
+            rx: c.rx + Math.cos(angle) * dist,
+            ry: c.ry + Math.sin(angle) * dist,
+            cluster: cIdx,
+            color: c.color,
+            phase: i * 0.6
+          });
+        }
+      });
+
+      let tick = 0;
+      function render() {
+        const { ctx, width, height } = setup;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < points.length; i++) {
+          for (let j = i + 1; j < points.length; j++) {
+            if (points[i].cluster === points[j].cluster && (i + j) % 3 === 0) {
+              const x1 = points[i].rx * width;
+              const y1 = points[i].ry * height;
+              const x2 = points[j].rx * width;
+              const y2 = points[j].ry * height;
+              ctx.strokeStyle = 'rgba(128, 0, 32, 0.16)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(x2, y2);
+              ctx.stroke();
+            }
+          }
+        }
+
+        points.forEach(pt => {
+          const offset = prefersReducedMotion ? 0 : Math.sin(tick + pt.phase) * 2.2;
+          const x = pt.rx * width + offset;
+          const y = pt.ry * height + offset;
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(x, y, 2.9, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (!prefersReducedMotion) {
+          tick += 0.025;
+          requestAnimationFrame(render);
+        }
+      }
+
+      render();
+      window.addEventListener('resize', () => {
+        const next = setupResponsiveCanvas(canvas);
+        if (next) { setup = next; if (prefersReducedMotion) render(); }
+      });
+    }
+
+    // 6.4 Projet 3 : Séries et courbes de densité atmosphérique (Périgueux)
+    function initAirQualityCanvas() {
+      const canvas = document.getElementById('canvas-qualite-air-perigueux');
+      if (!canvas) return;
+      let setup = setupResponsiveCanvas(canvas);
+      if (!setup) return;
+
+      const series1 = [0.58, 0.52, 0.45, 0.40, 0.34, 0.28, 0.31, 0.36, 0.42, 0.49, 0.55, 0.60];
+      const series2 = [0.72, 0.68, 0.64, 0.70, 0.76, 0.82, 0.79, 0.74, 0.69, 0.65, 0.71, 0.74];
+
+      function drawCurve(data, strokeColor, fillColor) {
+        const { ctx, width, height } = setup;
+        const padX = 28;
+        const stepX = (width - padX * 2) / (data.length - 1);
+
+        ctx.beginPath();
+        data.forEach((val, idx) => {
+          const x = padX + idx * stepX;
+          const y = val * height;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.lineTo(padX + (data.length - 1) * stepX, height);
+        ctx.lineTo(padX, height);
+        ctx.closePath();
+        ctx.fillStyle = fillColor;
+        ctx.fill();
+      }
+
+      function render() {
+        const { ctx, width, height } = setup;
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.06)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(r => {
+          ctx.beginPath();
+          ctx.moveTo(24, height * r);
+          ctx.lineTo(width - 24, height * r);
+          ctx.stroke();
+        });
+
+        drawCurve(series1, '#800020', 'rgba(128, 0, 32, 0.12)');
+        drawCurve(series2, '#6E6E73', 'rgba(110, 110, 115, 0.09)');
+      }
+
+      render();
+      window.addEventListener('resize', () => {
+        const next = setupResponsiveCanvas(canvas);
+        if (next) { setup = next; render(); }
+      });
+    }
+
+    // 6.5 Projet 4 : Résolution animée d'un labyrinthe par parcours en largeur (BFS)
+    function initMazeCanvas() {
+      const canvas = document.getElementById('canvas-labyrinthes');
+      if (!canvas) return;
+      let setup = setupResponsiveCanvas(canvas);
+      if (!setup) return;
+
+      const grid = [
+        [1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [0,0,0,1,0,0,0,0,0,1,0,0,1],
+        [1,1,0,1,0,1,1,1,0,1,0,1,1],
+        [1,0,0,0,0,1,0,0,0,0,0,0,1],
+        [1,0,1,1,1,1,0,1,1,1,1,0,1],
+        [1,0,0,0,0,0,0,1,0,0,0,0,1],
+        [1,1,1,0,1,1,1,1,0,1,1,0,1],
+        [1,0,0,0,0,0,0,0,0,1,0,0,0],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1]
+      ];
+      const rows = grid.length;
+      const cols = grid[0].length;
+      const start = { r: 1, c: 0 };
+      const goal = { r: 7, c: 12 };
+
+      const queue = [start];
+      const visitedOrder = [];
+      const parent = new Map();
+      const key = (p) => `${p.r},${p.c}`;
+      parent.set(key(start), null);
+
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        visitedOrder.push(curr);
+        if (curr.r === goal.r && curr.c === goal.c) break;
+        const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+        for (const [dr, dc] of dirs) {
+          const nr = curr.r + dr;
+          const nc = curr.c + dc;
+          if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 0) {
+            const k = `${nr},${nc}`;
+            if (!parent.has(k)) {
+              parent.set(k, curr);
+              queue.push({ r: nr, c: nc });
+            }
+          }
+        }
+      }
+
+      const shortestPath = [];
+      let trace = goal;
+      while (trace) {
+        shortestPath.unshift(trace);
+        trace = parent.get(key(trace));
+      }
+
+      let step = prefersReducedMotion ? visitedOrder.length : 0;
+
+      function render() {
+        const { ctx, width, height } = setup;
+        ctx.clearRect(0, 0, width, height);
+
+        const cellSize = Math.min((width - 48) / cols, (height - 36) / rows);
+        const offsetX = (width - cellSize * cols) / 2;
+        const offsetY = (height - cellSize * rows) / 2;
+
+        // Murs (gris perle doux) et couloirs (blanc pur)
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            ctx.fillStyle = grid[r][c] === 1 ? '#E2E2E8' : '#FFFFFF';
+            ctx.fillRect(offsetX + c * cellSize, offsetY + r * cellSize, cellSize - 1, cellSize - 1);
+          }
+        }
+
+        // Cases explorées par BFS
+        const visibleVisited = visitedOrder.slice(0, Math.floor(step));
+        visibleVisited.forEach(cell => {
+          ctx.fillStyle = 'rgba(128, 0, 32, 0.18)';
+          ctx.fillRect(offsetX + cell.c * cellSize + 2, offsetY + cell.r * cellSize + 2, cellSize - 5, cellSize - 5);
+        });
+
+        // Chemin optimal révélé
+        if (step >= visitedOrder.length) {
+          shortestPath.forEach(cell => {
+            ctx.fillStyle = '#800020';
+            ctx.fillRect(offsetX + cell.c * cellSize + 3, offsetY + cell.r * cellSize + 3, cellSize - 7, cellSize - 7);
+          });
+        }
+
+        // Entrée et sortie
+        ctx.fillStyle = '#A52A3E';
+        ctx.fillRect(offsetX + start.c * cellSize + 3, offsetY + start.r * cellSize + 3, cellSize - 7, cellSize - 7);
+        ctx.fillStyle = '#1D1D1F';
+        ctx.fillRect(offsetX + goal.c * cellSize + 3, offsetY + goal.r * cellSize + 3, cellSize - 7, cellSize - 7);
+
+        if (!prefersReducedMotion && step < visitedOrder.length) {
+          step += 0.45;
+          requestAnimationFrame(render);
+        }
+      }
+
+      render();
+
+      const replayBtn = document.getElementById('replay-maze-btn');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          step = 0;
+          render();
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        const next = setupResponsiveCanvas(canvas);
+        if (next) { setup = next; render(); }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. NAVIGATION ACTIVE, MENU MOBILE & ANIMATIONS AU DÉFILEMENT
+     * =========================================================================
+     */
+    function initNavigationAndScroll() {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+      const sections = ['accueil', 'a-propos', 'experiences', 'projets', 'international', 'competences', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function updateScrollState() {
+        const scrollPos = window.scrollY + 140;
+        let currentSection = 'accueil';
+
+        for (const id of sections) {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentSection = id;
+          }
+        }
+
+        navLinks.forEach(link => {
+          const isActive = link.dataset.nav === currentSection;
+          if (isActive) {
+            link.classList.add('bg-appleBlue/10', 'text-appleBlue');
+            link.classList.remove('text-appleSecondary');
+          } else {
+            link.classList.remove('bg-appleBlue/10', 'text-appleBlue');
+            link.classList.add('text-appleSecondary');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+    }
+
+    /**
+     * =========================================================================
+     * 8. INITIALISATION AU CHARGEMENT
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      renderAboutSection();
+      renderExperiencesSection();
+      renderProjectsSection();
+      renderErasmusSection();
+      renderSkillsSection('all');
+      renderContactSection();
+
+      initHeroNetwork();
+      initRoutingCanvas();
+      initClustersCanvas();
+      initAirQualityCanvas();
+      initMazeCanvas();
+      initNavigationAndScroll();
+    });
+  </script>
+</body>
+</html>

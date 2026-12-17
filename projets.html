@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projets Universitaires — Aloyse Arnaud</title>
+  <meta name="description" content="Projets en optimisation mathématique, science des données et algorithmique d'Aloyse Arnaud avec rapports et présentations PDF." />
+
+  <!-- Typographie Inter / SF Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            appleBg: '#F5F5F7',
+            appleCard: '#FFFFFF',
+            appleInk: '#1D1D1F',
+            appleSecondary: '#86868B',
+            appleBorderLight: '#E5E5EA',
+            appleBlue: '#0071E3',
+            appleBlueHover: '#0077ED',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .apple-nav {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .apple-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apple-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .apple-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86868B;
+    }
+
+    .apple-tag {
+      background: rgba(0, 0, 0, 0.04);
+      color: #1D1D1F;
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .apple-btn-primary {
+      background-color: #0071E3;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 0.5rem 1.15rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .apple-btn-primary:hover {
+      background-color: #0077ED;
+    }
+
+    .apple-btn-secondary {
+      background-color: rgba(0, 0, 0, 0.05);
+      color: #1D1D1F;
+      border-radius: 9999px;
+      padding: 0.5rem 1.15rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .apple-btn-secondary:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .apple-link {
+      color: #0071E3;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .apple-link:hover {
+      color: #0077ED;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Apple */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(20px) scale(0.985);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="selection:bg-appleBlue/20 selection:text-appleInk">
+
+  <!-- Header Apple -->
+  <header class="apple-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between">
+        <a href="index.html" class="font-semibold text-sm tracking-tight text-appleInk hover:opacity-80 transition-opacity">
+          Aloyse Arnaud
+        </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-normal text-appleSecondary">
+        <a href="index.html" class="hover:text-appleInk transition-colors">Accueil</a>
+        <a href="experiences.html" class="hover:text-appleInk transition-colors">Expériences &amp; Stages</a>
+        <a href="projets.html" class="text-appleInk font-medium transition-colors">Projets</a>
+        <a href="international.html" class="hover:text-appleInk transition-colors">International</a>
+      </nav>
+
+      <a href="index.html#contact" class="text-xs text-appleBlue hover:text-appleBlueHover transition-colors font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-20">
+
+    <!-- En-tête style Apple -->
+    <section class="bg-white border-b border-appleBorderLight pt-16 pb-20 px-6 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="apple-eyebrow mb-2">Réalisations Académiques</p>
+        <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-appleInk mb-4">
+          Projets Universitaires
+        </h1>
+        <p class="text-lg sm:text-xl text-appleSecondary font-normal max-w-2xl mx-auto leading-relaxed">
+          Algorithmes, modélisation mathématique et documents universitaires.
+        </p>
+      </div>
+    </section>
+
+    <!-- Grille des Projets Apple -->
+    <section class="max-w-5xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Projet 1 : Soins à domicile (avec rapport ajouté) -->
+        <article class="apple-card overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <!-- Visualisation scientifique style Apple White -->
+            <div class="relative h-60 w-full bg-[#FAFAFC] border-b border-appleBorderLight flex items-center justify-center p-4">
+              <canvas id="canvas-soins" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 border border-appleBorderLight shadow-xs text-xs text-gray-400 hover:text-appleInk/70 transition-colors">
+                Gurobi &bull; C++
+              </div>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-appleBlue text-white text-[11px] font-medium shadow-xs">
+                Rapport PDF inclus
+              </span>
+            </div>
+
+            <div class="p-8 space-y-3">
+              <p class="apple-eyebrow text-appleBlue">Optimisation Mathématique &bull; PLNE</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-appleInk">
+                Planification des soins à domicile
+              </h2>
+              <p class="text-sm text-appleSecondary leading-relaxed">
+                Modélisation et résolution d'un problème combinatoire de tournées de soins sous contraintes temporelles, d'affectation et de compétences avec le solveur Gurobi.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="apple-tag">PLNE</span>
+                <span class="apple-tag">Gurobi</span>
+                <span class="apple-tag">Heuristiques C++</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-4 border-t border-appleBorderLight flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openModal('soins')"
+              class="apple-btn-primary"
+            >
+              <span>Détails</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+            <a
+              href="https://github.com/aloyse33/Optimisation-soin-domicile"
+              target="_blank"
+              rel="noopener"
+              class="apple-btn-secondary text-xs"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Projet 2 : Articles BBC (2 présentations) -->
+        <article class="apple-card overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative h-60 w-full bg-[#FAFAFC] border-b border-appleBorderLight flex items-center justify-center p-4">
+              <canvas id="canvas-bbc" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 border border-appleBorderLight shadow-xs text-xs text-gray-400 hover:text-appleInk/70 transition-colors">
+                Python &bull; Scikit-Learn
+              </div>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-appleInk text-white text-[11px] font-medium shadow-xs">
+                2 Présentations PDF
+              </span>
+            </div>
+
+            <div class="p-8 space-y-3">
+              <p class="apple-eyebrow text-appleBlue">Analyse de Données</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-appleInk">
+                Classification &amp; Regroupement d'articles BBC
+              </h2>
+              <p class="text-sm text-appleSecondary leading-relaxed">
+                Exploration non supervisée d'un corpus de ~2 500 articles : vectorisation TF-IDF, réduction dimensionnelle (PCA, t-SNE) et détection de communautés (Louvain).
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="apple-tag">TF-IDF</span>
+                <span class="apple-tag">PCA</span>
+                <span class="apple-tag">t-SNE</span>
+                <span class="apple-tag">Louvain</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-4 border-t border-appleBorderLight flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openModal('bbc')"
+              class="apple-btn-primary"
+            >
+              <span>Détails</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Projet 3 : Qualité de l'air Périgueux -->
+        <article class="apple-card overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative h-60 w-full bg-[#FAFAFC] border-b border-appleBorderLight flex items-center justify-center p-4">
+              <canvas id="canvas-air" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 border border-appleBorderLight shadow-xs text-xs text-gray-400 hover:text-appleInk/70 transition-colors">
+                   R &bull; Rstudio
+              </div>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-appleBlue text-white text-[11px] font-medium shadow-xs">
+                Rapport PDF inclus
+              </span>
+            </div>
+
+            <div class="p-8 space-y-3">
+              <p class="apple-eyebrow text-appleBlue">Statistiques Descriptives &bull; R</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-appleInk">
+                Qualité de l'air à Périgueux
+              </h2>
+              <p class="text-sm text-appleSecondary leading-relaxed">
+                Analyse statistique descriptive et modélisation des polluants atmosphériques (O3, NO2, PM10) et de la météo sur un an : préparation de données et imputation.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="apple-tag">Séries Temporelles</span>
+                <span class="apple-tag">Logiciel R</span>
+                <span class="apple-tag">Data Wrangling</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-4 border-t border-appleBorderLight flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openModal('air')"
+              class="apple-btn-primary"
+            >
+              <span>Détails</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Projet 4 : Labyrinthes BFS -->
+        <article class="apple-card overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative h-60 w-full bg-[#FAFAFC] border-b border-appleBorderLight flex items-center justify-center p-4">
+              <canvas id="canvas-maze" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 border border-appleBorderLight shadow-xs text-xs text-gray-400 hover:text-appleInk/70 transition-colors">
+                C++
+              </div>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-appleBlue text-white text-[11px] font-medium shadow-xs">
+                Rapport PDF inclus
+              </span>
+            </div>
+
+            <div class="p-8 space-y-3">
+              <p class="apple-eyebrow text-appleBlue">Algorithmique &bull; Graphes</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-appleInk">
+                Génération &amp; Résolution de labyrinthes
+              </h2>
+              <p class="text-sm text-appleSecondary leading-relaxed">
+                Représentation de labyrinthes en graphes et recherche de plus court chemin via le parcours en largeur (BFS) garantissant la solution optimale.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="apple-tag">Parcours BFS</span>
+                <span class="apple-tag">Théorie des Graphes</span>
+                <span class="apple-tag">C++</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-4 border-t border-appleBorderLight flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openModal('maze')"
+              class="apple-btn-primary"
+            >
+              <span>Détails</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Projet 5 : MindWars -->
+        <article class="apple-card overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative h-60 w-full bg-[#FAFAFC] border-b border-appleBorderLight flex items-center justify-center p-4">
+              <canvas id="canvas-mindwars" class="w-full h-full block"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 border border-appleBorderLight shadow-xs text-xs text-gray-400 hover:text-appleInk/70 transition-colors">
+                Java &bull; SCRUM
+              </div>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-appleInk text-white text-[11px] font-medium shadow-xs">
+                2 Documents PDF
+              </span>
+            </div>
+
+            <div class="p-8 space-y-3">
+              <p class="apple-eyebrow text-appleBlue">Développement en équipe &bull; Java</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-appleInk">
+                MindWars
+              </h2>
+              <p class="text-sm text-appleSecondary leading-relaxed">
+                Jeu de quiz stratégique où les joueurs répondent à des questions pour marquer des points et conquérir des territoires.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="apple-tag">Java</span>
+                <span class="apple-tag">POO</span>
+                <span class="apple-tag">SCRUM</span>
+                <span class="apple-tag">Travail en équipe</span>
+                <span class="apple-tag">International</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-4 border-t border-appleBorderLight flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openModal('mindwars')"
+              class="apple-btn-primary"
+            >
+              <span>Détails</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+            <a
+              href="https://github.com/SwEng-UCM/MindWars-IS2"
+              target="_blank"
+              rel="noopener"
+              class="apple-btn-secondary text-xs"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HUB DE TÉLÉCHARGEMENT DIRECT APPLE WHITE -->
+    <section class="max-w-5xl mx-auto px-6 py-12 reveal">
+      <div class="apple-card p-8 sm:p-12">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-appleBorderLight">
+          <div>
+            <p class="apple-eyebrow mb-1">Documents Académiques</p>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-appleInk">Accès direct aux fichiers PDF</h3>
+          </div>
+          <span class="text-xs text-appleSecondary">7 documents disponibles</span>
+        </div>
+
+        <div class="divide-y divide-appleBorderLight pt-4">
+
+          <!-- Ligne Soins à domicile -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow text-appleBlue">Rapport de Projet</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">Optimisation de la planification des soins à domicile</h4>
+              <p class="text-xs text-appleSecondary">Modélisation PLNE et solveur Gurobi</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/Optimisation_des_soins_à_domicile.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/Optimisation_des_soins_à_domicile.pdf" download="Rapport-Soins-Domicile-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne Présentation BBC 1 -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow">Présentation Soutenance</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">Présentation 1 : NLP &amp; Classification BBC</h4>
+              <p class="text-xs text-appleSecondary">Support de présentation sur la vectorisation TF-IDF</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/BBC%201.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/BBC%201.pdf" download="Presentation-1-BBC-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne Présentation BBC 2 -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow">Présentation Soutenance</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">Présentation 2 : Clustering &amp; Communautés BBC</h4>
+              <p class="text-xs text-appleSecondary">Support de présentation sur la détection de communautés</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/BBC%202.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/BBC%202.pdf" download="Presentation-2-BBC-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne Air -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow text-appleBlue">Rapport de Projet</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">Rapport : Qualité de l'air à Périgueux</h4>
+              <p class="text-xs text-appleSecondary">Étude statistique descriptive et modélisation sous R</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/poluant.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/poluant.pdf" download="Rapport-Air-Perigueux-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne Labyrinthe -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow text-appleBlue">Rapport de Projet</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">Rapport : Labyrinthes &amp; Algorithme</h4>
+              <p class="text-xs text-appleSecondary">Étude algorithmique et structures de données en C++</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/maze.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/maze.pdf" download="Rapport-Labyrinthes-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne MindWars : Rapport SCRUM -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow text-appleBlue">Rapport de Projet</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">MindWars : Rapport SCRUM</h4>
+              <p class="text-xs text-appleSecondary">Organisation du projet en équipe</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/SCRUM.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/SCRUM.pdf" download="Rapport-SCRUM-MindWars-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+          <!-- Ligne MindWars : Manuel utilisateur -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="apple-eyebrow">Manuel utilisateur</span>
+              </div>
+              <h4 class="text-base font-semibold text-appleInk mt-0.5">MindWars : Manuel utilisateur</h4>
+              <p class="text-xs text-appleSecondary">Guide de prise en main du jeu</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="Rapport/UserManual.pdf" target="_blank" class="apple-link text-xs">Ouvrir ↗</a>
+              <a href="Rapport/UserManual.pdf" download="Manuel-MindWars-Aloyse-Arnaud.pdf" class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL VISIONNEUSE PDF ÉLÉGANTE APPLE -->
+  <div id="modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white border border-appleBorderLight text-appleInk shadow-2xl p-6 sm:p-10">
+
+      <div class="flex items-start justify-between gap-4 pb-6 border-b border-appleBorderLight">
+        <div>
+          <p id="modal-sub" class="apple-eyebrow text-appleBlue mb-1"></p>
+          <h3 id="modal-title" class="text-2xl font-semibold text-appleInk"></h3>
+        </div>
+        <button id="modal-close" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full bg-appleBg hover:bg-appleBorderLight flex items-center justify-center text-appleSecondary hover:text-appleInk transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div id="modal-content" class="pt-6 space-y-6"></div>
+    </div>
+  </div>
+
+  <footer class="border-t border-appleBorderLight bg-appleBg py-8 px-6 text-xs text-appleSecondary text-center">
+    <p>© 2026 Aloyse Arnaud &bull; Projets &amp; Rapports PDF</p>
+  </footer>
+
+  <script>
+    const PROJECTS = {
+      soins: {
+        title: "Optimisation de la planification des soins à domicile",
+        sub: "Optimisation Mathématique & PLNE",
+        desc: "Dans le cadre de ma formation, j'ai participé à un projet consacré à l'optimisation de la planification des soins à domicile. L'objectif était de concevoir une solution permettant d'organiser les interventions des professionnels de santé tout en respectant les contraintes liées aux patients, aux horaires et aux déplacements.\n\nLe problème consistait notamment à sélectionner les patients pouvant être pris en charge et à organiser les interventions en tenant compte des durées de soins, des temps de déplacement et des compétences nécessaires.\n\nPour résoudre ce problème, nous avons utilisé la programmation linéaire en nombres entiers et le solveur Gurobi. J'ai également travaillé sur le développement d'une solution en C++ et sur la mise en place d'heuristiques permettant de construire des solutions réalisables.\n\nCe projet m'a permis d'approfondir mes connaissances en optimisation combinatoire et de comprendre les difficultés liées à la résolution de problèmes d'organisation à contraintes multiples.",
+        docType: "Rapport de Projet",
+        docName: "Rapport officiel de modélisation (PDF)",
+        docUrl: "Rapport/Optimisation_des_soins_%C3%A0_domicile.pdf",
+      },
+      bbc: {
+        title: "Classification & Regroupement d'articles BBC",
+        sub: "NLP & Science des Données",
+        desc: "Ce projet avait pour objectif d'explorer un corpus d'environ 2 500 articles de presse de la BBC répartis en cinq catégories. L'enjeu était d'étudier les relations entre les articles et d'identifier des groupes de textes présentant des similarités.\n\nJ'ai travaillé sur la représentation numérique des textes à l'aide de la méthode TF-IDF, permettant de transformer les articles en vecteurs exploitables par des méthodes d'analyse de données.\n\nJ'ai ensuite étudié différentes techniques de réduction de dimension, notamment PCA et t-SNE, afin de mieux visualiser la structure du corpus. Une approche basée sur la similarité entre les documents et la détection de communautés a également été explorée pour regrouper les articles proches les uns des autres.\n\nCe projet m'a permis de découvrir les différentes étapes d'un pipeline d'analyse de textes, depuis la préparation des données jusqu'à l'exploration des relations entre documents.",
+        docType: "Présentation Soutenance",
+        docName: "",
+        docLabel: "Présentation 1 — NLP & TF-IDF",
+        docUrl: "Rapport/BBC%201.pdf",
+        extraDoc: {
+          name: "Présentation 2 — Clustering & Louvain",
+          url: "Rapport/BBC%202.pdf"
+        }
+      },
+      air: {
+        title: "Qualité de l'air à Périgueux",
+        sub: "Statistique sous R",
+        desc: "Ce projet consistait à étudier les données de qualité de l'air mesurées à Périgueux sur une période d'environ un an, de novembre 2023 à novembre 2024.\n\nJ'ai réalisé un travail de préparation et de nettoyage des données afin de rendre le jeu de données exploitable pour l'analyse statistique. Cette étape comprenait notamment le traitement des valeurs manquantes, la conversion des variables au bon format et la vérification de la cohérence des données.\n\nJ'ai ensuite étudié plusieurs variables liées à la qualité de l'air et aux conditions météorologiques, notamment l'ozone, le dioxyde d'azote, les particules PM10, la température et l'humidité.\n\nL'analyse s'est appuyée sur des statistiques descriptives et des représentations graphiques, telles que des histogrammes, des courbes de densité et des diagrammes en boîte, afin de mieux comprendre la distribution des mesures et leur variabilité.\n\nCe projet m'a permis de développer mes compétences en analyse statistique et de mieux comprendre l'importance de la qualité des données avant toute interprétation.",
+        docType: "Rapport de Projet",
+        docName: "Rapport d'analyse statistique (PDF)",
+        docUrl: "Rapport/poluant.pdf",
+      },
+      maze: {
+        title: "Génération & Résolution de Labyrinthes en C++",
+        sub: "Algorithmique & Graphes",
+        desc: "Ce projet portait sur la représentation et la résolution de labyrinthes à l'aide d'algorithmes de parcours de graphes.\n\nJ'ai travaillé sur la recherche de chemins dans un labyrinthe en utilisant notamment le parcours en largeur (BFS). Cette méthode permet d'explorer progressivement les cases accessibles et de retrouver un chemin vers la sortie dans un labyrinthe non pondéré.\n\nLe projet m'a amenée à manipuler des structures de données permettant de représenter les labyrinthes et de mémoriser les positions explorées au cours de l'algorithme.\n\nCette expérience m'a permis de renforcer mes compétences en algorithmique, en programmation C++ et en résolution de problèmes de parcours de graphes.",
+        docType: "Rapport de Projet",
+        docName: "Rapport d'algorithmique (PDF)",
+        docUrl: "Rapport/maze.pdf",
+      },
+      mindwars: {
+        title: "MindWars — Jeu de quiz stratégique",
+        sub: "Développement informatique en équipe",
+        desc: "Ce projet consistait à développer MindWars, un jeu de quiz stratégique dans lequel les joueurs s'affrontent en répondant à des questions pour gagner des points et progresser dans la partie. Le jeu intègre différentes fonctionnalités permettant de varier les stratégies et d'enrichir l'expérience des joueurs.\n\nJ'ai participé au développement de plusieurs fonctionnalités essentielles du jeu, notamment le système de connexion, la validation des questions et des réponses, l'affichage des scores et les statistiques de fin de partie. J'ai également conçu de nouveaux types de questions, comme les questions ouvertes et les questions d'ordonnancement, ainsi que des bonus permettant d'aider les joueurs pendant leurs parties.\n\nJ'ai aussi développé un système de boutique permettant d'acheter des objets en jeu, comprenant des armes offensives et défensives. Ces fonctionnalités ont contribué à renforcer la dimension stratégique du jeu. En parallèle de mon travail de développement, j'ai occupé le rôle de Team Advocate, avec pour mission de favoriser la communication, la cohésion et la résolution des difficultés au sein de l'équipe. J'ai également participé à la rédaction du rapport final, du manuel utilisateur et de la partie consacrée à SCRUM et aux patrons de conception.\n\nCe projet m'a permis de développer mes compétences en programmation orientée objet, en conception de fonctionnalités interactives et en travail collaboratif selon une organisation SCRUM. Il m'a également appris à m'adapter aux contraintes d'un projet collectif et à contribuer aussi bien à sa réalisation technique qu'à son organisation.",
+        docType: "Documents du projet",
+        docName: "",
+        docLabel: "Rapport — SCRUM",
+        docUrl: "Rapport/SCRUM.pdf",
+        extraDoc: {
+          name: "Manuel utilisateur",
+          url: "Rapport/UserManual.pdf"
+        }
+      }
+    };
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSub = document.getElementById('modal-sub');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(id) {
+      const p = PROJECTS[id];
+      if (!p) return;
+      modalTitle.textContent = p.title;
+      modalSub.textContent = p.sub;
+
+      modalContent.innerHTML = `
+        <div class="p-6 rounded-2xl bg-appleBg border border-appleBorderLight">
+          <p class="apple-eyebrow text-appleBlue mb-1">Résumé du projet</p>
+          <p class="text-sm text-appleSecondary leading-relaxed whitespace-pre-line">${p.desc}</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-appleBorderLight space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="apple-eyebrow">${p.docType}</span>
+              <h4 class="text-base font-semibold text-appleInk">${p.docName}</h4>
+            </div>
+            ${p.extraDoc ? `` : `
+            <div class="flex items-center gap-3">
+              <a href="${p.docUrl}" target="_blank" class="apple-link text-xs">Ouvrir en plein écran ↗</a>
+              <a href="${p.docUrl}" download class="apple-btn-secondary text-xs">Télécharger</a>
+            </div>
+            `}
+          </div>
+
+          ${p.extraDoc ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl overflow-hidden border border-appleBorderLight bg-appleBg flex flex-col">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-appleBorderLight">
+                  <span class="text-xs font-medium text-appleInk">${p.docLabel}</span>
+                  <a href="${p.docUrl}" target="_blank" class="apple-link text-[11px]">Ouvrir ↗</a>
+                </div>
+                <div class="h-48">
+                  <iframe src="${p.docUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH" class="w-full h-full border-0" title="${p.docLabel}"></iframe>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 border-t border-appleBorderLight">
+                  <a href="${p.docUrl}" download class="apple-btn-secondary text-[11px] py-1">Télécharger</a>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-appleBorderLight bg-appleBg flex flex-col">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-appleBorderLight">
+                  <span class="text-xs font-medium text-appleInk">${p.extraDoc.name}</span>
+                  <a href="${p.extraDoc.url}" target="_blank" class="apple-link text-[11px]">Ouvrir ↗</a>
+                </div>
+                <div class="h-48">
+                  <iframe src="${p.extraDoc.url}#toolbar=0&navpanes=0&scrollbar=0&view=FitH" class="w-full h-full border-0" title="${p.extraDoc.name}"></iframe>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 border-t border-appleBorderLight">
+                  <a href="${p.extraDoc.url}" download class="apple-btn-secondary text-[11px] py-1">Télécharger</a>
+                </div>
+              </div>
+            </div>
+          ` : `
+          <div class="rounded-xl overflow-hidden border border-appleBorderLight bg-appleBg h-96">
+            <iframe src="${p.docUrl}#toolbar=1&navpanes=0" class="w-full h-full border-0" title="Aperçu du document PDF"></iframe>
+          </div>
+          `}
+        </div>
+      `;
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Canvas interactifs
+    function setupCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return null;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { ctx, width: rect.width, height: rect.height };
+    }
+
+    // Canvas 1 : Tournées Soins
+    const cSoins = document.getElementById('canvas-soins');
+    if (cSoins) {
+      const s = setupCanvas(cSoins);
+      if (s) {
+        s.ctx.fillStyle = '#FAFAFC';
+        s.ctx.fillRect(0, 0, s.width, s.height);
+        s.ctx.strokeStyle = '#D2D2D7';
+        s.ctx.setLineDash([3, 3]);
+        s.ctx.beginPath();
+        s.ctx.moveTo(s.width*0.5, s.height*0.5);
+        s.ctx.lineTo(s.width*0.25, s.height*0.3);
+        s.ctx.lineTo(s.width*0.75, s.height*0.35);
+        s.ctx.lineTo(s.width*0.8, s.height*0.7);
+        s.ctx.lineTo(s.width*0.3, s.height*0.75);
+        s.ctx.closePath();
+        s.ctx.stroke();
+
+        s.ctx.fillStyle = '#0071E3';
+        s.ctx.beginPath(); s.ctx.arc(s.width*0.5, s.height*0.5, 6, 0, Math.PI*2); s.ctx.fill();
+        s.ctx.fillStyle = '#1D1D1F';
+        [
+          [s.width*0.25, s.height*0.3],
+          [s.width*0.75, s.height*0.35],
+          [s.width*0.8, s.height*0.7],
+          [s.width*0.3, s.height*0.75]
+        ].forEach(([x, y]) => {
+          s.ctx.beginPath(); s.ctx.arc(x, y, 4, 0, Math.PI*2); s.ctx.fill();
+        });
+      }
+    }
+
+    // Canvas 2 : Clusters BBC
+    const cBBC = document.getElementById('canvas-bbc');
+    if (cBBC) {
+      const s = setupCanvas(cBBC);
+      if (s) {
+        s.ctx.fillStyle = '#FAFAFC';
+        s.ctx.fillRect(0, 0, s.width, s.height);
+        const clusters = [
+          { cx: s.width*0.3, cy: s.height*0.4, col: '#0071E3' },
+          { cx: s.width*0.7, cy: s.height*0.35, col: '#86868B' },
+          { cx: s.width*0.5, cy: s.height*0.75, col: '#1D1D1F' }
+        ];
+        clusters.forEach(c => {
+          for (let i = 0; i < 20; i++) {
+            const r = Math.random() * 32;
+            const th = Math.random() * Math.PI * 2;
+            s.ctx.fillStyle = c.col;
+            s.ctx.beginPath();
+            s.ctx.arc(c.cx + Math.cos(th)*r, c.cy + Math.sin(th)*r, 2.5, 0, Math.PI*2);
+            s.ctx.fill();
+          }
+        });
+      }
+    }
+
+    // Canvas 3 : Qualité Air
+    const cAir = document.getElementById('canvas-air');
+    if (cAir) {
+      const s = setupCanvas(cAir);
+      if (s) {
+        const ctx = s.ctx;
+        const left = 24, right = s.width - 24;
+        const top = 48, bottom = s.height - 36;
+        const h = bottom - top;
+
+        ctx.fillStyle = '#FAFAFC';
+        ctx.fillRect(0, 0, s.width, s.height);
+
+        // Grille horizontale
+        ctx.strokeStyle = '#EDEDF0';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = top + (h * i) / 4;
+          ctx.beginPath();
+          ctx.moveTo(left, y);
+          ctx.lineTo(right, y);
+          ctx.stroke();
+        }
+
+        // Hasard "fixe" : les mêmes courbes à chaque chargement
+        let seed = 11;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+        // base = niveau moyen, saison = amplitude annuelle, bruit = irrégularité
+        const series = [
+          { col: '#0071E3', base: .62, saison:  .07, bruit: .04, width: 1.8 },
+          { col: '#1D1D1F', base: .38, saison: -.04, bruit: .035, width: 1.2 },
+          { col: '#B0B0B6', base: .20, saison: -.02, bruit: .03, width: 1.2 }
+        ];
+
+        const n = 120;
+        ctx.lineJoin = 'round';
+        series.forEach(({ col, base, saison, bruit, width }) => {
+          let ecart = 0;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          for (let i = 0; i < n; i++) {
+            // Chaque point dépend un peu du précédent
+            ecart = ecart * 0.7 + (rand() - 0.5) * bruit * 2;
+            const pic = rand() > 0.96 ? rand() * 0.15 : 0;
+            const cycle = -Math.cos((i / (n - 1)) * Math.PI * 2) * saison;
+            const v = Math.max(0.03, Math.min(0.97, base + cycle + ecart + pic));
+            const x = left + ((right - left) * i) / (n - 1);
+            const y = bottom - v * h;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+      }
+    }
+
+    // Canvas 4 : Labyrinthe
+    const cMaze = document.getElementById('canvas-maze');
+    if (cMaze) {
+      const s = setupCanvas(cMaze);
+      if (s) {
+        const ctx = s.ctx;
+        const cols = 17, rows = 9;
+        const cell = Math.floor(Math.min((s.width - 32) / cols, (s.height - 80) / rows));
+        const x0 = (s.width - cols * cell) / 2;
+        const y0 = (s.height - rows * cell) / 2;
+
+        // Hasard "fixe" : le même labyrinthe à chaque chargement
+        let seed = 7;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+        // Au départ, chaque case a ses 4 murs : haut, droite, bas, gauche
+        const grid = Array.from({ length: rows }, (_, r) =>
+          Array.from({ length: cols }, (_, c) => ({ r, c, walls: [true, true, true, true], seen: false, parent: null }))
+        );
+
+        // Génération : on avance au hasard en cassant des murs
+        const dirs = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+        const stack = [grid[0][0]];
+        grid[0][0].seen = true;
+        while (stack.length) {
+          const cur = stack[stack.length - 1];
+          const next = dirs
+            .map(([dr, dc], d) => ({ n: grid[cur.r + dr]?.[cur.c + dc], d }))
+            .filter(({ n }) => n && !n.seen);
+          if (!next.length) { stack.pop(); continue; }
+          const { n, d } = next[Math.floor(rand() * next.length)];
+          cur.walls[d] = false;
+          n.walls[(d + 2) % 4] = false;
+          n.seen = true;
+          n.parent = cur;
+          stack.push(n);
+        }
+
+        // Entrée à gauche, sortie à droite
+        grid[0][0].walls[3] = false;
+        grid[rows - 1][cols - 1].walls[1] = false;
+
+        // Fond
+        ctx.fillStyle = '#FAFAFC';
+        ctx.fillRect(0, 0, s.width, s.height);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Chemin solution en bleu
+        const midX = c => x0 + (c + 0.5) * cell;
+        const midY = r => y0 + (r + 0.5) * cell;
+        ctx.strokeStyle = '#0071E3';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x0 + cols * cell, midY(rows - 1));
+        for (let p = grid[rows - 1][cols - 1]; p; p = p.parent) ctx.lineTo(midX(p.c), midY(p.r));
+        ctx.lineTo(x0, midY(0));
+        ctx.stroke();
+
+        // Murs
+        ctx.strokeStyle = '#86868B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const line = (x1, y1, x2, y2) => { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); };
+        grid.flat().forEach(({ r, c, walls }) => {
+          const x = x0 + c * cell, y = y0 + r * cell;
+          if (walls[0]) line(x, y, x + cell, y);
+          if (walls[1]) line(x + cell, y, x + cell, y + cell);
+          if (walls[2]) line(x, y + cell, x + cell, y + cell);
+          if (walls[3]) line(x, y, x, y + cell);
+        });
+        ctx.stroke();
+      }
+    }
+
+    // Canvas 5 : MindWars (carte de stratégie)
+    const cMind = document.getElementById('canvas-mindwars');
+    if (cMind) {
+      const s = setupCanvas(cMind);
+      if (s) {
+        const ctx = s.ctx;
+
+        // B = bleu, N = noir, . = case neutre
+        // C = château bleu, K = château noir, b / n = drapeau bleu ou noir
+        const carte = [
+          'BBBB...NNNN',
+          'BCBbB..NNNN',
+          'BBBBB.NNnNN',
+          'BBbB...NNNN',
+          'BBBBB.nNNKN',
+          'BBB....NNNN'
+        ];
+        const cols = carte[0].length, rows = carte.length;
+        const t = Math.floor(Math.min((s.width - 24) / cols, (s.height - 48) / rows));
+        const x0 = (s.width - cols * t) / 2;
+        const y0 = (s.height - rows * t) / 2;
+
+        ctx.fillStyle = '#FAFAFC';
+        ctx.fillRect(0, 0, s.width, s.height);
+
+        const rect = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+        // Château : deux tours, un corps, des créneaux et une porte
+        const chateau = (x, y, fond) => {
+          const u = t / 16;
+          const r = (col, a, b, w, h) => rect(col, x + a * u, y + b * u, w * u, h * u);
+          r('#FFFFFF', 2, 5, 4, 9);
+          r('#FFFFFF', 10, 5, 4, 9);
+          r('#FFFFFF', 5, 8, 6, 6);
+          [2, 4.8, 10, 12.8].forEach(a => r('#FFFFFF', a, 3, 1.2, 2));
+          [6, 8.8].forEach(a => r('#FFFFFF', a, 6.5, 1.2, 1.5));
+          r(fond, 7, 10.5, 2, 3.5);
+        };
+
+        // Drapeau : un mât et un fanion
+        const drapeau = (x, y) => {
+          rect('#FFFFFF', x + t * 0.34, y + t * 0.2, t * 0.07, t * 0.62);
+          ctx.beginPath();
+          ctx.moveTo(x + t * 0.4, y + t * 0.2);
+          ctx.lineTo(x + t * 0.76, y + t * 0.33);
+          ctx.lineTo(x + t * 0.4, y + t * 0.48);
+          ctx.fill();
+        };
+
+        carte.forEach((ligne, r) => {
+          [...ligne].forEach((k, c) => {
+            const x = x0 + c * t, y = y0 + r * t;
+            const col = 'BCb'.includes(k) ? '#0071E3' : 'NKn'.includes(k) ? '#1D1D1F' : '#E5E5EA';
+            rect(col, x + 1, y + 1, t - 2, t - 2);
+            if (k === 'C' || k === 'K') chateau(x, y, col);
+            if (k === 'b' || k === 'n') drapeau(x, y);
+          });
+        });
+      }
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
